@@ -1,0 +1,32 @@
+import type { Photo } from "./inat.ts";
+
+export type Localized = { en?: string; de?: string };
+
+export type SpeciesEntry = {
+  aphiaId: number;
+  inatId: number;
+  name: string;
+  common: Localized;
+  observations: number;
+  months: number[];
+  photo?: Photo;
+};
+
+export type FamilyEntry = {
+  aphiaId: number;
+  name: string;
+  common: Localized;
+  observations: number;
+  species: SpeciesEntry[];
+};
+
+export type Snapshot = {
+  spot: string;
+  observations: number;
+  marineSpecies: number;
+  passesGate: boolean;
+  families: FamilyEntry[];
+  obisTaxa: number;
+};
+
+export const minimumMarineSpecies = 50;
