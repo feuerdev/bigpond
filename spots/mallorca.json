@@ -1,0 +1,17 @@
+{
+  "id": "mallorca",
+  "name": { "en": "Mallorca", "de": "Mallorca" },
+  "slug": { "en": "mallorca", "de": "mallorca" },
+  "area": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [2.2, 39.2],
+        [3.6, 39.2],
+        [3.6, 40.1],
+        [2.2, 40.1],
+        [2.2, 39.2]
+      ]
+    ]
+  }
+}

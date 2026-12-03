@@ -1,0 +1,90 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { derive, speciesName, type SpeciesObservation } from "./derive.ts";
+import { boundingBox, contains, toWkt } from "./geo.ts";
+import { createGetJson, type GetJson } from "./http.ts";
+import { fetchAnimalSpecies, fetchObservations, fetchTaxa, type Observation } from "./inat.ts";
+import { fetchChecklist } from "./obis.ts";
+import { loadSpots, type Spot } from "./spots.ts";
+import { matchNames, resolveTaxon, type WormsTaxon } from "./worms.ts";
+
+const root = join(import.meta.dirname, "..");
+const snapshotDir = join(root, "data", "snapshots");
+const obisStartDate = "2000-01-01";
+
+async function toSpeciesObservations(
+  getJson: GetJson,
+  observations: Observation[],
+): Promise<SpeciesObservation[]> {
+  const belowSpecies = observations.filter((o) => o.taxonRank !== "species").map((o) => o.taxonId);
+  const parents = await fetchTaxa(getJson, belowSpecies, "en");
+  return observations.flatMap((o) => {
+    if (o.taxonRank === "species") {
+      return [{ inatId: o.taxonId, name: o.taxonName, observedOn: o.observedOn }];
+    }
+    const name = speciesName(o.taxonName, o.taxonRank);
+    const parent = parents.get(o.taxonId)?.ancestors?.find((a) => a.rank === "species");
+    return name && parent ? [{ inatId: parent.id, name, observedOn: o.observedOn }] : [];
+  });
+}
+
+async function resolveWorms(getJson: GetJson, names: string[]): Promise<Map<string, WormsTaxon>> {
+  const records = await matchNames(getJson, names);
+  const taxa = new Map<string, WormsTaxon>();
+  for (const [name, record] of records) {
+    const isCandidate = record.isMarine !== 0 || record.valid_AphiaID !== record.AphiaID;
+    if (isCandidate) taxa.set(name, await resolveTaxon(getJson, record));
+  }
+  return taxa;
+}
+
+async function refreshSpot(getJson: GetJson, spot: Spot) {
+  const log = (message: string) => console.log(`[${spot.id}] ${message}`);
+
+  const box = boundingBox(spot.area);
+  const candidates = (await fetchAnimalSpecies(getJson, box)).filter((s) => s.rank === "species");
+  const worms = await resolveWorms(
+    getJson,
+    candidates.map((s) => s.name),
+  );
+  const marine = candidates.filter((s) => worms.get(s.name)?.isMarine);
+  log(`${marine.length} of ${candidates.length} animal species in the box are marine`);
+
+  const fetched = await fetchObservations(
+    getJson,
+    box,
+    marine.map((s) => s.id),
+  );
+  const inside = fetched.filter((o) => contains(spot.area, [o.lng, o.lat]));
+  const observations = await toSpeciesObservations(getJson, inside);
+  log(`${observations.length} species-level observations inside the area`);
+
+  const marineIds = observations.filter((o) => worms.get(o.name)?.isMarine).map((o) => o.inatId);
+  const taxa = {
+    en: await fetchTaxa(getJson, marineIds, "en"),
+    de: await fetchTaxa(getJson, marineIds, "de"),
+  };
+  const obisTaxa = await fetchChecklist(getJson, toWkt(spot.area), obisStartDate);
+
+  const snapshot = derive({ spot: spot.id, observations, worms, taxa, obisTaxa });
+  await writeFile(join(snapshotDir, `${spot.id}.json`), `${JSON.stringify(snapshot, null, 2)}\n`);
+  log(
+    `${snapshot.marineSpecies} marine species in ${snapshot.families.length} families, gate ${
+      snapshot.passesGate ? "passed" : "failed"
+    }`,
+  );
+}
+
+const requested = process.argv.slice(2);
+const allSpots = await loadSpots(join(root, "spots"));
+const unknown = requested.filter((id) => !allSpots.some((spot) => spot.id === id));
+if (unknown.length > 0) {
+  console.error(
+    `Unknown spot ${unknown.join(", ")}. Spots: ${allSpots.map((s) => s.id).join(", ")}`,
+  );
+  process.exit(1);
+}
+const spots = allSpots.filter((spot) => requested.length === 0 || requested.includes(spot.id));
+const getJson = createGetJson(join(root, ".cache"));
+await mkdir(snapshotDir, { recursive: true });
+for (const spot of spots) await refreshSpot(getJson, spot);

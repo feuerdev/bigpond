@@ -1,0 +1,17 @@
+{
+  "id": "crete",
+  "name": { "en": "Crete", "de": "Kreta" },
+  "slug": { "en": "crete", "de": "kreta" },
+  "area": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [23.4, 34.8],
+        [26.4, 34.8],
+        [26.4, 35.75],
+        [23.4, 35.75],
+        [23.4, 34.8]
+      ]
+    ]
+  }
+}
