@@ -8,10 +8,12 @@ const licenseLabels: Record<Photo["license"], string> = {
 };
 
 export function shortCredit(photo: Photo): string {
-  const name = photo.attribution
+  const named = photo.attribution
     .replace(/^\(c\)\s*/i, "")
     .split(",")[0]!
     .trim();
+  const uploader = photo.attribution.match(/uploaded by (.+)$/)?.[1]?.trim();
+  const name = named === "no rights reserved" && uploader ? uploader : named;
   const isFree = photo.license === "cc0" || photo.license === "pd";
   return `${isFree ? "" : "© "}${name} · ${licenseLabels[photo.license]}`;
 }

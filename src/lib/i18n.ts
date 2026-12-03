@@ -95,7 +95,7 @@ export const ui = {
     mapNothing: "Nobody has photographed sea animals here yet.",
     mapNoRed: "No dangerous animals in these sightings",
     mapPicked: "The point you picked",
-    mapCredit: "Map: OpenFreeMap, OpenMapTiles, data from OpenStreetMap contributors",
+    mapCredit: "Map: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors",
     includesTier: { yellow: "Includes don't-touch species", red: "Includes dangerous species" },
     mapNear: (place: string) => `Near ${place}`,
     mapSummary: (species: number, km: number) =>
@@ -163,7 +163,7 @@ export const ui = {
     mapNothing: "Hier hat noch niemand Meerestiere fotografiert.",
     mapNoRed: "Keine gefährlichen Tiere in diesen Sichtungen",
     mapPicked: "Der gewählte Punkt",
-    mapCredit: "Karte: OpenFreeMap, OpenMapTiles, Daten von OpenStreetMap-Mitwirkenden",
+    mapCredit: "Karte: OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende",
     includesTier: { yellow: "Mit Arten zum Nicht-Anfassen", red: "Mit gefährlichen Arten" },
     mapNear: (place: string) => `Bei ${place}`,
     mapSummary: (species: number, km: number) =>

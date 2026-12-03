@@ -27,7 +27,7 @@ const url = (path: string) => new URL(path, Astro.site).href;
     <link rel="canonical" href={url(paths[lang])} />
     <link rel="alternate" hreflang="en" href={url(paths.en)} />
     <link rel="alternate" hreflang="de" href={url(paths.de)} />
-    <link rel="alternate" hreflang="x-default" href={url(paths.en)} />
+    <link rel="alternate" hreflang="x-default" href={url("/")} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url(paths[lang])} />

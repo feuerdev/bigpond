@@ -39,6 +39,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
   const [places, setPlaces] = useState<Place[]>([]);
   const [chosen, setChosen] = useState("");
   const pick = useRef<(lng: number, lat: number, place?: string) => void>(() => {});
+  const latestPick = useRef(0);
 
   pick.current = async (lng: number, lat: number, place?: string) => {
     const source = map.current?.getSource("pick") as GeoJSONSource | undefined;
@@ -53,13 +54,15 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
         { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [lng, lat] } },
       ],
     });
+    const id = ++latestPick.current;
     const spot = spots.find((s) => contains(s.area, [lng, lat]));
     if (spot) return setResult({ state: "spot", spot });
     setResult({ state: "loading" });
     try {
-      setResult({ state: "done", species: await fetchNearby(lat, lng, lang), place });
+      const species = await fetchNearby(lat, lng, lang);
+      if (id === latestPick.current) setResult({ state: "done", species, place });
     } catch {
-      setResult({ state: "error" });
+      if (id === latestPick.current) setResult({ state: "error" });
     }
   };
 
@@ -121,8 +124,15 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
 
   useEffect(() => {
     if (query.trim().length < 3 || query === chosen) return setPlaces([]);
-    const timer = setTimeout(async () => setPlaces(await searchPlaces(query, lang)), 300);
-    return () => clearTimeout(timer);
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      const found = await searchPlaces(query, lang);
+      if (!cancelled) setPlaces(found);
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [query, chosen, lang]);
 
   function goTo(lng: number, lat: number, place?: string) {
@@ -187,7 +197,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
         className="h-[32vh] min-h-56 overflow-hidden rounded-2xl ring-1 ring-pond-100 sm:h-[45vh] sm:min-h-72"
       />
       <p className="-mt-3 text-xs text-muted">
-        <a href="https://openfreemap.org" className="text-inherit">
+        <a href="https://www.openstreetmap.org/copyright" className="text-inherit">
           {t.mapCredit}
         </a>
       </p>
