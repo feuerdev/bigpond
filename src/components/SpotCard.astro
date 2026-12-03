@@ -12,11 +12,11 @@ const { spot, lang } = Astro.props;
 const t = ui[lang];
 const snapshot = snapshotOf(spot);
 const red = flaggedAnimals(snapshot).filter((a) => a.tier === "red").length;
-const leadCredit = () => (lead?.photo ? creditParts(lead.photo) : undefined);
 const lead = snapshot.families
   .flatMap((f) => f.species)
   .filter((s) => s.photo)
   .sort((a, b) => b.observations - a.observations)[0];
+const credit = lead?.photo && creditParts(lead.photo);
 ---
 
 <a
@@ -58,9 +58,9 @@ const lead = snapshot.families
     }
   </span>
   {
-    leadCredit() && (
+    credit && (
       <span class="text-xs font-normal text-muted">
-        {leadCredit()!.name} · <span class="whitespace-nowrap">{leadCredit()!.license}</span>
+        {credit.name} · <span class="whitespace-nowrap">{credit.license}</span>
       </span>
     )
   }
