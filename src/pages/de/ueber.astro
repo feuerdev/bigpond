@@ -1,0 +1,45 @@
+---
+import TextPage from "../../components/TextPage.astro";
+import { pages } from "../../lib/i18n.ts";
+---
+
+<TextPage
+  lang="de"
+  title="Über Big Pond"
+  description="Warum es Big Pond gibt und woher die Informationen stammen."
+  paths={pages.about}
+>
+  <p>
+    Wer nicht am Meer aufgewachsen ist, für den kann das Wasser ziemlich unheimlich sein. Sucht man nach
+    „gefährlichen Tieren" am Urlaubsstrand, findet man Horrorgeschichten über Haie und Quallen, aber
+    kein Gefühl dafür, was dort wirklich lebt.
+  </p>
+  <p>
+    Big Pond begann 2020 als iPhone-App mit einer einfachen Idee: zeigen, was an einem Ort lebt,
+    eingeteilt in harmlose Tiere, Tiere, die man nur anschauen und nicht anfassen sollte, und die wenigen,
+    die wirklich gefährlich sind. Diese Website ist ihr Nachfolger.
+  </p>
+  <h2>Woher die Informationen stammen</h2>
+  <ul>
+    <li>
+      <a href="https://www.inaturalist.org">iNaturalist</a>: Fotos von Tieren, die Menschen teilen und
+      die Community bestimmt. Verwendet werden nur Bestimmungen, bei denen sich die Community einig ist.
+    </li>
+    <li>
+      <a href="https://obis.org">OBIS</a>, das Ocean Biodiversity Information System: Nachweise aus
+      wissenschaftlichen Erhebungen. Big Pond ergänzt damit gefährliche Tiere, die selten fotografiert
+      werden.
+    </li>
+    <li>
+      <a href="https://www.marinespecies.org">WoRMS</a>, das World Register of Marine Species: welche
+      Tiere im Meer leben und wie sie eingeordnet werden.
+    </li>
+    <li>
+      Die Einstufungen stammen aus einer handgepflegten Liste auf Grundlage medizinischer und
+      wissenschaftlicher Quellen, etwa Divers Alert Network und International Shark Attack File. Jede
+      Einstufung nennt ihre Quellen.
+    </li>
+  </ul>
+  <p>Fotos stehen unter ihren eigenen freien Lizenzen, mit Nennung der Fotografin oder des Fotografen.</p>
+  <p>Big Pond wird von <a href="https://feuer.dev">Jannik Feuerhahn</a> gemacht.</p>
+</TextPage>

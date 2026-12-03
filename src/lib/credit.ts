@@ -1,0 +1,19 @@
+import type { Photo } from "../../pipeline/inat.ts";
+
+const licenseLabels: Record<Photo["license"], string> = {
+  cc0: "CC0",
+  "cc-by": "CC BY",
+  "cc-by-sa": "CC BY-SA",
+  pd: "Public domain",
+};
+
+export function shortCredit(photo: Photo): string {
+  const named = photo.attribution
+    .replace(/^\(c\)\s*/i, "")
+    .split(",")[0]!
+    .trim();
+  const uploader = photo.attribution.match(/uploaded by (.+)$/)?.[1]?.trim();
+  const name = named === "no rights reserved" && uploader ? uploader : named;
+  const isFree = photo.license === "cc0" || photo.license === "pd";
+  return `${isFree ? "" : "© "}${name} · ${licenseLabels[photo.license]}`;
+}

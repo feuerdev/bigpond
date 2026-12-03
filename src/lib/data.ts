@@ -1,0 +1,101 @@
+import type { DangerEntry, Tier } from "../../pipeline/danger.ts";
+import type {
+  FamilyEntry,
+  Localized as SnapshotLocalized,
+  RecordedEntry,
+  Snapshot,
+  SpeciesEntry,
+} from "../../pipeline/snapshot.ts";
+import type { Spot } from "../../pipeline/spots.ts";
+import dangerJson from "../../content/danger.json" with { type: "json" };
+import { countries, type Country } from "./countries.ts";
+import type { Lang } from "./i18n.ts";
+
+const spotFiles = import.meta.glob<Spot>("../../spots/*.json", { eager: true, import: "default" });
+const snapshotFiles = import.meta.glob<Snapshot>("../../data/snapshots/*.json", {
+  eager: true,
+  import: "default",
+});
+
+const dangerList = dangerJson as DangerEntry[];
+const snapshots = new Map(Object.values(snapshotFiles).map((s) => [s.spot, s]));
+
+export const spots: Spot[] = Object.values(spotFiles)
+  .filter((spot) => snapshots.get(spot.id)?.passesGate)
+  .sort((a, b) => a.name.en.localeCompare(b.name.en));
+
+export function snapshotOf(spot: Spot): Snapshot {
+  return snapshots.get(spot.id)!;
+}
+
+export function countryOf(spot: Spot): Country {
+  const country = countries[spot.country];
+  if (!country) throw new Error(`Unknown country ${spot.country} for spot ${spot.id}`);
+  return country;
+}
+
+export const countryCodes = [...new Set(spots.map((spot) => spot.country))];
+
+export function dangerEntry(aphiaId: number): DangerEntry {
+  const entry = dangerList.find((candidate) => candidate.aphiaId === aphiaId);
+  if (!entry) throw new Error(`No danger entry ${aphiaId}`);
+  return entry;
+}
+
+export function commonName(names: SnapshotLocalized, lang: Lang, fallback: string): string {
+  const name = lang === "en" ? names.en : names[lang];
+  return name ? name.charAt(0).toUpperCase() + name.slice(1) : fallback;
+}
+
+export type FlaggedAnimal = {
+  aphiaId: number;
+  name: string;
+  common: SnapshotLocalized;
+  tier: Tier;
+  entry: DangerEntry;
+  months?: number[];
+  observations?: number;
+  records?: number;
+  photo?: SpeciesEntry["photo"];
+  recordedOnly: boolean;
+};
+
+export function flaggedAnimals(snapshot: Snapshot): FlaggedAnimal[] {
+  const seen: FlaggedAnimal[] = snapshot.families.flatMap((family) =>
+    family.species.flatMap((species) =>
+      species.danger
+        ? [
+            {
+              aphiaId: species.aphiaId,
+              name: species.name,
+              common: species.common,
+              tier: species.danger.tier,
+              entry: dangerEntry(species.danger.entry),
+              months: species.months,
+              observations: species.observations,
+              photo: species.photo,
+              recordedOnly: false,
+            },
+          ]
+        : [],
+    ),
+  );
+  const recorded = snapshot.alsoRecorded.map((r: RecordedEntry): FlaggedAnimal => ({
+    aphiaId: r.aphiaId,
+    name: r.name,
+    common: r.common,
+    tier: r.danger.tier,
+    entry: dangerEntry(r.danger.entry),
+    records: r.records,
+    photo: r.photo,
+    recordedOnly: true,
+  }));
+  return [...seen, ...recorded];
+}
+
+export function familyTier(family: FamilyEntry): Tier | undefined {
+  const tiers = family.species.map((s) => s.danger?.tier);
+  if (tiers.includes("red")) return "red";
+  if (tiers.includes("yellow")) return "yellow";
+  return undefined;
+}

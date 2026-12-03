@@ -1,0 +1,13 @@
+---
+import type { Spot } from "../../../pipeline/spots.ts";
+import CountryPage from "../../components/CountryPage.astro";
+import SpotPage from "../../components/SpotPage.astro";
+import { slugPaths } from "../../lib/routes.ts";
+
+export const getStaticPaths = () => slugPaths("en");
+
+type Props = { spot?: Spot; code?: string };
+const { spot, code } = Astro.props;
+---
+
+{spot ? <SpotPage spot={spot} lang="en" /> : <CountryPage code={code!} lang="en" />}

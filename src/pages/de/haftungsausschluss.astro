@@ -1,0 +1,45 @@
+---
+import TextPage from "../../components/TextPage.astro";
+import { pages } from "../../lib/i18n.ts";
+---
+
+<TextPage
+  lang="de"
+  title="Haftungsausschluss"
+  description="Big Pond dient nur der Orientierung. Halte dich an Warnungen vor Ort und an die Rettungsschwimmer."
+  paths={pages.disclaimer}
+>
+  <p>
+    Big Pond zeigt, welche Meerestiere an einem Ort gesehen wurden und welche davon stechen, schneiden
+    oder beißen können. Die Seite dient nur der Orientierung. Sie ist kein Sicherheitsdienst, keine
+    medizinische Beratung und ersetzt keine Warnungen vor Ort.
+  </p>
+  <h2>Die Angaben sind unvollständig</h2>
+  <p>
+    Die Listen stammen aus Sichtungen, die Freiwillige auf iNaturalist teilen, und aus Nachweisen im
+    Ocean Biodiversity Information System (OBIS). Ein Tier, das niemand fotografiert oder erfasst hat,
+    fehlt, auch wenn es dort lebt. Ein aufgeführtes Tier kann selten sein oder dort nicht mehr vorkommen.
+    Über die Lage an einem bestimmten Tag sagen die Sichtungen nichts aus.
+  </p>
+  <h2>Einstufungen können falsch sein</h2>
+  <p>
+    Die Einstufungen „Harmlos", „Nicht anfassen" und „Gefährlich" fassen veröffentlichte Quellen
+    vereinfacht zusammen und gelten für ganze Tiergruppen. Für eine einzelne Art können sie falsch sein,
+    und Menschen reagieren unterschiedlich, zum Beispiel bei Allergien. Fehlt eine Einstufung, heißt das
+    nicht, dass man ein Tier gefahrlos anfassen kann.
+  </p>
+  <h2>Halte dich an Hinweise vor Ort</h2>
+  <p>
+    Beachte immer Strandflaggen, Schilder, Rettungsschwimmer und Behörden vor Ort. Wenn du gestochen,
+    gebissen oder verletzt wirst, hol dir medizinische Hilfe. Im Notfall wähle die örtliche Notrufnummer
+    (in der EU die 112).
+  </p>
+  <h2>Keine Haftung</h2>
+  <p>
+    Wir stellen diese Website kostenlos und ohne Gewähr für Richtigkeit, Vollständigkeit und Aktualität
+    bereit. Die Nutzung erfolgt auf eigene Gefahr. Soweit gesetzlich zulässig, haften wir nicht für
+    Schäden, die aus der Nutzung entstehen. Die Haftung für Vorsatz, grobe Fahrlässigkeit und für
+    Schäden aus der Verletzung von Leben, Körper oder Gesundheit bleibt unberührt, soweit sie gesetzlich
+    nicht ausgeschlossen werden kann.
+  </p>
+</TextPage>

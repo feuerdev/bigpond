@@ -1,0 +1,74 @@
+---
+import TextPage from "../../components/TextPage.astro";
+import { imprintUrl, pages } from "../../lib/i18n.ts";
+---
+
+<TextPage
+  lang="de"
+  title="Datenschutz"
+  description="Welche Daten Big Pond beim Besuch verarbeitet."
+  paths={pages.privacy}
+>
+  <p>Diese Erklärung gilt für bigpond.feuer.dev. Stand: 3. Dezember 2026.</p>
+  <h2>Kontakt</h2>
+  <p>
+    Verantwortlich für diese Website ist Jannik Feuerhahn. Für Fragen oder Anfragen zum Datenschutz
+    schreib an <a href="mailto:jannik@feuer.dev">jannik@feuer.dev</a>. Die Postanschrift steht im
+    <a href={imprintUrl}>Impressum</a>.
+  </p>
+  <h2>Besuch der Website</h2>
+  <p>
+    Big Pond ist eine statische Website auf GitHub Pages. Dein Browser übermittelt GitHub die Daten, die
+    zum Abrufen der Seiten nötig sind, darunter deine IP-Adresse und Angaben zur Anfrage. GitHub
+    protokolliert nach eigenen Angaben IP-Adressen zu Sicherheitszwecken. Dieses Hosting ist nötig, um
+    die Website sicher bereitzustellen, auf Grundlage des berechtigten Interesses nach Art. 6 Abs. 1
+    lit. f DSGVO. GitHub verantwortet seine Protokolle und deren Speicherdauer und kann Daten in den USA
+    verarbeiten. Siehe die
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      >Datenschutzerklärung von GitHub</a
+    >.
+  </p>
+  <p>
+    Fotos sind Kopien auf dieser Website. Beim Ansehen gehen also keine Anfragen an iNaturalist oder
+    andere Bildquellen. Links zu Fotoseiten, Quellen und anderen Websites übermitteln erst Daten an deren
+    Anbieter, wenn du ihnen folgst.
+  </p>
+  <h2>Die Karte</h2>
+  <p>
+    Die Kartenseite lädt Daten direkt in deinem Browser von anderen Diensten. Diese erhalten dabei
+    deine IP-Adresse und Angaben zur Anfrage:
+  </p>
+  <ul>
+    <li>
+      <a href="https://openfreemap.org">OpenFreeMap</a> für die Kartenkacheln, wenn du die Kartenseite
+      öffnest.
+    </li>
+    <li>
+      <a href="https://photon.komoot.io">Photon</a> von komoot für die Ortssuche, mit dem Text, den du
+      ins Suchfeld eingibst.
+    </li>
+    <li>
+      <a href="https://www.inaturalist.org">iNaturalist</a> und das
+      <a href="https://www.marinespecies.org">World Register of Marine Species</a> für die Tiere rund
+      um den gewählten Punkt, mit dessen Koordinaten.
+    </li>
+  </ul>
+  <p>
+    „Mein Standort" fragt deinen Browser nach deiner Position. Sie wird nur genutzt, um die Karte
+    auszurichten und Tiere zu suchen, und nicht gespeichert. Diese Verarbeitung ist nötig, um die
+    Funktion bereitzustellen, die du nutzt, auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.
+  </p>
+  <h2>Cookies</h2>
+  <p>Big Pond setzt keine Cookies und nutzt keine Werbetracker.</p>
+  <h2>E-Mail</h2>
+  <p>
+    Wenn du eine Korrektur an bigpond@feuer.dev schickst, werden deine Adresse und Nachricht zur
+    Bearbeitung genutzt und gelöscht, sobald sie nicht mehr gebraucht werden.
+  </p>
+  <h2>Deine Rechte</h2>
+  <p>
+    Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung, auf
+    Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen und auf Datenübertragbarkeit.
+    Außerdem kannst du dich bei einer Datenschutzaufsichtsbehörde beschweren.
+  </p>
+</TextPage>

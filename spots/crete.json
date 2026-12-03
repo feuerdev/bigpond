@@ -1,7 +1,18 @@
 {
   "id": "crete",
-  "name": { "en": "Crete", "de": "Kreta" },
-  "slug": { "en": "crete", "de": "kreta" },
+  "name": {
+    "en": "Crete",
+    "de": "Kreta"
+  },
+  "inName": {
+    "en": "in Crete",
+    "de": "auf Kreta"
+  },
+  "slug": {
+    "en": "crete",
+    "de": "kreta"
+  },
+  "country": "gr",
   "area": {
     "type": "Polygon",
     "coordinates": [

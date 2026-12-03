@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import dangerJson from "../../content/danger.json" with { type: "json" };
+import { snapshotOf, spots } from "../lib/data.ts";
+import { pages, ui, type Lang } from "../lib/i18n.ts";
+import { spotPath } from "../lib/paths.ts";
+import LiveMap from "./LiveMap.tsx";
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const mapSpots = spots.map((spot) => ({
+  name: spot.name[lang],
+  path: spotPath(spot, lang),
+  area: spot.area,
+}));
+const dangerList = dangerJson.map(({ aphiaId, inatId, tier, reason }) => ({
+  aphiaId,
+  inatId,
+  tier: tier as "yellow" | "red",
+  reason,
+}));
+const familyNames: Record<string, { en?: string; de?: string }> = {};
+for (const spot of spots) {
+  for (const family of snapshotOf(spot).families) {
+    familyNames[family.name] ??= family.common;
+  }
+}
+---
+
+<Layout lang={lang} title={`${t.mapTitle} | Big Pond`} description={t.mapDescription} paths={pages.map}>
+  <div class="mx-auto max-w-5xl px-4 py-6">
+    <h1 class="text-3xl font-bold tracking-tight">{t.mapTitle}</h1>
+    <p class="mt-2 text-pond-700">{t.mapDescription}</p>
+    <div class="mt-4">
+      <LiveMap client:only="react" lang={lang} spots={mapSpots} dangerList={dangerList} familyNames={familyNames} />
+    </div>
+  </div>
+</Layout>

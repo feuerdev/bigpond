@@ -5,7 +5,9 @@ import type { Area } from "./geo.ts";
 export type Spot = {
   id: string;
   name: { en: string; de: string };
+  inName: { en: string; de: string };
   slug: { en: string; de: string };
+  country: string;
   area: Area;
 };
 

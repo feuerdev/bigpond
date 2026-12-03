@@ -1,0 +1,266 @@
+---
+import type { Spot } from "../../pipeline/spots.ts";
+import Layout from "../layouts/Layout.astro";
+import {
+  commonName,
+  countryOf,
+  familyTier,
+  flaggedAnimals,
+  snapshotOf,
+  type FlaggedAnimal,
+} from "../lib/data.ts";
+import { formatNumber, monthNames, pages, reportAddress, ui, type Lang } from "../lib/i18n.ts";
+import { countryPath, spotPaths } from "../lib/paths.ts";
+import { monthlyEffort, peakMonths } from "../lib/seasons.ts";
+import Credit from "./Credit.astro";
+import Photo from "./Photo.astro";
+import TierBadge from "./TierBadge.astro";
+
+type Props = { spot: Spot; lang: Lang };
+const { spot, lang } = Astro.props;
+const t = ui[lang];
+const snapshot = snapshotOf(spot);
+const country = countryOf(spot);
+const flagged = flaggedAnimals(snapshot);
+const red = flagged.filter((a) => a.tier === "red");
+const yellow = flagged.filter((a) => a.tier === "yellow");
+const featuredFamilies = 6;
+const featured = snapshot.families
+  .filter((family) => family.species.some((s) => s.photo))
+  .slice(0, featuredFamilies);
+const others = snapshot.families.filter((family) => !featured.includes(family));
+const effort = monthlyEffort(snapshot.families.flatMap((f) => f.species.map((s) => s.months)));
+
+const yellowGroups = [...Map.groupBy(yellow, (a) => a.entry.aphiaId).values()].sort(
+  (a, b) => total(b) - total(a),
+);
+
+function total(animals: FlaggedAnimal[]) {
+  return animals.reduce((sum, a) => sum + (a.observations ?? 0), 0);
+}
+
+function familyNameFor(entryId: number): string | undefined {
+  const family = snapshot.families.find((f) => f.aphiaId === entryId);
+  return family && commonName(family.common, lang, family.name);
+}
+
+function season(animal: FlaggedAnimal): string | undefined {
+  const months = animal.months ? peakMonths(animal.months, effort) : [];
+  if (months.length === 0) return undefined;
+  const names = monthNames[lang];
+  return months.length === 1
+    ? names[months[0]!]
+    : `${names[months[0]!]}–${names[months.at(-1)!]}`;
+}
+
+const title = `${t.spotTitle(spot.inName[lang])} | Big Pond`;
+const description = t.spotDescription(spot.inName[lang], snapshot.marineSpecies);
+const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: ${spot.name.en}`)}`;
+---
+
+<Layout lang={lang} title={title} description={description} paths={spotPaths(spot)}>
+  <article class="mx-auto max-w-5xl px-4 pb-12">
+    <nav class="pt-4 text-sm" aria-label="Breadcrumb">
+      <a href={pages.home[lang]}>{t.home}</a>
+      <span aria-hidden="true" class="mx-1 text-pond-700">/</span>
+      <a href={countryPath(spot.country, lang)}>{country.name[lang]}</a>
+    </nav>
+
+    <h1 class="pt-3 pb-5 text-3xl sm:text-4xl font-bold tracking-tight">
+      {t.spotTitle(spot.inName[lang])}
+    </h1>
+
+    {
+      red.length > 0 ? (
+        <section
+          aria-labelledby="red-heading"
+          class="rounded-2xl border-2 border-danger-edge bg-danger-bg p-4 sm:p-6"
+        >
+          <h2 id="red-heading" class="flex items-start gap-2 text-xl font-semibold text-danger-fg">
+            <svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0" aria-hidden="true">
+              <path
+                d="M10 3L2 17h16L10 3zM10 8v4M10 14.5v.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            {t.redHeadingCount(red.length)}
+          </h2>
+          <p class="mt-1 text-danger-fg">{t.redIntro}</p>
+          <ul class="mt-3 grid sm:mt-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
+            {red.map((animal) => (
+              <li class="flex flex-col border-t border-danger-edge/40 py-3 first:border-0 sm:rounded-xl sm:border-0 sm:bg-white sm:p-3">
+                <div class="flex items-start gap-3">
+                  {animal.photo && (
+                    <Photo
+                      photo={animal.photo}
+                      alt={commonName(animal.common, lang, animal.name)}
+                      width={96}
+                      aspect="aspect-square"
+                      class="w-24 shrink-0 rounded-lg"
+                    />
+                  )}
+                  <div class="min-w-0">
+                    <p class="font-semibold leading-snug">
+                      {commonName(animal.common, lang, animal.name)}
+                    </p>
+                    <p class="mt-1 text-sm">{animal.entry.reason[lang]}</p>
+                    <p class="mt-1 text-xs font-medium text-danger-fg">
+                      {animal.recordedOnly
+                        ? t.recordedByScientists
+                        : season(animal) && t.mostlySeen(season(animal)!)}
+                    </p>
+                  </div>
+                </div>
+                {animal.photo && <Credit photo={animal.photo} class="mt-auto pt-2" />}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <section class="flex items-start gap-2 rounded-2xl border-2 border-safe-edge bg-safe-bg p-4 sm:p-5">
+          <svg viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-safe-fg" aria-hidden="true">
+            <path
+              d="M5 10.5l3 3 7-7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <h2 class="text-lg font-semibold text-safe-fg">{t.noRed}</h2>
+        </section>
+      )
+    }
+
+    {
+      yellow.length > 0 && (
+        <details class="group mt-3 rounded-2xl border-2 border-caution-edge bg-caution-bg">
+          <summary class="flex cursor-pointer list-none items-center gap-2 p-4 font-semibold text-caution-fg">
+            <svg viewBox="0 0 20 20" class="size-5 shrink-0" aria-hidden="true">
+              <path
+                d="M10 3v8M10 14.5v.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>{t.yellowLabel(yellow.length)}</span>
+            <svg
+              viewBox="0 0 20 20"
+              class="ml-auto size-5 shrink-0 transition group-open:rotate-180"
+              aria-hidden="true"
+            >
+              <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </summary>
+          <div class="px-4 pb-4">
+            <p class="text-caution-fg">{t.yellowIntro}</p>
+            <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+              {yellowGroups.map((group) => (
+                <li class="rounded-xl bg-white p-3">
+                  <p class="font-semibold">
+                    {familyNameFor(group[0]!.entry.aphiaId) ??
+                      group.map((a) => commonName(a.common, lang, a.name)).join(", ")}
+                  </p>
+                  <p class="mt-1 text-sm">{group[0]!.entry.reason[lang]}</p>
+                  <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
+                    {group.slice(0, 6).map((a) => (
+                      <li>
+                        {commonName(a.common, lang, a.name)}
+                        {season(a) && <span class="text-caution-fg"> ({season(a)})</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      )
+    }
+
+    <p class="mt-3 text-sm text-muted">
+      {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
+    </p>
+
+    <section aria-labelledby="families-heading" class="mt-10">
+      <h2 id="families-heading" class="text-2xl font-semibold">{t.familiesHeading}</h2>
+      <p class="mt-1 text-sm text-muted">
+        {t.spotStats(snapshot.marineSpecies, formatNumber(lang, snapshot.observations))}
+      </p>
+      <ul class="mt-4 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          featured.map((family) => {
+            const lead = family.species.find((s) => s.photo);
+            const tier = familyTier(family);
+            return (
+              <li class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-pond-100">
+                {lead?.photo && (
+                  <Photo
+                    photo={lead.photo}
+                    alt={commonName(lead.common, lang, lead.name)}
+                    width={360}
+                    aspect="aspect-video sm:aspect-[3/2]"
+                  />
+                )}
+                <div class="flex flex-1 flex-col p-4">
+                  <h3 class="font-semibold leading-snug">
+                    {commonName(family.common, lang, family.name)}
+                  </h3>
+                  {tier && (
+                    <span class="mt-1">
+                      <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />
+                    </span>
+                  )}
+                  <p class="mt-1 text-sm">
+                    {family.species
+                      .slice(0, 3)
+                      .map((s) => commonName(s.common, lang, s.name))
+                      .join("\u00a0· ")}
+                  </p>
+                  <p class="mt-1 text-sm text-muted">{t.speciesCount(family.species.length)}</p>
+                  {lead?.photo && <Credit photo={lead.photo} class="mt-auto pt-3" />}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+      {
+        others.length > 0 && (
+          <details class="group mt-6">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-pond-700">
+              {t.moreFamilies(others.length)}
+              <svg viewBox="0 0 20 20" class="size-5 transition group-open:rotate-180" aria-hidden="true">
+                <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </summary>
+            <ul class="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
+              {others.map((family) => {
+                const tier = familyTier(family);
+                return (
+                  <li class="flex items-center justify-between gap-2 border-b border-pond-100 py-1.5">
+                    <span>
+                      {commonName(family.common, lang, family.name)}
+                      <span class="text-muted"> · {t.speciesCount(family.species.length)}</span>
+                    </span>
+                    {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        )
+      }
+    </section>
+
+    <p class="mt-8 text-sm text-pond-700">
+      {t.reportError} <a href={mailto}>{t.reportErrorLink}</a>
+    </p>
+  </article>
+</Layout>

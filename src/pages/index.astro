@@ -1,0 +1,20 @@
+---
+import { pages } from "../lib/i18n.ts";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Big Pond</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${pages.home.en}`} />
+    <script is:inline>
+      if ((navigator.language || "").toLowerCase().startsWith("de")) location.replace("/de");
+      else location.replace("/en");
+    </script>
+  </head>
+  <body>
+    <a href={pages.home.en}>English</a> · <a href={pages.home.de}>Deutsch</a>
+  </body>
+</html>

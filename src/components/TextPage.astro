@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro";
+import type { Lang, Localized } from "../lib/i18n.ts";
+
+type Props = { lang: Lang; title: string; description: string; paths: Localized };
+const { lang, title, description, paths } = Astro.props;
+---
+
+<Layout lang={lang} title={`${title} | Big Pond`} description={description} paths={paths}>
+  <article
+    class="mx-auto max-w-2xl px-4 py-8 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-1"
+  >
+    <h1 class="text-3xl font-bold tracking-tight">{title}</h1>
+    <slot />
+  </article>
+</Layout>

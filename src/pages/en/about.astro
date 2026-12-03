@@ -1,0 +1,45 @@
+---
+import TextPage from "../../components/TextPage.astro";
+import { pages } from "../../lib/i18n.ts";
+---
+
+<TextPage
+  lang="en"
+  title="About Big Pond"
+  description="Why Big Pond exists and where its information comes from."
+  paths={pages.about}
+>
+  <p>
+    If you didn't grow up by the sea, the water can feel like a big unknown. Search for "dangerous
+    animals" at your holiday beach and you get shark and jellyfish horror stories, with no sense of
+    what is actually there.
+  </p>
+  <p>
+    Big Pond started in 2020 as an iPhone app with a simple idea: show what lives at a place, sorted
+    into harmless animals, animals you should look at but not touch, and the few that are really
+    dangerous. This website is its successor.
+  </p>
+  <h2>Where the information comes from</h2>
+  <ul>
+    <li>
+      <a href="https://www.inaturalist.org">iNaturalist</a>: photos of animals that people share and the
+      community identifies. Only identifications the community agrees on are used.
+    </li>
+    <li>
+      <a href="https://obis.org">OBIS</a>, the Ocean Biodiversity Information System: records from
+      scientific surveys. Big Pond uses them to add dangerous animals that are rarely photographed.
+    </li>
+    <li>
+      <a href="https://www.marinespecies.org">WoRMS</a>, the World Register of Marine Species: which
+      animals live in the sea, and how they are grouped.
+    </li>
+    <li>
+      The ratings come from a hand-made list based on medical and scientific sources, such as Divers
+      Alert Network and the International Shark Attack File. Each rating names its sources.
+    </li>
+  </ul>
+  <p>
+    Photos are shown under their own open licences, with credit to the photographer on each photo.
+  </p>
+  <p>Big Pond is made by <a href="https://feuer.dev">Jannik Feuerhahn</a>.</p>
+</TextPage>

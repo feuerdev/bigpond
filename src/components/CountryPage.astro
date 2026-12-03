@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { spots } from "../lib/data.ts";
+import { countries } from "../lib/countries.ts";
+import { pages, ui, type Lang } from "../lib/i18n.ts";
+import { countryPaths } from "../lib/paths.ts";
+import SpotCard from "./SpotCard.astro";
+
+type Props = { code: string; lang: Lang };
+const { code, lang } = Astro.props;
+const t = ui[lang];
+const country = countries[code]!;
+const countrySpots = spots.filter((s) => s.country === code);
+---
+
+<Layout
+  lang={lang}
+  title={`${t.hubTitle(country.inName[lang])} | Big Pond`}
+  description={t.hubDescription(country.inName[lang])}
+  paths={countryPaths(code)}
+>
+  <div class="mx-auto max-w-5xl px-4 pb-12">
+    <nav class="pt-4 text-sm" aria-label="Breadcrumb"><a href={pages.home[lang]}>{t.home}</a></nav>
+    <h1 class="pt-3 text-3xl sm:text-4xl font-bold tracking-tight">{t.hubTitle(country.inName[lang])}</h1>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        countrySpots.map((spot) => (
+          <li>
+            <SpotCard spot={spot} lang={lang} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Layout>
