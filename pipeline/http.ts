@@ -26,7 +26,16 @@ export function createGetJson(cacheDir: string): GetJson {
     const host = new URL(url).host;
     for (let attempt = 1; ; attempt++) {
       await throttle(host);
-      const response = await fetch(url, { headers: { "User-Agent": userAgent } });
+      const response = await fetch(url, { headers: { "User-Agent": userAgent } }).catch(
+        (error: unknown) => {
+          if (attempt === 4) throw error;
+          return undefined;
+        },
+      );
+      if (!response) {
+        await new Promise((resolve) => setTimeout(resolve, 2000 * 2 ** attempt));
+        continue;
+      }
       if (response.status === 204) return null;
       if (response.ok) return response.json();
       if (!retryStatuses.has(response.status) || attempt === 4) {
