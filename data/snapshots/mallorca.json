@@ -1,7 +1,7 @@
 {
   "spot": "mallorca",
-  "observations": 9697,
-  "marineSpecies": 556,
+  "observations": 9691,
+  "marineSpecies": 553,
   "passesGate": true,
   "families": [
     {
@@ -11696,93 +11696,6 @@
       ]
     },
     {
-      "aphiaId": 106048,
-      "name": "Lepadidae",
-      "common": {
-        "en": "Goose Barnacles"
-      },
-      "observations": 6,
-      "species": [
-        {
-          "aphiaId": 212557,
-          "inatId": 889815,
-          "name": "Lepas (Lepas) indica",
-          "common": {},
-          "observations": 3,
-          "months": [
-            0,
-            0,
-            0,
-            0,
-            1,
-            0,
-            0,
-            2,
-            0,
-            0,
-            0,
-            0
-          ],
-          "photo": {
-            "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/34122417/medium.png",
-            "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY), uploaded by Thomas Mesaglio",
-            "license": "cc-by",
-            "source": "https://www.inaturalist.org/photos/34122417"
-          }
-        },
-        {
-          "aphiaId": 733358,
-          "inatId": 329099,
-          "name": "Lepas (Lepas) pectinata",
-          "common": {
-            "en": "Small Goose Barnacle"
-          },
-          "observations": 2,
-          "months": [
-            0,
-            0,
-            0,
-            1,
-            0,
-            1,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "photo": {
-            "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60680034/medium.jpg",
-            "attribution": "(c) Smithsonian Environmental Research Center, some rights reserved (CC BY)",
-            "license": "cc-by",
-            "source": "https://www.inaturalist.org/photos/60680034"
-          }
-        },
-        {
-          "aphiaId": 733353,
-          "inatId": 546703,
-          "name": "Lepas (Lepas) hillii",
-          "common": {},
-          "observations": 1,
-          "months": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            1
-          ]
-        }
-      ]
-    },
-    {
       "aphiaId": 106797,
       "name": "Stenopodidae",
       "common": {
@@ -14311,44 +14224,6 @@
       ]
     },
     {
-      "aphiaId": 23038,
-      "name": "Fasciolariidae",
-      "common": {
-        "en": "Tulip and Spindle Shells",
-        "de": "Spindelschnecken"
-      },
-      "observations": 2,
-      "species": [
-        {
-          "aphiaId": 607879,
-          "inatId": 1647789,
-          "name": "Tarantinaea lignaria",
-          "common": {},
-          "observations": 2,
-          "months": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            2,
-            0,
-            0,
-            0,
-            0
-          ],
-          "photo": {
-            "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152979040/medium.jpeg",
-            "attribution": "(c) Katerina Kalogerini, some rights reserved (CC BY), uploaded by Katerina Kalogerini",
-            "license": "cc-by",
-            "source": "https://www.inaturalist.org/photos/152979040"
-          }
-        }
-      ]
-    },
-    {
       "aphiaId": 131633,
       "name": "Halichondriidae",
       "common": {},
@@ -14403,6 +14278,45 @@
             0,
             0
           ]
+        }
+      ]
+    },
+    {
+      "aphiaId": 106048,
+      "name": "Lepadidae",
+      "common": {
+        "en": "Goose Barnacles"
+      },
+      "observations": 2,
+      "species": [
+        {
+          "aphiaId": 733358,
+          "inatId": 329099,
+          "name": "Lepas (Lepas) pectinata",
+          "common": {
+            "en": "Small Goose Barnacle"
+          },
+          "observations": 2,
+          "months": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "photo": {
+            "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60680034/medium.jpg",
+            "attribution": "(c) Smithsonian Environmental Research Center, some rights reserved (CC BY)",
+            "license": "cc-by",
+            "source": "https://www.inaturalist.org/photos/60680034"
+          }
         }
       ]
     },
