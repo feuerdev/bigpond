@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { countryCodes, spots } from "../lib/data.ts";
+import { countryCodes, hubCodes, spots } from "../lib/data.ts";
 import { countries } from "../lib/countries.ts";
 import { pages, ui, type Lang } from "../lib/i18n.ts";
 import { countryPath } from "../lib/paths.ts";
@@ -36,9 +36,13 @@ const byCountry = countryCodes
         byCountry.map(({ code, country, spots }) => (
           <section>
             <h2 class="text-xl font-semibold">
-              <a href={countryPath(code, lang)} class="text-pond-900 no-underline hover:underline">
-                {country.name[lang]}
-              </a>
+              {hubCodes.includes(code) ? (
+                <a href={countryPath(code, lang)} class="text-pond-900 no-underline hover:underline">
+                  {country.name[lang]}
+                </a>
+              ) : (
+                country.name[lang]
+              )}
             </h2>
             <ul class="mt-3 flex flex-col gap-3">
               {spots.map((spot) => (

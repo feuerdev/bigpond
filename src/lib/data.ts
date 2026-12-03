@@ -8,6 +8,7 @@ import type {
 } from "../../pipeline/snapshot.ts";
 import type { Spot } from "../../pipeline/spots.ts";
 import dangerJson from "../../content/danger.json" with { type: "json" };
+import familyJson from "../../content/families.json" with { type: "json" };
 import { countries, type Country } from "./countries.ts";
 import type { Lang } from "./i18n.ts";
 
@@ -18,6 +19,12 @@ const snapshotFiles = import.meta.glob<Snapshot>("../../data/snapshots/*.json", 
 });
 
 const dangerList = dangerJson as DangerEntry[];
+const familyNames = familyJson as Record<string, SnapshotLocalized>;
+const introFiles = import.meta.glob<string>("../../content/intros/*.md", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
 const snapshots = new Map(Object.values(snapshotFiles).map((s) => [s.spot, s]));
 
 export const spots: Spot[] = Object.values(spotFiles)
@@ -35,11 +42,23 @@ export function countryOf(spot: Spot): Country {
 }
 
 export const countryCodes = [...new Set(spots.map((spot) => spot.country))];
+export const hubCodes = countryCodes.filter(
+  (code) => spots.filter((spot) => spot.country === code).length >= 2,
+);
 
 export function dangerEntry(aphiaId: number): DangerEntry {
   const entry = dangerList.find((candidate) => candidate.aphiaId === aphiaId);
   if (!entry) throw new Error(`No danger entry ${aphiaId}`);
   return entry;
+}
+
+export function introOf(spot: Spot, lang: Lang): string[] {
+  const text = introFiles[`../../content/intros/${spot.id}.${lang}.md`];
+  return text ? text.trim().split(/\n\s*\n/) : [];
+}
+
+export function familyName(family: FamilyEntry, lang: Lang): string {
+  return commonName({ ...family.common, ...familyNames[family.name] }, lang, family.name);
 }
 
 export function commonName(names: SnapshotLocalized, lang: Lang, fallback: string): string {

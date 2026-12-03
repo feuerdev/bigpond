@@ -9,6 +9,7 @@ const minIntervalMs: Record<string, number> = {
   "api.inaturalist.org": 1100,
   "www.marinespecies.org": 250,
   "api.obis.org": 500,
+  "nominatim.openstreetmap.org": 1100,
 };
 const retryStatuses = new Set([429, 500, 502, 503, 504]);
 

@@ -4,10 +4,13 @@ Shows beachgoers which sea animals live at a coast and which ones to watch out f
 
 ## Structure
 
-- `spots/`: one JSON file per spot: names and URL slugs in English and German, and the sea area as a GeoJSON polygon.
+- `spots/`: one JSON file per spot: names, URL slugs and "in <place>" phrases in English and German, the country, the OpenStreetMap relation (`osm`) and the sea area as a GeoJSON polygon. `pnpm areas <spot>` regenerates the area from the OSM boundary plus 10 km of sea. Spots without `osm` keep a hand-drawn area.
 - `pipeline/`: the refresh script and its parts. It lists the animal species iNaturalist has around each spot (birds left out), keeps the ones WoRMS marks as marine, fetches their sightings inside the spot's area, groups them by WoRMS family and adds common names and openly licensed photos.
 - `content/danger.json`: the curated danger list. Each entry rates a WoRMS taxon yellow ("look, don't touch") or red (can kill or seriously injure a swimmer) and covers every species below it. The most specific entry wins. Every entry needs a reason in English and German and at least one source that supports it. Red is only for animals that can kill or seriously injure a swimmer.
 - `data/snapshots/`: one generated JSON file per spot. Never edit these by hand.
+- `content/intros/<spot>.<lang>.md`: the short intro under each spot title, one paragraph per blank line.
+- `content/families.json`: common names for WoRMS families, in English and German, that replace iNaturalist's names where those are missing or awkward.
+- `src/`: the Astro site. Country pages only exist for countries with at least two spots.
 
 ## Data refresh
 

@@ -1,0 +1,30 @@
+{
+  "id": "sharm-el-sheikh",
+  "name": {
+    "en": "Sharm El Sheikh",
+    "de": "Sharm El-Sheikh"
+  },
+  "inName": {
+    "en": "in Sharm El Sheikh",
+    "de": "in Sharm El-Sheikh"
+  },
+  "slug": {
+    "en": "sharm-el-sheikh",
+    "de": "sharm-el-sheikh"
+  },
+  "country": "eg",
+  "area": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [34.15, 27.68],
+        [34.4, 27.68],
+        [34.55, 27.95],
+        [34.52, 28.15],
+        [34.35, 28.15],
+        [34.2, 27.95],
+        [34.15, 27.68]
+      ]
+    ]
+  }
+}

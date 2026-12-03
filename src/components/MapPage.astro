@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import dangerJson from "../../content/danger.json" with { type: "json" };
-import { snapshotOf, spots } from "../lib/data.ts";
+import { familyName, snapshotOf, spots } from "../lib/data.ts";
 import { pages, ui, type Lang } from "../lib/i18n.ts";
 import { spotPath } from "../lib/paths.ts";
 import LiveMap from "./LiveMap.tsx";
@@ -24,7 +24,7 @@ const dangerList = dangerJson.map(({ aphiaId, inatId, tier, reason }) => ({
 const familyNames: Record<string, { en?: string; de?: string }> = {};
 for (const spot of spots) {
   for (const family of snapshotOf(spot).families) {
-    familyNames[family.name] ??= family.common;
+    familyNames[family.name] ??= { en: familyName(family, "en"), de: familyName(family, "de") };
   }
 }
 ---
