@@ -161,3 +161,19 @@ export async function fetchTaxa(
   }
   return taxa;
 }
+
+export async function findSpeciesIds(
+  getJson: GetJson,
+  names: string[],
+): Promise<Map<string, number>> {
+  const ids = new Map<string, number>();
+  for (const name of [...new Set(names)].sort()) {
+    const params = new URLSearchParams({ q: name, rank: "species", per_page: "5" });
+    const body = (await getJson(`${api}/v1/taxa?${params}`, { cache: true })) as {
+      results: { id: number; name: string }[];
+    };
+    const match = body.results.find((taxon) => taxon.name === name);
+    if (match) ids.set(name, match.id);
+  }
+  return ids;
+}

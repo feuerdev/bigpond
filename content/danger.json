@@ -1,0 +1,1214 @@
+[
+  {
+    "name": "Carcharhinus leucas",
+    "rank": "Species",
+    "aphiaId": 105792,
+    "inatId": 84996,
+    "tier": "red",
+    "reason": {
+      "en": "Bull sharks have caused many recorded unprovoked bites on people, including fatal ones.",
+      "de": "Bullenhaie haben viele dokumentierte unprovozierte Bisse bei Menschen verursacht, auch tödliche."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Carcharhinus longimanus",
+    "rank": "Species",
+    "aphiaId": 105794,
+    "inatId": 96760,
+    "tier": "red",
+    "reason": {
+      "en": "Oceanic whitetip sharks have caused recorded unprovoked bites on people, some of them fatal.",
+      "de": "Weißspitzen-Hochseehaie haben dokumentierte unprovozierte Bisse bei Menschen verursacht, einige davon tödlich."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Carcharodon carcharias",
+    "rank": "Species",
+    "aphiaId": 105838,
+    "inatId": 50873,
+    "tier": "red",
+    "reason": {
+      "en": "White sharks account for the most recorded unprovoked bites on people, some of them fatal.",
+      "de": "Auf Weiße Haie gehen die meisten dokumentierten unprovozierten Bisse bei Menschen zurück, einige davon tödlich."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Carukiidae",
+    "rank": "Family",
+    "aphiaId": 484724,
+    "inatId": 632186,
+    "tier": "red",
+    "reason": {
+      "en": "Tiny, hard-to-see box jellyfish that cause Irukandji syndrome: severe whole-body pain and circulation problems that need hospital care.",
+      "de": "Winzige, kaum sichtbare Würfelquallen, die das Irukandji-Syndrom auslösen: starke Schmerzen im ganzen Körper und Kreislaufprobleme, die ins Krankenhaus gehören."
+    },
+    "sources": [
+      {
+        "title": "Chapter 1: Envenomations - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/envenomations/"
+      },
+      {
+        "title": "Jellyfish Stings and Their Management: A Review (Marine Drugs, 2013)",
+        "url": "https://www.mdpi.com/1660-3397/11/2/523"
+      }
+    ]
+  },
+  {
+    "name": "Chirodropidae",
+    "rank": "Family",
+    "aphiaId": 157922,
+    "inatId": 321670,
+    "tier": "red",
+    "reason": {
+      "en": "Box jellyfish such as Chironex. A sting causes severe pain and can be fatal within minutes. Call emergency services at once.",
+      "de": "Würfelquallen wie Chironex. Ein Stich verursacht starke Schmerzen und kann innerhalb von Minuten tödlich sein. Sofort den Notruf wählen."
+    },
+    "sources": [
+      {
+        "title": "Chapter 1: Envenomations - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/envenomations/"
+      },
+      {
+        "title": "Jellyfish stings - types, symptoms and treatment | healthdirect",
+        "url": "https://www.healthdirect.gov.au/jellyfish-stings"
+      }
+    ]
+  },
+  {
+    "name": "Conus geographus",
+    "rank": "Species",
+    "aphiaId": 215499,
+    "inatId": 136427,
+    "tier": "red",
+    "reason": {
+      "en": "The geography cone has caused almost all recorded human deaths from cone snail stings. Never pick up cone-shaped shells.",
+      "de": "Die Landkarten-Kegelschnecke ist für fast alle dokumentierten Todesfälle durch Kegelschnecken verantwortlich. Kegelförmige Gehäuse nie aufheben."
+    },
+    "sources": [
+      {
+        "title": "Conus Envenomation of Humans: In Fact and Fiction (Toxins, 2019)",
+        "url": "https://www.mdpi.com/2072-6651/11/1/10"
+      }
+    ]
+  },
+  {
+    "name": "Crocodylus acutus",
+    "rank": "Species",
+    "aphiaId": 422566,
+    "inatId": 26085,
+    "tier": "red",
+    "reason": {
+      "en": "American crocodiles live in coastal rivers, lagoons and the sea and have caused fatal attacks, for example in Mexico.",
+      "de": "Spitzkrokodile leben in Küstenflüssen, Lagunen und im Meer und haben tödliche Angriffe verursacht, zum Beispiel in Mexiko."
+    },
+    "sources": [
+      {
+        "title": "Crocodile attacks in Oaxaca, Mexico: An update of its incidences and consequences for management and conservation (Acta Universitaria)",
+        "url": "https://www.redalyc.org/journal/416/41658091001/movil/"
+      }
+    ]
+  },
+  {
+    "name": "Crocodylus porosus",
+    "rank": "Species",
+    "aphiaId": 344030,
+    "inatId": 26068,
+    "tier": "red",
+    "reason": {
+      "en": "Saltwater crocodiles live in rivers, estuaries and the sea and have caused fatal attacks. Follow local crocodile warnings.",
+      "de": "Leistenkrokodile leben in Flüssen, Flussmündungen und im Meer und haben tödliche Angriffe verursacht. Örtliche Krokodilwarnungen beachten."
+    },
+    "sources": [
+      {
+        "title": "Be Crocwise - qld.gov.au",
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise"
+      },
+      {
+        "title": "Crocodile attacks - qld.gov.au",
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/crocodile-sightings/crocodile-attacks"
+      }
+    ]
+  },
+  {
+    "name": "Galeocerdo cuvier",
+    "rank": "Species",
+    "aphiaId": 105799,
+    "inatId": 52299,
+    "tier": "red",
+    "reason": {
+      "en": "Tiger sharks have caused many recorded unprovoked bites on people, including fatal ones.",
+      "de": "Tigerhaie haben viele dokumentierte unprovozierte Bisse bei Menschen verursacht, auch tödliche."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Hapalochlaena",
+    "rank": "Genus",
+    "aphiaId": 341430,
+    "inatId": 199918,
+    "tier": "red",
+    "reason": {
+      "en": "Small octopus whose often painless bite can cause paralysis and stop breathing. Never pick one up.",
+      "de": "Kleiner Krake, dessen oft schmerzloser Biss Lähmungen und Atemstillstand auslösen kann. Niemals hochheben."
+    },
+    "sources": [
+      {
+        "title": "Chapter 1: Envenomations - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/envenomations/"
+      },
+      {
+        "title": "Marine Envenomations: Invertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-invertebrates/"
+      }
+    ]
+  },
+  {
+    "name": "Physalia",
+    "rank": "Genus",
+    "aphiaId": 135382,
+    "inatId": 117305,
+    "tier": "red",
+    "reason": {
+      "en": "Portuguese man o' war or bluebottle. Its long tentacles cause very painful stings, sometimes with breathing problems. A few deaths are recorded.",
+      "de": "Portugiesische Galeere. Ihre langen Tentakel verursachen sehr schmerzhafte Stiche, manchmal mit Atemproblemen. Einige Todesfälle sind dokumentiert."
+    },
+    "sources": [
+      {
+        "title": "Chapter 1: Envenomations - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/envenomations/"
+      },
+      {
+        "title": "Jellyfish Stings and Their Management: A Review (Marine Drugs, 2013)",
+        "url": "https://www.mdpi.com/1660-3397/11/2/523"
+      }
+    ]
+  },
+  {
+    "name": "Synanceia",
+    "rank": "Genus",
+    "aphiaId": 203950,
+    "inatId": 64495,
+    "tier": "red",
+    "reason": {
+      "en": "Stonefish look like rocks. Stepping on their spines causes extreme pain and can be life-threatening.",
+      "de": "Steinfische sehen aus wie Steine. Wer auf ihre Stacheln tritt, hat extreme Schmerzen und kann in Lebensgefahr geraten."
+    },
+    "sources": [
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      },
+      {
+        "title": "The Geographic Distribution, Venom Components, Pathology and Treatments of Stonefish (Synanceia spp.) Venom (Marine Drugs, 2021)",
+        "url": "https://www.mdpi.com/1660-3397/19/6/302"
+      }
+    ]
+  },
+  {
+    "name": "Acanthaster",
+    "rank": "Genus",
+    "aphiaId": 205212,
+    "inatId": 50917,
+    "tier": "yellow",
+    "reason": {
+      "en": "Crown-of-thorns starfish have venomous spines that can pierce a wetsuit and cause pain, nausea and vomiting.",
+      "de": "Nicht anfassen: Dornenkronen haben giftige Stacheln, die sogar Neoprenanzüge durchdringen und Schmerzen, Übelkeit und Erbrechen verursachen."
+    },
+    "sources": [
+      {
+        "title": "Marine Envenomations: Invertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-invertebrates/"
+      }
+    ]
+  },
+  {
+    "name": "Acanthuridae",
+    "rank": "Family",
+    "aphiaId": 125515,
+    "inatId": 47619,
+    "tier": "yellow",
+    "reason": {
+      "en": "Surgeonfish have sharp blades near the tail that can cut hands when the fish is handled.",
+      "de": "Nicht anfassen: Doktorfische haben scharfe Klingen an der Schwanzwurzel, die die Hände verletzen können."
+    },
+    "sources": [
+      {
+        "title": "Doctorfish – Discover Fishes (Florida Museum)",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/doctorfish/"
+      }
+    ]
+  },
+  {
+    "name": "Aetobatidae",
+    "rank": "Family",
+    "aphiaId": 1517438,
+    "inatId": 883878,
+    "tier": "yellow",
+    "reason": {
+      "en": "Spotted eagle rays carry venomous tail spines. They only sting when handled or cornered.",
+      "de": "Gefleckte Adlerrochen tragen giftige Schwanzstacheln. Sie stechen nur, wenn man sie anfasst oder bedrängt."
+    },
+    "sources": [
+      {
+        "title": "Chapter 2: Traumatic Injuries and Complications - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/traumatic-injuries-and-complications/"
+      },
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      }
+    ]
+  },
+  {
+    "name": "Alatinidae",
+    "rank": "Family",
+    "aphiaId": 266977,
+    "inatId": 525649,
+    "tier": "yellow",
+    "reason": {
+      "en": "Box jellyfish with painful but rarely dangerous stings. Some can cause Irukandji-like symptoms that need medical care.",
+      "de": "Würfelquallen mit schmerzhaftem, selten gefährlichem Stich. Manche können Irukandji-ähnliche Beschwerden auslösen, die ärztliche Hilfe brauchen."
+    },
+    "sources": [
+      {
+        "title": "Jellyfish Stings and Their Management: A Review (Marine Drugs, 2013)",
+        "url": "https://www.mdpi.com/1660-3397/11/2/523"
+      }
+    ]
+  },
+  {
+    "name": "Amphinomidae",
+    "rank": "Family",
+    "aphiaId": 960,
+    "inatId": 49522,
+    "tier": "yellow",
+    "reason": {
+      "en": "Fireworms have fine venomous bristles that break off in the skin and burn when touched.",
+      "de": "Nicht anfassen: Feuerwürmer haben feine giftige Borsten, die in der Haut abbrechen und brennen."
+    },
+    "sources": [
+      {
+        "title": "Things to Avoid While in the Water - Virgin Islands National Park (U.S. National Park Service)",
+        "url": "https://www.nps.gov/viis/planyourvisit/marine-hazards.htm"
+      }
+    ]
+  },
+  {
+    "name": "Arbacioida",
+    "rank": "Order",
+    "aphiaId": 123097,
+    "inatId": 120867,
+    "tier": "yellow",
+    "reason": {
+      "en": "Sea urchins sit on rocks in shallow water. Their spines break off in the skin when stepped on. Wear water shoes on rocky shores.",
+      "de": "Seeigel sitzen im flachen Wasser auf Felsen. Tritt man darauf, brechen die Stacheln in der Haut ab. Auf felsigem Grund Badeschuhe tragen."
+    },
+    "sources": [
+      {
+        "title": "Traumatic Injuries and Complications – DAN Hazardous Marine Life",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/traumatic-injuries-and-complications/"
+      },
+      {
+        "title": "Marine Hazards – Virgin Islands National Park",
+        "url": "https://www.nps.gov/viis/planyourvisit/marine-hazards.htm"
+      }
+    ]
+  },
+  {
+    "name": "Ariidae",
+    "rank": "Family",
+    "aphiaId": 154659,
+    "inatId": 69955,
+    "tier": "yellow",
+    "reason": {
+      "en": "Sea catfish have venomous fin spines. Stings, often from handling caught fish, hurt like a bee sting or worse.",
+      "de": "Meerwelse haben giftige Flossenstacheln. Stiche, oft beim Anfassen gefangener Fische, schmerzen wie ein Bienenstich oder stärker."
+    },
+    "sources": [
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      },
+      {
+        "title": "Bioactive Components in Fish Venoms (Toxins, 2015)",
+        "url": "https://www.mdpi.com/2072-6651/7/5/1497"
+      }
+    ]
+  },
+  {
+    "name": "Balistoides viridescens",
+    "rank": "Species",
+    "aphiaId": 219875,
+    "inatId": 123392,
+    "tier": "yellow",
+    "reason": {
+      "en": "Titan triggerfish guard their nests and may attack divers and snorkelers who come too close.",
+      "de": "Riesen-Drückerfische bewachen ihr Nest und können Taucher und Schnorchler angreifen, die zu nahe kommen."
+    },
+    "sources": [
+      {
+        "title": "Balistoides viridescens, Titan triggerfish : fisheries (FishBase)",
+        "url": "https://fishbase.se/summary/Balistoides-viridescens.html"
+      }
+    ]
+  },
+  {
+    "name": "Batrachoididae",
+    "rank": "Family",
+    "aphiaId": 125450,
+    "inatId": 51374,
+    "tier": "yellow",
+    "reason": {
+      "en": "Some toadfish have venomous spines on the back and gill covers that sting when stepped on or handled.",
+      "de": "Manche Froschfische haben giftige Stacheln an Rücken und Kiemendeckel, die beim Drauftreten oder Anfassen stechen."
+    },
+    "sources": [
+      {
+        "title": "Bioactive Components in Fish Venoms (Toxins, 2015)",
+        "url": "https://www.mdpi.com/2072-6651/7/5/1497"
+      },
+      {
+        "title": "Evolutionary Ecology of Fish Venom: Adaptations and Consequences of Evolving a Venom System (Toxins, 2019)",
+        "url": "https://www.mdpi.com/2072-6651/11/2/60"
+      }
+    ]
+  },
+  {
+    "name": "Belonidae",
+    "rank": "Family",
+    "aphiaId": 125451,
+    "inatId": 52461,
+    "tier": "yellow",
+    "reason": {
+      "en": "Needlefish can leap out of the water, and their sharp beaks have caused serious injuries.",
+      "de": "Hornhechte können aus dem Wasser springen, und ihr spitzer Schnabel hat schon schwere Verletzungen verursacht."
+    },
+    "sources": [
+      {
+        "title": "Needlefish Injury to the Orbit in the Adriatic Sea (Acta clinica Croatica, 2026)",
+        "url": "https://hrcak.srce.hr/en/345845"
+      }
+    ]
+  },
+  {
+    "name": "Camarodonta",
+    "rank": "Order",
+    "aphiaId": 510518,
+    "inatId": 85508,
+    "tier": "yellow",
+    "reason": {
+      "en": "Sea urchins sit on rocks in shallow water. Their spines break off in the skin when stepped on. Wear water shoes on rocky shores.",
+      "de": "Seeigel sitzen im flachen Wasser auf Felsen. Tritt man darauf, brechen die Stacheln in der Haut ab. Auf felsigem Grund Badeschuhe tragen."
+    },
+    "sources": [
+      {
+        "title": "Traumatic Injuries and Complications – DAN Hazardous Marine Life",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/traumatic-injuries-and-complications/"
+      },
+      {
+        "title": "Marine Hazards – Virgin Islands National Park",
+        "url": "https://www.nps.gov/viis/planyourvisit/marine-hazards.htm"
+      }
+    ]
+  },
+  {
+    "name": "Carcharhinidae",
+    "rank": "Family",
+    "aphiaId": 105689,
+    "inatId": 52301,
+    "tier": "yellow",
+    "reason": {
+      "en": "Requiem sharks such as blacktips and reef sharks have caused recorded bites on people. Most were not fatal.",
+      "de": "Requiemhaie wie Schwarzspitzen- und Riffhaie haben dokumentierte Bisse bei Menschen verursacht. Die meisten verliefen nicht tödlich."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Carybdeidae",
+    "rank": "Family",
+    "aphiaId": 135228,
+    "inatId": 245629,
+    "tier": "yellow",
+    "reason": {
+      "en": "Small box jellyfish with very painful stings. Some species can cause stronger whole-body symptoms.",
+      "de": "Kleine Würfelquallen mit sehr schmerzhaftem Stich. Manche Arten können stärkere Beschwerden im ganzen Körper auslösen."
+    },
+    "sources": [
+      {
+        "title": "To Pee, or Not to Pee: A Review on Envenomation and Treatment in European Jellyfish Species (Marine Drugs, 2016)",
+        "url": "https://www.mdpi.com/1660-3397/14/7/127"
+      },
+      {
+        "title": "Jellyfish Stings and Their Management: A Review (Marine Drugs, 2013)",
+        "url": "https://www.mdpi.com/1660-3397/11/2/523"
+      }
+    ]
+  },
+  {
+    "name": "Chimaeridae",
+    "rank": "Family",
+    "aphiaId": 105696,
+    "inatId": 60452,
+    "tier": "yellow",
+    "reason": {
+      "en": "Chimaeras have a venomous dorsal spine that can wound when the fish is handled.",
+      "de": "Nicht anfassen: Seekatzen haben einen giftigen Rückenstachel, der verletzen kann."
+    },
+    "sources": [
+      {
+        "title": "Evolutionary Ecology of Fish Venom: Adaptations and Consequences of Evolving a Venom System (Toxins, 2019)",
+        "url": "https://www.mdpi.com/2072-6651/11/2/60"
+      }
+    ]
+  },
+  {
+    "name": "Chrysaora",
+    "rank": "Genus",
+    "aphiaId": 135261,
+    "inatId": 48483,
+    "tier": "yellow",
+    "reason": {
+      "en": "Compass jellyfish and sea nettles sting on contact, causing painful welts and rash.",
+      "de": "Kompassquallen und Seenesseln nesseln bei Berührung und verursachen schmerzhafte Quaddeln und Ausschlag."
+    },
+    "sources": [
+      {
+        "title": "To Pee, or Not to Pee: A Review on Envenomation and Treatment in European Jellyfish Species (Marine Drugs, 2016)",
+        "url": "https://www.mdpi.com/1660-3397/14/7/127"
+      },
+      {
+        "title": "Jellyfish Stings and Their Management: A Review (Marine Drugs, 2013)",
+        "url": "https://www.mdpi.com/1660-3397/11/2/523"
+      }
+    ]
+  },
+  {
+    "name": "Conidae",
+    "rank": "Family",
+    "aphiaId": 14107,
+    "inatId": 55743,
+    "tier": "yellow",
+    "reason": {
+      "en": "All cone snails are venomous and can sting with a harpoon-like tooth when picked up. Leave cone-shaped shells alone.",
+      "de": "Alle Kegelschnecken sind giftig und können mit einem harpunenartigen Zahn stechen, wenn man sie aufhebt. Kegelförmige Gehäuse liegen lassen."
+    },
+    "sources": [
+      {
+        "title": "Chapter 1: Envenomations - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/envenomations/"
+      },
+      {
+        "title": "Conus Envenomation of Humans: In Fact and Fiction (Toxins, 2019)",
+        "url": "https://www.mdpi.com/2072-6651/11/1/10"
+      }
+    ]
+  },
+  {
+    "name": "Cyanea",
+    "rank": "Genus",
+    "aphiaId": 135259,
+    "inatId": 154711,
+    "tier": "yellow",
+    "reason": {
+      "en": "Lion's mane jellyfish sting on contact. Stings burn, and large stings can cause stronger symptoms.",
+      "de": "Haarquallen wie die Feuerqualle nesseln bei Berührung. Stiche brennen, großflächige Stiche können stärkere Beschwerden auslösen."
+    },
+    "sources": [
+      {
+        "title": "To Pee, or Not to Pee: A Review on Envenomation and Treatment in European Jellyfish Species (Marine Drugs, 2016)",
+        "url": "https://www.mdpi.com/1660-3397/14/7/127"
+      },
+      {
+        "title": "Jellyfish Stings and Their Management: A Review (Marine Drugs, 2013)",
+        "url": "https://www.mdpi.com/1660-3397/11/2/523"
+      }
+    ]
+  },
+  {
+    "name": "Dasyatidae",
+    "rank": "Family",
+    "aphiaId": 105708,
+    "inatId": 47271,
+    "tier": "yellow",
+    "reason": {
+      "en": "Stingrays rest in the sand. Stepping on one can cause a painful wound from the tail spine. Shuffle your feet in shallow water.",
+      "de": "Stechrochen liegen im Sand. Wer auf einen tritt, kann eine schmerzhafte Wunde vom Schwanzstachel bekommen. Im Flachwasser die Beim Gehen die Füße über den Sand schieben."
+    },
+    "sources": [
+      {
+        "title": "Chapter 2: Traumatic Injuries and Complications - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/traumatic-injuries-and-complications/"
+      },
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      }
+    ]
+  },
+  {
+    "name": "Diadematidae",
+    "rank": "Family",
+    "aphiaId": 123163,
+    "inatId": 48793,
+    "tier": "yellow",
+    "reason": {
+      "en": "Long-spined sea urchins have sharp, brittle spines that break off in the skin when stepped on or touched.",
+      "de": "Diademseeigel haben lange, spröde Stacheln, die beim Drauftreten oder Berühren in der Haut abbrechen."
+    },
+    "sources": [
+      {
+        "title": "Chapter 2: Traumatic Injuries and Complications - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/traumatic-injuries-and-complications/"
+      },
+      {
+        "title": "Things to Avoid While in the Water - Virgin Islands National Park (U.S. National Park Service)",
+        "url": "https://www.nps.gov/viis/planyourvisit/marine-hazards.htm"
+      },
+      {
+        "title": "Prickly Defenders: A Review of Venomous Sea Urchins (Echinoidea) (Marine Drugs, 2025)",
+        "url": "https://www.mdpi.com/1660-3397/23/6/253"
+      }
+    ]
+  },
+  {
+    "name": "Echinothuriidae",
+    "rank": "Family",
+    "aphiaId": 160734,
+    "inatId": 143236,
+    "tier": "yellow",
+    "reason": {
+      "en": "Some leather urchins, such as fire urchins, have venomous spines that cause a painful sting.",
+      "de": "Nicht anfassen: Manche Lederseeigel wie der Feuerseeigel haben giftige Stacheln, die schmerzhaft stechen."
+    },
+    "sources": [
+      {
+        "title": "Prickly Defenders: A Review of Venomous Sea Urchins (Echinoidea) (Marine Drugs, 2025)",
+        "url": "https://www.mdpi.com/1660-3397/23/6/253"
+      }
+    ]
+  },
+  {
+    "name": "Ginglymostomatidae",
+    "rank": "Family",
+    "aphiaId": 105705,
+    "inatId": 49968,
+    "tier": "yellow",
+    "reason": {
+      "en": "Nurse sharks have bitten people. Leave them alone, even when they seem calm.",
+      "de": "Ammenhaie haben schon Menschen gebissen. In Ruhe lassen, auch wenn sie ruhig wirken."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Gymnuridae",
+    "rank": "Family",
+    "aphiaId": 105709,
+    "inatId": 85801,
+    "tier": "yellow",
+    "reason": {
+      "en": "Butterfly rays rest in shallow sand and can sting with their tail spine when stepped on.",
+      "de": "Schmetterlingsrochen liegen im flachen Sand und können mit dem Schwanzstachel stechen, wenn man auf sie tritt."
+    },
+    "sources": [
+      {
+        "title": "Chapter 2: Traumatic Injuries and Complications - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/traumatic-injuries-and-complications/"
+      },
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      }
+    ]
+  },
+  {
+    "name": "Heterodontidae",
+    "rank": "Family",
+    "aphiaId": 148802,
+    "inatId": 57818,
+    "tier": "yellow",
+    "reason": {
+      "en": "Horn sharks such as the Port Jackson shark have bitten people. Don't handle them.",
+      "de": "Stierkopfhaie wie der Port-Jackson-Hai haben schon Menschen gebissen. Nicht anfassen."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Hexanchidae",
+    "rank": "Family",
+    "aphiaId": 105699,
+    "inatId": 85823,
+    "tier": "yellow",
+    "reason": {
+      "en": "Cow sharks such as the broadnose sevengill have caused a few recorded bites on people, none of them fatal.",
+      "de": "Kammzähnerhaie wie der Siebenkiemerhai haben einige dokumentierte Bisse bei Menschen verursacht, keinen davon tödlich."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Hydrophiinae",
+    "rank": "Subfamily",
+    "aphiaId": 413301,
+    "inatId": 492346,
+    "tier": "yellow",
+    "reason": {
+      "en": "Sea snakes have potent venom. Bites are rare but can damage muscles and need hospital care. Never handle them.",
+      "de": "Seeschlangen haben starkes Gift. Bisse sind selten, können aber die Muskeln schädigen und gehören ins Krankenhaus. Nie anfassen."
+    },
+    "sources": [
+      {
+        "title": "Australian Sea Snake Envenoming Causes Myotoxicity and Non-Specific Systemic Symptoms - Australian Snakebite Project (ASP-24) (Frontiers in Pharmacology, 2022)",
+        "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2022.816795/full"
+      },
+      {
+        "title": "A deep dive into sea snakes, sea kraits and their aquatic adaptations | Natural History Museum",
+        "url": "https://www.nhm.ac.uk/discover/sea-snakes-sea-kraits-and-their-aquatic-adaptations.html"
+      }
+    ]
+  },
+  {
+    "name": "Lamnidae",
+    "rank": "Family",
+    "aphiaId": 105702,
+    "inatId": 50874,
+    "tier": "yellow",
+    "reason": {
+      "en": "Mako and porbeagle sharks have caused a few recorded bites on people.",
+      "de": "Makohaie und Heringshaie haben vereinzelt dokumentierte Bisse bei Menschen verursacht."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Laticauda",
+    "rank": "Genus",
+    "aphiaId": 343612,
+    "inatId": 35236,
+    "tier": "yellow",
+    "reason": {
+      "en": "Sea kraits are venomous, semi-aquatic snakes that also come onto land. Leave them alone and never pick one up.",
+      "de": "Plattschwanz-Seeschlangen sind giftig und kommen auch an Land. In Ruhe lassen und nie hochheben."
+    },
+    "sources": [
+      {
+        "title": "A deep dive into sea snakes, sea kraits and their aquatic adaptations | Natural History Museum",
+        "url": "https://www.nhm.ac.uk/discover/sea-snakes-sea-kraits-and-their-aquatic-adaptations.html"
+      },
+      {
+        "title": "Australian Sea Snake Envenoming Causes Myotoxicity and Non-Specific Systemic Symptoms - Australian Snakebite Project (ASP-24) (Frontiers in Pharmacology, 2022)",
+        "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2022.816795/full"
+      }
+    ]
+  },
+  {
+    "name": "Linuche unguiculata",
+    "rank": "Species",
+    "aphiaId": 221098,
+    "inatId": 255961,
+    "tier": "yellow",
+    "reason": {
+      "en": "Tiny larvae of this thimble jellyfish get trapped under swimwear and cause an itchy rash called seabather's eruption.",
+      "de": "Winzige Larven dieser Fingerhutqualle setzen sich unter der Badekleidung fest und lösen einen juckenden Ausschlag aus."
+    },
+    "sources": [
+      {
+        "title": "Seabather's Eruption (MyHealth.Alberta.ca)",
+        "url": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=tm6356spec"
+      }
+    ]
+  },
+  {
+    "name": "Meiacanthus",
+    "rank": "Genus",
+    "aphiaId": 206901,
+    "inatId": 89821,
+    "tier": "yellow",
+    "reason": {
+      "en": "Fangblennies have venomous fangs and can bite when handled.",
+      "de": "Nicht anfassen: Säbelzahnschleimfische haben Giftzähne und können beißen."
+    },
+    "sources": [
+      {
+        "title": "Evolutionary Ecology of Fish Venom: Adaptations and Consequences of Evolving a Venom System (Toxins, 2019)",
+        "url": "https://www.mdpi.com/2072-6651/11/2/60"
+      }
+    ]
+  },
+  {
+    "name": "Millepora",
+    "rank": "Genus",
+    "aphiaId": 205902,
+    "inatId": 89967,
+    "tier": "yellow",
+    "reason": {
+      "en": "Fire coral looks like coral but stings on contact, causing burning pain and a rash. Don't touch or kneel on it.",
+      "de": "Nicht anfassen: Feuerkorallen sehen aus wie Korallen, nesseln aber bei Berührung und verursachen brennende Schmerzen und Ausschlag."
+    },
+    "sources": [
+      {
+        "title": "Chapter 1: Envenomations - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/envenomations/"
+      },
+      {
+        "title": "Fire Coral - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resources/diseases-conditions/fire-coral/"
+      }
+    ]
+  },
+  {
+    "name": "Muraenidae",
+    "rank": "Family",
+    "aphiaId": 125431,
+    "inatId": 47313,
+    "tier": "yellow",
+    "reason": {
+      "en": "Moray eels hide in crevices and can bite if provoked. Don't reach into holes or feed them.",
+      "de": "Muränen verstecken sich in Spalten und können beißen, wenn man sie reizt. Nicht in Löcher greifen und nicht füttern."
+    },
+    "sources": [
+      {
+        "title": "Things to Avoid While in the Water - Virgin Islands National Park (U.S. National Park Service)",
+        "url": "https://www.nps.gov/viis/planyourvisit/marine-hazards.htm"
+      }
+    ]
+  },
+  {
+    "name": "Myliobatidae",
+    "rank": "Family",
+    "aphiaId": 105710,
+    "inatId": 49298,
+    "tier": "yellow",
+    "reason": {
+      "en": "Eagle rays carry a venomous tail spine. They only sting when handled or cornered.",
+      "de": "Adlerrochen tragen einen giftigen Schwanzstachel. Sie stechen nur, wenn man sie anfasst oder bedrängt."
+    },
+    "sources": [
+      {
+        "title": "Chapter 2: Traumatic Injuries and Complications - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/traumatic-injuries-and-complications/"
+      },
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      }
+    ]
+  },
+  {
+    "name": "Odontaspididae",
+    "rank": "Family",
+    "aphiaId": 105704,
+    "inatId": 85938,
+    "tier": "yellow",
+    "reason": {
+      "en": "Sand tiger sharks have caused recorded bites on people, none of them fatal.",
+      "de": "Sandtigerhaie haben dokumentierte Bisse bei Menschen verursacht, keinen davon tödlich."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Orectolobidae",
+    "rank": "Family",
+    "aphiaId": 148806,
+    "inatId": 63640,
+    "tier": "yellow",
+    "reason": {
+      "en": "Wobbegongs have caused many recorded bites on people. Don't touch them.",
+      "de": "Wobbegongs haben schon oft Menschen gebissen. Nicht anfassen."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Pelagia noctiluca",
+    "rank": "Species",
+    "aphiaId": 135305,
+    "inatId": 256089,
+    "tier": "yellow",
+    "reason": {
+      "en": "Mauve stinger, common in the Mediterranean. Stings cause burning pain, rash and blisters.",
+      "de": "Leuchtqualle, häufig im Mittelmeer. Ihr Stich verursacht brennende Schmerzen, Ausschlag und Blasen."
+    },
+    "sources": [
+      {
+        "title": "To Pee, or Not to Pee: A Review on Envenomation and Treatment in European Jellyfish Species (Marine Drugs, 2016)",
+        "url": "https://www.mdpi.com/1660-3397/14/7/127"
+      },
+      {
+        "title": "Jellyfish Stings and Their Management: A Review (Marine Drugs, 2013)",
+        "url": "https://www.mdpi.com/1660-3397/11/2/523"
+      }
+    ]
+  },
+  {
+    "name": "Plotosidae",
+    "rank": "Family",
+    "aphiaId": 154425,
+    "inatId": 49213,
+    "tier": "yellow",
+    "reason": {
+      "en": "Eel catfish have venomous fin spines that sting painfully when the fish is touched or stepped on.",
+      "de": "Nicht anfassen: Korallenwelse haben giftige Flossenstacheln, die bei Berührung oder Drauftreten schmerzhaft stechen."
+    },
+    "sources": [
+      {
+        "title": "Evolutionary Ecology of Fish Venom: Adaptations and Consequences of Evolving a Venom System (Toxins, 2019)",
+        "url": "https://www.mdpi.com/2072-6651/11/2/60"
+      },
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      }
+    ]
+  },
+  {
+    "name": "Pseudobalistes flavimarginatus",
+    "rank": "Species",
+    "aphiaId": 219884,
+    "inatId": 196870,
+    "tier": "yellow",
+    "reason": {
+      "en": "Nest-guarding yellowmargin triggerfish are aggressive. Keep your distance from their nests.",
+      "de": "Gelbsaum-Drückerfische verteidigen ihr Nest aggressiv. Abstand zum Nest halten."
+    },
+    "sources": [
+      {
+        "title": "Pseudobalistes flavimarginatus, Yellowmargin triggerfish : fisheries, aquarium (FishBase)",
+        "url": "https://fishbase.se/summary/Pseudobalistes-flavimarginatus.html"
+      }
+    ]
+  },
+  {
+    "name": "Rhopilema nomadica",
+    "rank": "Species",
+    "aphiaId": 232032,
+    "inatId": 748399,
+    "tier": "yellow",
+    "reason": {
+      "en": "Nomad jellyfish in the eastern Mediterranean. Stings cause burning pain, rash and sometimes fever or delayed skin reactions.",
+      "de": "Nomadenqualle im östlichen Mittelmeer. Stiche verursachen brennende Schmerzen, Ausschlag und manchmal Fieber oder verzögerte Hautreaktionen."
+    },
+    "sources": [
+      {
+        "title": "To Pee, or Not to Pee: A Review on Envenomation and Treatment in European Jellyfish Species (Marine Drugs, 2016)",
+        "url": "https://www.mdpi.com/1660-3397/14/7/127"
+      }
+    ]
+  },
+  {
+    "name": "Scatophagidae",
+    "rank": "Family",
+    "aphiaId": 151427,
+    "inatId": 86057,
+    "tier": "yellow",
+    "reason": {
+      "en": "Scats have venomous fin spines. Avoid handling them.",
+      "de": "Nicht anfassen: Argusfische haben giftige Flossenstacheln."
+    },
+    "sources": [
+      {
+        "title": "Bioactive Components in Fish Venoms (Toxins, 2015)",
+        "url": "https://www.mdpi.com/2072-6651/7/5/1497"
+      }
+    ]
+  },
+  {
+    "name": "Scorpaenidae",
+    "rank": "Family",
+    "aphiaId": 125595,
+    "inatId": 47285,
+    "tier": "yellow",
+    "reason": {
+      "en": "Scorpionfish and lionfish have venomous fin spines that sting painfully when touched or stepped on.",
+      "de": "Nicht anfassen: Drachenköpfe und Rotfeuerfische haben giftige Flossenstacheln, die bei Berührung oder Drauftreten schmerzhaft stechen."
+    },
+    "sources": [
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      },
+      {
+        "title": "Chapter 1: Envenomations - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/envenomations/"
+      }
+    ]
+  },
+  {
+    "name": "Siganidae",
+    "rank": "Family",
+    "aphiaId": 125562,
+    "inatId": 84096,
+    "tier": "yellow",
+    "reason": {
+      "en": "Rabbitfish have venomous fin spines. A wound from them can be very painful.",
+      "de": "Nicht anfassen: Kaninchenfische haben giftige Flossenstacheln. Eine Verletzung kann sehr schmerzhaft sein."
+    },
+    "sources": [
+      {
+        "title": "Foxface, Siganus vulpinus (Schlegel & Müller, 1845) - The Australian Museum",
+        "url": "https://australian.museum/learn/animals/fishes/foxface-siganus-vulpinus/"
+      }
+    ]
+  },
+  {
+    "name": "Sphyraena",
+    "rank": "Genus",
+    "aphiaId": 126084,
+    "inatId": 47263,
+    "tier": "yellow",
+    "reason": {
+      "en": "Barracudas rarely attack, but may strike at shiny objects or speared fish and cause deep cuts.",
+      "de": "Barrakudas greifen selten an, können aber nach glänzenden Gegenständen oder harpunierten Fischen schnappen und tiefe Schnittwunden verursachen."
+    },
+    "sources": [
+      {
+        "title": "Great Barracuda – Discover Fishes (Florida Museum)",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda/"
+      }
+    ]
+  },
+  {
+    "name": "Sphyrnidae",
+    "rank": "Family",
+    "aphiaId": 105694,
+    "inatId": 48068,
+    "tier": "yellow",
+    "reason": {
+      "en": "Hammerhead sharks have caused a small number of recorded bites on people, none of them fatal.",
+      "de": "Hammerhaie haben einige dokumentierte Bisse bei Menschen verursacht, keinen davon tödlich."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Squatinidae",
+    "rank": "Family",
+    "aphiaId": 105717,
+    "inatId": 86077,
+    "tier": "yellow",
+    "reason": {
+      "en": "Angel sharks have bitten people. Don't touch them.",
+      "de": "Engelhaie haben schon Menschen gebissen. Nicht anfassen."
+    },
+    "sources": [
+      {
+        "title": "Species Implicated in Attacks – International Shark Attack File",
+        "url": "https://www.floridamuseum.ufl.edu/shark-attacks/factors/species-implicated/"
+      }
+    ]
+  },
+  {
+    "name": "Synanceiidae",
+    "rank": "Family",
+    "aphiaId": 154251,
+    "inatId": 64494,
+    "tier": "yellow",
+    "reason": {
+      "en": "Stonefishes and their relatives have venomous fin spines. Stepping on or handling them causes painful stings.",
+      "de": "Steinfische und ihre Verwandten haben giftige Flossenstacheln. Wer drauftritt oder sie anfasst, wird schmerzhaft gestochen."
+    },
+    "sources": [
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      },
+      {
+        "title": "Evolutionary Ecology of Fish Venom: Adaptations and Consequences of Evolving a Venom System (Toxins, 2019)",
+        "url": "https://www.mdpi.com/2072-6651/11/2/60"
+      }
+    ]
+  },
+  {
+    "name": "Tetrarogidae",
+    "rank": "Family",
+    "aphiaId": 154250,
+    "inatId": null,
+    "tier": "yellow",
+    "reason": {
+      "en": "Waspfishes have venomous spines on the head and fins. Wounds are very painful. Don't touch them.",
+      "de": "Nicht anfassen: Diese bodenlebenden Fische haben giftige Stacheln an Kopf und Flossen. Verletzungen sind sehr schmerzhaft."
+    },
+    "sources": [
+      {
+        "title": "TETRAROGIDAE (Fishes of Australia)",
+        "url": "https://fishesofaustralia.net.au/home/family/263"
+      }
+    ]
+  },
+  {
+    "name": "Torpedinidae",
+    "rank": "Family",
+    "aphiaId": 105718,
+    "inatId": 51326,
+    "tier": "yellow",
+    "reason": {
+      "en": "Torpedo rays can give a strong electric shock when touched, enough to stun a person.",
+      "de": "Nicht anfassen: Zitterrochen können einen starken Stromschlag abgeben, der einen Menschen betäuben kann."
+    },
+    "sources": [
+      {
+        "title": "Torpedo Rays - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/torpedo-rays/"
+      },
+      {
+        "title": "Marbled Electric Ray – Discover Fishes (Florida Museum)",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/marbled-electric-ray/"
+      }
+    ]
+  },
+  {
+    "name": "Toxopneustes",
+    "rank": "Genus",
+    "aphiaId": 123391,
+    "inatId": 195832,
+    "tier": "yellow",
+    "reason": {
+      "en": "Flower urchins have tiny venomous pincers that can cause severe pain and numbness when touched.",
+      "de": "Nicht anfassen: Blumenseeigel haben winzige giftige Greifzangen, die starke Schmerzen und Taubheit auslösen können."
+    },
+    "sources": [
+      {
+        "title": "Chapter 2: Traumatic Injuries and Complications - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/traumatic-injuries-and-complications/"
+      },
+      {
+        "title": "Prickly Defenders: A Review of Venomous Sea Urchins (Echinoidea) (Marine Drugs, 2025)",
+        "url": "https://www.mdpi.com/1660-3397/23/6/253"
+      }
+    ]
+  },
+  {
+    "name": "Trachinidae",
+    "rank": "Family",
+    "aphiaId": 125570,
+    "inatId": 86107,
+    "tier": "yellow",
+    "reason": {
+      "en": "Weevers lie buried in sand. Stepping on their venomous spines causes intense pain.",
+      "de": "Petermännchen liegen im Sand vergraben. Wer auf ihre Giftstacheln tritt, hat starke Schmerzen."
+    },
+    "sources": [
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      }
+    ]
+  },
+  {
+    "name": "Uranoscopidae",
+    "rank": "Family",
+    "aphiaId": 125573,
+    "inatId": 86126,
+    "tier": "yellow",
+    "reason": {
+      "en": "Stargazers have venomous spines on their gill covers that can sting when the fish is handled or stepped on.",
+      "de": "Sterngucker haben giftige Stacheln am Kiemendeckel, die beim Anfassen oder Drauftreten stechen können."
+    },
+    "sources": [
+      {
+        "title": "Bioactive Components in Fish Venoms (Toxins, 2015)",
+        "url": "https://www.mdpi.com/2072-6651/7/5/1497"
+      }
+    ]
+  },
+  {
+    "name": "Urolophidae",
+    "rank": "Family",
+    "aphiaId": 148830,
+    "inatId": 49200,
+    "tier": "yellow",
+    "reason": {
+      "en": "Stingarees have a venomous tail spine and sting when stepped on or handled.",
+      "de": "Nicht anfassen: Diese kleinen Stechrochen haben einen giftigen Schwanzstachel und stechen, wenn man auf sie tritt oder sie berührt."
+    },
+    "sources": [
+      {
+        "title": "Chapter 2: Traumatic Injuries and Complications - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/traumatic-injuries-and-complications/"
+      },
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      }
+    ]
+  },
+  {
+    "name": "Urotrygonidae",
+    "rank": "Family",
+    "aphiaId": 397229,
+    "inatId": 86128,
+    "tier": "yellow",
+    "reason": {
+      "en": "Round stingrays rest in shallow sand and sting with their tail spine when stepped on. Shuffle your feet.",
+      "de": "Diese Stechrochen liegen im flachen Sand und stechen mit dem Schwanzstachel, wenn man auf sie tritt. Beim Gehen die Füße über den Sand schieben."
+    },
+    "sources": [
+      {
+        "title": "Chapter 2: Traumatic Injuries and Complications - Divers Alert Network",
+        "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/hazardous-marine-life/traumatic-injuries-and-complications/"
+      },
+      {
+        "title": "Marine Envenomations: Vertebrates - Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/marine-envenomations-vertebrates/"
+      }
+    ]
+  }
+]

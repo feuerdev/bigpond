@@ -1,9 +1,23 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { derive, speciesName, type SpeciesObservation } from "./derive.ts";
+import {
+  derive,
+  obisAdditions,
+  photographedCoverage,
+  speciesName,
+  type SpeciesObservation,
+} from "./derive.ts";
+import { loadDangerList, type DangerEntry } from "./danger.ts";
 import { boundingBox, contains, toWkt } from "./geo.ts";
 import { createGetJson, type GetJson } from "./http.ts";
-import { fetchAnimalSpecies, fetchObservations, fetchTaxa, type Observation } from "./inat.ts";
+import {
+  fetchAnimalSpecies,
+  fetchObservations,
+  fetchTaxa,
+  findSpeciesIds,
+  type Observation,
+  type Taxon,
+} from "./inat.ts";
 import { fetchChecklist } from "./obis.ts";
 import { loadSpots, type Spot } from "./spots.ts";
 import { matchNames, resolveTaxon, type WormsTaxon } from "./worms.ts";
@@ -38,7 +52,21 @@ async function resolveWorms(getJson: GetJson, names: string[]): Promise<Map<stri
   return taxa;
 }
 
-async function refreshSpot(getJson: GetJson, spot: Spot) {
+async function taxaByName(getJson: GetJson, names: string[]) {
+  const ids = await findSpeciesIds(getJson, names);
+  const byName = async (locale: "en" | "de") => {
+    const taxa = await fetchTaxa(getJson, [...ids.values()], locale);
+    return new Map(
+      [...ids].flatMap(([name, id]): [string, Taxon][] => {
+        const taxon = taxa.get(id);
+        return taxon ? [[name, taxon]] : [];
+      }),
+    );
+  };
+  return { en: await byName("en"), de: await byName("de") };
+}
+
+async function refreshSpot(getJson: GetJson, spot: Spot, dangerList: DangerEntry[]) {
   const log = (message: string) => console.log(`[${spot.id}] ${message}`);
 
   const box = boundingBox(spot.area);
@@ -65,8 +93,19 @@ async function refreshSpot(getJson: GetJson, spot: Spot) {
     de: await fetchTaxa(getJson, marineIds, "de"),
   };
   const obisTaxa = await fetchChecklist(getJson, toWkt(spot.area), obisStartDate);
+  const covered = photographedCoverage(observations, worms, dangerList);
+  const obisNames = obisAdditions(obisTaxa, covered, dangerList).map((a) => a.name);
+  const obisInat = await taxaByName(getJson, obisNames);
 
-  const snapshot = derive({ spot: spot.id, observations, worms, taxa, obisTaxa });
+  const snapshot = derive({
+    spot: spot.id,
+    observations,
+    worms,
+    taxa,
+    obisTaxa,
+    obisInat,
+    dangerList,
+  });
   await writeFile(join(snapshotDir, `${spot.id}.json`), `${JSON.stringify(snapshot, null, 2)}\n`);
   log(
     `${snapshot.marineSpecies} marine species in ${snapshot.families.length} families, gate ${
@@ -87,4 +126,5 @@ if (unknown.length > 0) {
 const spots = allSpots.filter((spot) => requested.length === 0 || requested.includes(spot.id));
 const getJson = createGetJson(join(root, ".cache"));
 await mkdir(snapshotDir, { recursive: true });
-for (const spot of spots) await refreshSpot(getJson, spot);
+const dangerList = await loadDangerList(join(root, "content", "danger.json"));
+for (const spot of spots) await refreshSpot(getJson, spot, dangerList);

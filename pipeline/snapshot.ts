@@ -1,3 +1,4 @@
+import type { Danger } from "./danger.ts";
 import type { Photo } from "./inat.ts";
 
 export type Localized = { en?: string; de?: string };
@@ -9,6 +10,18 @@ export type SpeciesEntry = {
   common: Localized;
   observations: number;
   months: number[];
+  photo?: Photo;
+  danger?: Danger;
+};
+
+export type RecordedEntry = {
+  aphiaId: number;
+  inatId?: number;
+  name: string;
+  common: Localized;
+  records: number;
+  family: { aphiaId: number; name: string };
+  danger: Danger;
   photo?: Photo;
 };
 
@@ -26,6 +39,7 @@ export type Snapshot = {
   marineSpecies: number;
   passesGate: boolean;
   families: FamilyEntry[];
+  alsoRecorded: RecordedEntry[];
   obisTaxa: number;
 };
 
