@@ -840,7 +840,11 @@
             36,
             0,
             1
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 125562
+          }
         },
         {
           "aphiaId": 127044,
@@ -864,7 +868,11 @@
             24,
             0,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 125562
+          }
         }
       ]
     },
@@ -963,6 +971,10 @@
             "attribution": "(c) Daniel Benák, some rights reserved (CC BY), uploaded by Daniel Benák",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/334363520"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 125595
           }
         },
         {
@@ -987,7 +999,11 @@
             16,
             0,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 125595
+          }
         },
         {
           "aphiaId": 127247,
@@ -1017,6 +1033,10 @@
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/20070519"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 125595
           }
         },
         {
@@ -1041,7 +1061,11 @@
             1,
             0,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 125595
+          }
         }
       ]
     },
@@ -1927,6 +1951,10 @@
             "attribution": "(c) Chris Taklis, some rights reserved (CC BY), uploaded by Chris Taklis",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/53183622"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 123097
           }
         }
       ]
@@ -2881,6 +2909,10 @@
             "attribution": "(c) Quartl, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/3698083"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 123163
           }
         },
         {
@@ -2910,6 +2942,10 @@
             "attribution": "(c) Ben Jobson, some rights reserved (CC BY), uploaded by Ben Jobson",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/456750443"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 123163
           }
         }
       ]
@@ -2945,7 +2981,11 @@
             14,
             0,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 125431
+          }
         },
         {
           "aphiaId": 126298,
@@ -2975,6 +3015,10 @@
             "attribution": "(c) Philippe Guillaume, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/403375396"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 125431
           }
         }
       ]
@@ -3009,7 +3053,11 @@
             13,
             1,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 960
+          }
         },
         {
           "aphiaId": 129829,
@@ -3038,6 +3086,10 @@
             "attribution": "(c) Brian du Preez, some rights reserved (CC BY-SA), uploaded by Brian du Preez",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/15751641"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 960
           }
         }
       ]
@@ -4669,6 +4721,10 @@
             "attribution": "(c) Fotios Christodoulou, some rights reserved (CC BY), uploaded by Fotios Christodoulou",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/694503951"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 14107
           }
         }
       ]
@@ -4913,6 +4969,10 @@
             "attribution": "(c) Emanuele Santarelli, some rights reserved (CC BY-SA), uploaded by Emanuele Santarelli",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/44141813"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 510518
           }
         }
       ]
@@ -5405,7 +5465,11 @@
             8,
             1,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 135305
+          }
         }
       ]
     },
@@ -6659,7 +6723,11 @@
             4,
             0,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 126084
+          }
         },
         {
           "aphiaId": 273985,
@@ -6688,6 +6756,10 @@
             "attribution": "(c) Totti, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/388468305"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 126084
           }
         }
       ]
@@ -7790,6 +7862,10 @@
             "attribution": "(c) Daniel Benák, some rights reserved (CC BY), uploaded by Daniel Benák",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/252308018"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 510518
           }
         }
       ]
@@ -8249,7 +8325,11 @@
             4,
             0,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 125570
+          }
         },
         {
           "aphiaId": 127083,
@@ -8279,6 +8359,10 @@
             "attribution": "Etrusko25, no known copyright restrictions (public domain)",
             "license": "pd",
             "source": "https://www.inaturalist.org/photos/13573608"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 125570
           }
         },
         {
@@ -8309,6 +8393,10 @@
             "attribution": "(c) \nRoberto Pillon, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/360184052"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 125570
           }
         },
         {
@@ -8333,7 +8421,11 @@
             0,
             0,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 125570
+          }
         }
       ]
     },
@@ -10457,7 +10549,11 @@
             2,
             1,
             1
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 105699
+          }
         },
         {
           "aphiaId": 105832,
@@ -10487,6 +10583,10 @@
             "attribution": "(c) K.V. Akhilesh, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/160964"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 105699
           }
         }
       ]
@@ -10924,6 +11024,10 @@
             "attribution": "(c) Fábio Olmos, some rights reserved (CC BY), uploaded by Fábio Olmos",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/74638241"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 105702
           }
         }
       ]
@@ -12350,7 +12454,11 @@
             0,
             0,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 125573
+          }
         }
       ]
     },
@@ -12600,6 +12708,10 @@
             "attribution": "(c) Patrick Doll, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/358688436"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 105689
           }
         },
         {
@@ -12630,6 +12742,10 @@
             "attribution": "D Ross Robertson, no known copyright restrictions (public domain)",
             "license": "pd",
             "source": "https://www.inaturalist.org/photos/22471283"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 105689
           }
         }
       ]
@@ -12960,7 +13076,11 @@
             1,
             0,
             0
-          ]
+          ],
+          "danger": {
+            "tier": "yellow",
+            "entry": 105708
+          }
         }
       ]
     },
@@ -13803,6 +13923,10 @@
             "attribution": "(c) euparkeria, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/301493143"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 125451
           }
         }
       ]
@@ -14423,6 +14547,10 @@
             "attribution": "(c) Nicola Faulks, bazı hakları saklıdır (CC BY), yükleyen: Nicola Faulks",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/343471182"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 105710
           }
         }
       ]
@@ -16964,6 +17092,10 @@
             "attribution": "(c) NOAA Photo Library, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/104241169"
+          },
+          "danger": {
+            "tier": "yellow",
+            "entry": 105704
           }
         }
       ]
@@ -18011,6 +18143,182 @@
           ]
         }
       ]
+    }
+  ],
+  "alsoRecorded": [
+    {
+      "aphiaId": 129833,
+      "inatId": 942928,
+      "name": "Linopherus canariensis",
+      "common": {},
+      "records": 37,
+      "family": {
+        "aphiaId": 960,
+        "name": "Amphinomidae"
+      },
+      "danger": {
+        "tier": "yellow",
+        "entry": 960
+      }
+    },
+    {
+      "aphiaId": 127067,
+      "name": "Sphyraena chrysotaenia",
+      "common": {},
+      "records": 13,
+      "family": {
+        "aphiaId": 125565,
+        "name": "Sphyraenidae"
+      },
+      "danger": {
+        "tier": "yellow",
+        "entry": 126084
+      }
+    },
+    {
+      "aphiaId": 277537,
+      "inatId": 112352,
+      "name": "Scorpaenopsis ramaraoi",
+      "common": {
+        "en": "Rama Rao's Scorpionfish"
+      },
+      "records": 4,
+      "family": {
+        "aphiaId": 125595,
+        "name": "Scorpaenidae"
+      },
+      "danger": {
+        "tier": "yellow",
+        "entry": 125595
+      }
+    },
+    {
+      "aphiaId": 124423,
+      "inatId": 293009,
+      "name": "Genocidaris maculata",
+      "common": {},
+      "records": 2,
+      "family": {
+        "aphiaId": 510858,
+        "name": "Trigonocidaridae"
+      },
+      "danger": {
+        "tier": "yellow",
+        "entry": 510518
+      }
+    },
+    {
+      "aphiaId": 232032,
+      "inatId": 748399,
+      "name": "Rhopilema nomadica",
+      "common": {
+        "en": "Nomad Jelly"
+      },
+      "records": 2,
+      "family": {
+        "aphiaId": 135238,
+        "name": "Rhizostomatidae"
+      },
+      "danger": {
+        "tier": "yellow",
+        "entry": 232032
+      }
+    },
+    {
+      "aphiaId": 212051,
+      "inatId": 182586,
+      "name": "Sphyraena flavicauda",
+      "common": {
+        "en": "Yellowtail Barracuda",
+        "de": "Gelbschwanz-Barrakuda"
+      },
+      "records": 2,
+      "family": {
+        "aphiaId": 125565,
+        "name": "Sphyraenidae"
+      },
+      "danger": {
+        "tier": "yellow",
+        "entry": 126084
+      },
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/26109091/medium.jpg",
+        "attribution": "(c) Ewout Knoester, some rights reserved (CC BY-SA), uploaded by Ewout Knoester",
+        "license": "cc-by-sa",
+        "source": "https://www.inaturalist.org/photos/26109091"
+      }
+    },
+    {
+      "aphiaId": 336196,
+      "inatId": 942878,
+      "name": "Chloeia candida",
+      "common": {},
+      "records": 1,
+      "family": {
+        "aphiaId": 960,
+        "name": "Amphinomidae"
+      },
+      "danger": {
+        "tier": "yellow",
+        "entry": 960
+      }
+    },
+    {
+      "aphiaId": 129827,
+      "inatId": 194931,
+      "name": "Chloeia viridis",
+      "common": {},
+      "records": 1,
+      "family": {
+        "aphiaId": 960,
+        "name": "Amphinomidae"
+      },
+      "danger": {
+        "tier": "yellow",
+        "entry": 960
+      },
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176705591/medium.jpg",
+        "attribution": "(c) Pauline Walsh Jacobson, some rights reserved (CC BY), uploaded by Pauline Walsh Jacobson",
+        "license": "cc-by",
+        "source": "https://www.inaturalist.org/photos/176705591"
+      }
+    },
+    {
+      "aphiaId": 224842,
+      "inatId": 150330,
+      "name": "Conus decoratus",
+      "common": {},
+      "records": 1,
+      "family": {
+        "aphiaId": 14107,
+        "name": "Conidae"
+      },
+      "danger": {
+        "tier": "yellow",
+        "entry": 14107
+      },
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/3246470/medium.jpg",
+        "attribution": "(c) Almed2, some rights reserved (CC BY-SA)",
+        "license": "cc-by-sa",
+        "source": "https://www.inaturalist.org/photos/3246470"
+      }
+    },
+    {
+      "aphiaId": 129836,
+      "inatId": 942955,
+      "name": "Notopygos megalops",
+      "common": {},
+      "records": 1,
+      "family": {
+        "aphiaId": 960,
+        "name": "Amphinomidae"
+      },
+      "danger": {
+        "tier": "yellow",
+        "entry": 960
+      }
     }
   ],
   "obisTaxa": 3655
