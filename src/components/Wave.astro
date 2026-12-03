@@ -1,0 +1,13 @@
+---
+type Props = { class?: string };
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={["block h-10 w-full sm:h-14", className]}
+  viewBox="0 0 1200 60"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+>
+  <path d="M0 30 C150 60 300 0 450 30 S750 60 900 30 1050 0 1200 30 V60 H0z" fill="currentColor"></path>
+</svg>

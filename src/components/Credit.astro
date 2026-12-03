@@ -1,11 +1,14 @@
 ---
 import type { Photo } from "../../pipeline/inat.ts";
-import { shortCredit } from "../lib/credit.ts";
+import { creditParts } from "../lib/credit.ts";
 
 type Props = { photo: Photo; class?: string };
 const { photo, class: className } = Astro.props;
+const { name, license } = creditParts(photo);
 ---
 
-<p class:list={["text-xs text-pond-700", className]}>
-  <a href={photo.source} class="inline-block py-1 text-inherit" rel="nofollow">{shortCredit(photo)}</a>
+<p class:list={["text-xs leading-snug text-muted", className]}>
+  <a href={photo.source} class="inline-block py-0.5 font-normal text-inherit decoration-1" rel="nofollow"
+    >{name} · <span class="whitespace-nowrap">{license}</span></a
+  >
 </p>

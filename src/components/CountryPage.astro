@@ -5,6 +5,7 @@ import { countries } from "../lib/countries.ts";
 import { pages, ui, type Lang } from "../lib/i18n.ts";
 import { countryPaths } from "../lib/paths.ts";
 import SpotCard from "./SpotCard.astro";
+import Wave from "./Wave.astro";
 
 type Props = { code: string; lang: Lang };
 const { code, lang } = Astro.props;
@@ -19,10 +20,21 @@ const countrySpots = spots.filter((s) => s.country === code);
   description={t.hubDescription(country.inName[lang])}
   paths={countryPaths(code)}
 >
-  <div class="mx-auto max-w-5xl px-4 pb-12">
-    <nav class="pt-4 text-sm" aria-label="Breadcrumb"><a href={pages.home[lang]}>{t.home}</a></nav>
-    <h1 class="pt-3 text-3xl sm:text-4xl font-bold tracking-tight">{t.hubTitle(country.inName[lang])}</h1>
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="bg-sea text-white">
+    <div class="mx-auto max-w-5xl px-4 pt-3 pb-4">
+      <nav class="text-sm" aria-label="Breadcrumb">
+        <a href={pages.home[lang]} class="text-white decoration-white/40 focus-visible:outline-white"
+          >{t.home}</a
+        >
+      </nav>
+      <h1 class="mt-4 text-4xl leading-[1.02] font-extrabold sm:text-6xl">
+        {t.hubTitle(country.inName[lang])}
+      </h1>
+    </div>
+    <Wave class="text-cream" />
+  </div>
+  <div class="mx-auto max-w-5xl px-4 py-6">
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {
         countrySpots.map((spot) => (
           <li>

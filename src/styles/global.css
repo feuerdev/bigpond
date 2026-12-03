@@ -1,24 +1,27 @@
 @import "tailwindcss";
+@import "@fontsource-variable/nunito";
+@import "@fontsource/baloo-2/600.css";
+@import "@fontsource/baloo-2/700.css";
+@import "@fontsource/baloo-2/800.css";
 
 @theme {
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --color-pond-50: #eef6fc;
-  --color-pond-100: #d6eaf8;
-  --color-pond-200: #aed4f1;
-  --color-pond-500: #3498db;
-  --color-pond-600: #2378b5;
-  --color-pond-700: #1c5f8f;
-  --color-pond-900: #10334d;
-  --color-muted: #4a6274;
-  --color-safe-bg: #e8f6ee;
-  --color-safe-fg: #1d6b3c;
-  --color-safe-edge: #2ecc71;
-  --color-caution-bg: #fdf5d8;
-  --color-caution-fg: #6a4c00;
-  --color-caution-edge: #f1c40f;
-  --color-danger-bg: #fdeceb;
-  --color-danger-fg: #8e1c13;
-  --color-danger-edge: #e74c3c;
+  --font-sans: "Nunito Variable", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Baloo 2", "Nunito Variable", system-ui, sans-serif;
+  --color-cream: #fff8ee;
+  --color-navy: #1d2b4f;
+  --color-muted: #55607a;
+  --color-sea: #0e7c88;
+  --color-sea-deep: #0b6f7a;
+  --color-sea-light: #9fdfe0;
+  --color-coral: #c63d2c;
+  --color-coral-soft: #ffe4df;
+  --color-coral-ink: #a3271a;
+  --color-sun: #ffc23d;
+  --color-sun-soft: #fff1c9;
+  --color-sun-ink: #6b4a00;
+  --color-leaf: #27805a;
+  --color-leaf-soft: #e3f5ea;
+  --color-leaf-ink: #1f6b48;
 }
 
 @layer base {
@@ -27,14 +30,20 @@
   }
 
   body {
-    @apply bg-pond-50 text-pond-900 font-sans antialiased;
+    @apply bg-cream text-navy font-sans text-[1.0625rem] leading-relaxed antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
   }
 
   a {
-    @apply text-pond-700 underline decoration-pond-200 underline-offset-2 hover:decoration-pond-700;
+    @apply font-bold text-sea-deep underline decoration-2 decoration-sea-light underline-offset-2 hover:decoration-sea-deep;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-pond-600;
+    @apply outline-3 outline-offset-2 outline-sea-deep;
   }
 }

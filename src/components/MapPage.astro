@@ -4,7 +4,9 @@ import dangerJson from "../../content/danger.json" with { type: "json" };
 import { familyName, snapshotOf, spots } from "../lib/data.ts";
 import { pages, ui, type Lang } from "../lib/i18n.ts";
 import { spotPath } from "../lib/paths.ts";
+import type { Photo } from "../../pipeline/inat.ts";
 import LiveMap from "./LiveMap.tsx";
+import Wave from "./Wave.astro";
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
@@ -22,19 +24,32 @@ const dangerList = dangerJson.map(({ aphiaId, inatId, tier, reason }) => ({
   reason,
 }));
 const familyNames: Record<string, { en?: string; de?: string }> = {};
+const familyPhotos: Record<string, Photo> = {};
 for (const spot of spots) {
   for (const family of snapshotOf(spot).families) {
     familyNames[family.name] ??= { en: familyName(family, "en"), de: familyName(family, "de") };
+    const photo = family.species.find((s) => s.photo)?.photo;
+    if (photo) familyPhotos[family.name] ??= photo;
   }
 }
 ---
 
 <Layout lang={lang} title={`${t.mapTitle} | Big Pond`} description={t.mapDescription} paths={pages.map}>
-  <div class="mx-auto max-w-5xl px-4 py-6">
-    <h1 class="text-3xl font-bold tracking-tight">{t.mapTitle}</h1>
-    <p class="mt-2 text-pond-700">{t.mapDescription}</p>
-    <div class="mt-4">
-      <LiveMap client:only="react" lang={lang} spots={mapSpots} dangerList={dangerList} familyNames={familyNames} />
+  <div class="bg-sea text-white">
+    <div class="mx-auto max-w-5xl px-4 pt-6 pb-4">
+      <h1 class="text-4xl leading-[1.02] font-extrabold sm:text-5xl">{t.mapTitle}</h1>
+      <p class="mt-2 text-lg">{t.mapDescription}</p>
     </div>
+    <Wave class="text-cream" />
+  </div>
+  <div class="mx-auto max-w-5xl px-4 py-4">
+    <LiveMap
+      client:only="react"
+      lang={lang}
+      spots={mapSpots}
+      dangerList={dangerList}
+      familyNames={familyNames}
+      familyPhotos={familyPhotos}
+    />
   </div>
 </Layout>

@@ -1,0 +1,86 @@
+{
+  "215499": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/333173740/medium.jpeg",
+    "attribution": "(c) Ewout Knoester, some rights reserved (CC BY-SA)",
+    "license": "cc-by-sa",
+    "source": "https://www.inaturalist.org/photos/333173740"
+  },
+  "215627": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/33458234/medium.jpeg",
+    "attribution": "(c) Roger Rittmaster, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/33458234"
+  },
+  "276862": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32350773/medium.jpg",
+    "attribution": "(c) desertnaturalist, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/32350773"
+  },
+  "105794": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/70683499/medium.jpg",
+    "attribution": "(c) Cvf-ps, some rights reserved (CC BY-SA)",
+    "license": "cc-by-sa",
+    "source": "https://www.inaturalist.org/photos/70683499"
+  },
+  "105792": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168237268/medium.jpg",
+    "attribution": "(c) Ewout Knoester, some rights reserved (CC BY-SA)",
+    "license": "cc-by-sa",
+    "source": "https://www.inaturalist.org/photos/168237268"
+  },
+  "105799": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/19051907/medium.jpg",
+    "attribution": "(c) Kris-Mikael Krister, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/19051907"
+  },
+  "105838": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/451580189/medium.jpeg",
+    "attribution": "(c) brendanboyd, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/451580189"
+  },
+  "135479": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544306293/medium.jpg",
+    "attribution": "(c) Jan Ebr & Ivana Ebrová, some rights reserved (CC BY), uploaded by Jan Ebr & Ivana Ebrová",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/544306293"
+  },
+  "387269": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463115994/medium.jpeg",
+    "attribution": "(c) Muhammad Uzair Davids, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/463115994"
+  },
+  "289593": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/157640089/medium.jpeg",
+    "attribution": "(c) Kai Squires, some rights reserved (CC BY), uploaded by Kai Squires",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/157640089"
+  },
+  "342333": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/40594012/medium.jpg",
+    "attribution": "(c) desertnaturalist, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/40594012"
+  },
+  "342334": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463131438/medium.jpg",
+    "attribution": "(c) Mark Norman, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/463131438"
+  },
+  "344030": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/578651292/medium.jpg",
+    "attribution": "Obtained from Molly Ebersold of the St. Augustine Alligator Farm, no known copyright restrictions (public domain)",
+    "license": "pd",
+    "source": "https://www.inaturalist.org/photos/578651292"
+  },
+  "422566": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/177136481/medium.jpg",
+    "attribution": "(c) Dr. Alexey Yakovlev, some rights reserved (CC BY-SA)",
+    "license": "cc-by-sa",
+    "source": "https://www.inaturalist.org/photos/177136481"
+  }
+}

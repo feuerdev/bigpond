@@ -39,7 +39,7 @@ export const ui = {
     homeTitle: "Big Pond: sea animals at your holiday beach",
     homeDescription:
       "Find out which fish, jellyfish and other sea animals live at popular beaches, and which ones to look at but not touch.",
-    homeHeading: "Sea animals by destination",
+    homeHeading: "Who lives in the water at your beach?",
     homeIntro:
       "See what people have photographed at popular beaches, and the few animals to keep your distance from.",
     spots: "Places",
@@ -53,20 +53,24 @@ export const ui = {
     spotStats: (species: number, photos: string) =>
       `${species} species, from ${photos} photos people shared on iNaturalist.`,
     tier: { green: "Harmless", yellow: "Don't touch", red: "Dangerous" },
-    redHeadingCount: (count: number) => `${count} dangerous ${count === 1 ? "animal" : "animals"}`,
-    redIntro: "These animals are rare, but they can seriously hurt swimmers.",
-    noRed: "No dangerous animals recorded here",
-    yellowLabel: (count: number) => `Don't touch · ${count} species`,
+    spotHeading: (inName: string) => `Who lives in the water ${inName}?`,
+    redHeadingCount: (count: number) => `${count} to keep clear of`,
+    redIntro: "They're rare, but they can really hurt.",
+    noRed: "No dangerous animals in these sightings",
+    sightingsIncomplete: "Sightings are never complete, so stay alert.",
+    yellowLabel: (count: number) =>
+      `${count} ${count === 1 ? "kind stings" : "kinds sting"} or ${count === 1 ? "bites" : "bite"} if you touch ${count === 1 ? "it" : "them"}`,
     yellowIntro:
       "These animals can sting, cut or bite when touched or stepped on. None of them go after people. Just leave them alone and watch your step.",
     mostlySeen: (months: string) => `Mostly seen ${months}`,
     recordedByScientists: "Recorded by scientists, rarely photographed",
-    familiesHeading: "What you might see",
+    familiesHeading: "Who you might meet",
+    familiesSub: (inName: string) => `The most spotted families ${inName}.`,
     speciesCount: (count: number) => `${count} species`,
     moreFamilies: (count: number) => `Show ${count} more groups`,
     otherSpecies: "Also in this group",
     photoBy: "Photo",
-    shortSafety: "Sightings are incomplete. Always follow beach flags and lifeguards.",
+    shortSafety: "Always listen to beach flags and lifeguards.",
     safetyNote:
       "This page is a guide, not a safety service. Sightings come from the public and are incomplete. Always follow local warnings, beach flags and lifeguards.",
     readDisclaimer: "Read the disclaimer",
@@ -96,7 +100,7 @@ export const ui = {
     mapNoRed: "No dangerous animals in these sightings",
     mapPicked: "The point you picked",
     mapCredit: "Map: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors",
-    includesTier: { yellow: "Includes don't-touch species", red: "Includes dangerous species" },
+    includesTier: { yellow: "Some: don't touch", red: "Some: dangerous" },
     mapNear: (place: string) => `Near ${place}`,
     mapSummary: (species: number, km: number) =>
       `${species} species photographed within ${km} km, from iNaturalist.`,
@@ -105,7 +109,7 @@ export const ui = {
     homeTitle: "Big Pond: Meerestiere am Urlaubsstrand",
     homeDescription:
       "Welche Fische, Quallen und anderen Meerestiere leben an beliebten Stränden, und welche schaut man besser nur an?",
-    homeHeading: "Meerestiere nach Reiseziel",
+    homeHeading: "Wer lebt im Wasser an deinem Strand?",
     homeIntro:
       "Sieh, was an beliebten Stränden fotografiert wurde, und von welchen wenigen Tieren du Abstand halten solltest.",
     spots: "Orte",
@@ -119,22 +123,27 @@ export const ui = {
     spotStats: (species: number, photos: string) =>
       `${species} Arten, aus ${photos} Fotos, die Menschen auf iNaturalist geteilt haben.`,
     tier: { green: "Harmlos", yellow: "Nicht anfassen", red: "Gefährlich" },
+    spotHeading: (inName: string) => `Wer lebt im Wasser ${inName}?`,
     redHeadingCount: (count: number) =>
-      `${count} ${count === 1 ? "gefährliches Tier" : "gefährliche Tiere"}`,
-    redIntro: "Diese Tiere sind selten, können Schwimmende aber ernsthaft verletzen.",
-    noRed: "Keine gefährlichen Tiere nachgewiesen",
-    yellowLabel: (count: number) => `Nicht anfassen · ${count} ${count === 1 ? "Art" : "Arten"}`,
+      `${count} ${count === 1 ? "Tier" : "Tiere"}, von denen du Abstand hältst`,
+    redIntro: "Sie sind selten, können aber richtig wehtun.",
+    noRed: "Keine gefährlichen Tiere in diesen Sichtungen",
+    sightingsIncomplete: "Sichtungen sind nie vollständig, bleib also aufmerksam.",
+    yellowLabel: (count: number) =>
+      count === 1
+        ? "1 Art sticht oder beißt, wenn man sie anfasst"
+        : `${count} Arten stechen oder beißen, wenn man sie anfasst`,
     yellowIntro:
       "Diese Tiere können stechen, schneiden oder beißen, wenn man sie berührt oder auf sie tritt. Keines greift Menschen an. Lass sie einfach in Ruhe und achte darauf, wohin du trittst.",
     mostlySeen: (months: string) => `Meist gesehen: ${months}`,
     recordedByScientists: "Von Forschenden nachgewiesen, selten fotografiert",
-    familiesHeading: "Was du sehen kannst",
+    familiesHeading: "Wen du treffen kannst",
+    familiesSub: (inName: string) => `Die am häufigsten gesichteten Familien ${inName}.`,
     speciesCount: (count: number) => `${count} ${count === 1 ? "Art" : "Arten"}`,
     moreFamilies: (count: number) => `${count} weitere Gruppen anzeigen`,
     otherSpecies: "Außerdem in dieser Gruppe",
     photoBy: "Foto",
-    shortSafety:
-      "Die Sichtungen sind unvollständig. Halte dich immer an Strandflaggen und Rettungsschwimmer.",
+    shortSafety: "Hör immer auf Strandflaggen und Rettungsschwimmer.",
     safetyNote:
       "Diese Seite ist eine Orientierungshilfe, kein Sicherheitsdienst. Die Sichtungen stammen von Freiwilligen und sind unvollständig. Halte dich immer an Warnungen vor Ort, Strandflaggen und Rettungsschwimmer.",
     readDisclaimer: "Zum Haftungsausschluss",
@@ -164,7 +173,7 @@ export const ui = {
     mapNoRed: "Keine gefährlichen Tiere in diesen Sichtungen",
     mapPicked: "Der gewählte Punkt",
     mapCredit: "Karte: OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende",
-    includesTier: { yellow: "Mit Arten zum Nicht-Anfassen", red: "Mit gefährlichen Arten" },
+    includesTier: { yellow: "Teils nicht anfassen", red: "Teils gefährlich" },
     mapNear: (place: string) => `Bei ${place}`,
     mapSummary: (species: number, km: number) =>
       `${species} Arten im Umkreis von ${km} km fotografiert, von iNaturalist.`,

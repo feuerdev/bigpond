@@ -1,0 +1,10 @@
+---
+type Props = { class?: string };
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 30 20" aria-hidden="true">
+  <path d="M2 10c5-8 16-8 20 0-4 8-15 8-20 0z" fill="#ffc23d"></path>
+  <path d="M22 10l7-6v12z" fill="#ffc23d"></path>
+  <circle cx="8" cy="9" r="1.6" fill="#1d2b4f"></circle>
+</svg>

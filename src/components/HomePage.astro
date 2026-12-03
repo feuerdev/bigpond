@@ -5,6 +5,7 @@ import { countries } from "../lib/countries.ts";
 import { pages, ui, type Lang } from "../lib/i18n.ts";
 import { countryPath } from "../lib/paths.ts";
 import SpotCard from "./SpotCard.astro";
+import Wave from "./Wave.astro";
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
@@ -19,25 +20,26 @@ const byCountry = countryCodes
 ---
 
 <Layout lang={lang} title={t.homeTitle} description={t.homeDescription} paths={pages.home}>
-  <div class="bg-pond-600 text-white">
-    <div class="mx-auto max-w-5xl px-4 pt-4 pb-8">
-      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">{t.homeHeading}</h1>
-      <p class="mt-2 max-w-2xl text-lg">{t.homeIntro}</p>
+  <div class="bg-sea text-white">
+    <div class="mx-auto max-w-5xl px-4 pt-6 pb-6">
+      <h1 class="max-w-3xl text-4xl leading-[1.02] font-extrabold sm:text-6xl">{t.homeHeading}</h1>
+      <p class="mt-3 max-w-2xl text-lg">{t.homeIntro}</p>
       <a
         href={pages.map[lang]}
-        class="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 font-medium text-pond-700 no-underline hover:bg-pond-50 focus-visible:outline-white"
+        class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sea-deep no-underline hover:bg-cream focus-visible:outline-white"
         >{t.openMap}</a
       >
     </div>
+    <Wave class="text-cream" />
   </div>
-  <div class="mx-auto max-w-5xl px-4 py-8">
+  <div class="mx-auto max-w-5xl px-4 py-6">
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {
         byCountry.map(({ code, country, spots }) => (
           <section>
-            <h2 class="text-xl font-semibold">
+            <h2 class="text-2xl font-extrabold">
               {hubCodes.includes(code) ? (
-                <a href={countryPath(code, lang)} class="text-pond-900 no-underline hover:underline">
+                <a href={countryPath(code, lang)} class="text-navy no-underline hover:underline">
                   {country.name[lang]}
                 </a>
               ) : (

@@ -1,4 +1,5 @@
 import type { DangerEntry, Tier } from "../../pipeline/danger.ts";
+import type { Photo } from "../../pipeline/inat.ts";
 import type {
   FamilyEntry,
   Localized as SnapshotLocalized,
@@ -9,6 +10,7 @@ import type {
 import type { Spot } from "../../pipeline/spots.ts";
 import dangerJson from "../../content/danger.json" with { type: "json" };
 import familyJson from "../../content/families.json" with { type: "json" };
+import photoJson from "../../content/photos.json" with { type: "json" };
 import { countries, type Country } from "./countries.ts";
 import type { Lang } from "./i18n.ts";
 
@@ -20,6 +22,7 @@ const snapshotFiles = import.meta.glob<Snapshot>("../../data/snapshots/*.json", 
 
 const dangerList = dangerJson as DangerEntry[];
 const familyNames = familyJson as Record<string, SnapshotLocalized>;
+const chosenPhotos = photoJson as Record<string, Photo>;
 const introFiles = import.meta.glob<string>("../../content/intros/*.md", {
   eager: true,
   query: "?raw",
@@ -92,7 +95,7 @@ export function flaggedAnimals(snapshot: Snapshot): FlaggedAnimal[] {
               entry: dangerEntry(species.danger.entry),
               months: species.months,
               observations: species.observations,
-              photo: species.photo,
+              photo: chosenPhotos[species.aphiaId] ?? species.photo,
               recordedOnly: false,
             },
           ]
@@ -106,7 +109,7 @@ export function flaggedAnimals(snapshot: Snapshot): FlaggedAnimal[] {
     tier: r.danger.tier,
     entry: dangerEntry(r.danger.entry),
     records: r.records,
-    photo: r.photo,
+    photo: chosenPhotos[r.aphiaId] ?? r.photo,
     recordedOnly: true,
   }));
   return [...seen, ...recorded];

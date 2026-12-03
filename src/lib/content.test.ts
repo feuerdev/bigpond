@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import photos from "../../content/photos.json" with { type: "json" };
 import { languages } from "./i18n.ts";
 
 const root = join(import.meta.dirname, "..", "..");
@@ -10,5 +11,13 @@ const intros = new Set(readdirSync(join(root, "content", "intros")));
 describe("content", () => {
   it.each(spotIds)("%s has an intro in every language", (id) => {
     for (const lang of languages) expect(intros).toContain(`${id}.${lang}.md`);
+  });
+});
+
+describe("content/photos.json", () => {
+  it.each(Object.entries(photos))("%s allows commercial use and names its source", (_, photo) => {
+    expect(["cc0", "cc-by", "cc-by-sa", "pd"]).toContain(photo.license);
+    expect(photo.attribution.trim()).not.toBe("");
+    expect(photo.source).toMatch(/^https:\/\/www\.inaturalist\.org\/photos\/\d+$/);
   });
 });
