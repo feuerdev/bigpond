@@ -1,0 +1,204 @@
+---
+import type { Spot } from "../../pipeline/spots.ts";
+import Layout from "../layouts/Layout.astro";
+import {
+  commonName,
+  countryOf,
+  familyTier,
+  flaggedAnimals,
+  snapshotOf,
+  type FlaggedAnimal,
+} from "../lib/data.ts";
+import { formatNumber, monthNames, pages, reportAddress, ui, type Lang } from "../lib/i18n.ts";
+import { countryPath, spotPaths } from "../lib/paths.ts";
+import { peakMonths } from "../lib/seasons.ts";
+import Photo from "./Photo.astro";
+import TierBadge from "./TierBadge.astro";
+
+type Props = { spot: Spot; lang: Lang };
+const { spot, lang } = Astro.props;
+const t = ui[lang];
+const snapshot = snapshotOf(spot);
+const country = countryOf(spot);
+const flagged = flaggedAnimals(snapshot);
+const red = flagged.filter((a) => a.tier === "red");
+const yellow = flagged.filter((a) => a.tier === "yellow");
+const visibleFamilies = 18;
+
+const yellowGroups = [...Map.groupBy(yellow, (a) => a.entry.aphiaId).values()].sort(
+  (a, b) => total(b) - total(a),
+);
+
+function total(animals: FlaggedAnimal[]) {
+  return animals.reduce((sum, a) => sum + (a.observations ?? 0), 0);
+}
+
+function familyNameFor(entryId: number): string | undefined {
+  const family = snapshot.families.find((f) => f.aphiaId === entryId);
+  return family && commonName(family.common, lang, family.name);
+}
+
+function season(animal: FlaggedAnimal): string | undefined {
+  const ranges = animal.months ? peakMonths(animal.months) : [];
+  if (ranges.length === 0) return undefined;
+  const names = monthNames[lang];
+  return ranges
+    .map((r) => (r.length === 1 ? names[r[0]!] : `${names[r[0]!]}–${names[r.at(-1)!]}`))
+    .join(", ");
+}
+
+const title = `${t.spotTitle(spot.inName[lang])} | Big Pond`;
+const description = t.spotDescription(spot.inName[lang], snapshot.marineSpecies);
+const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: ${spot.name.en}`)}`;
+---
+
+<Layout lang={lang} title={title} description={description} paths={spotPaths(spot)}>
+  <article class="mx-auto max-w-5xl px-4 pb-12">
+    <nav class="pt-4 text-sm" aria-label="Breadcrumb">
+      <a href={pages.home[lang]}>{t.home}</a>
+      <span aria-hidden="true" class="mx-1 text-pond-700/60">/</span>
+      <a href={countryPath(spot.country, lang)}>{country.name[lang]}</a>
+    </nav>
+
+    <header class="pt-3 pb-6">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">{t.spotTitle(spot.inName[lang])}</h1>
+      <p class="mt-2 text-lg text-pond-700">{t.tagline}</p>
+      <p class="mt-3 text-sm text-pond-700/80">
+        {t.spotStats(snapshot.marineSpecies, formatNumber(lang, snapshot.observations))}
+      </p>
+    </header>
+
+    <section
+      aria-labelledby="red-heading"
+      class:list={[
+        "rounded-2xl border-2 p-4 sm:p-6",
+        red.length > 0 ? "bg-danger-bg border-danger-edge" : "bg-safe-bg border-safe-edge",
+      ]}
+    >
+      <h2 id="red-heading" class="flex flex-wrap items-center gap-2 text-xl font-semibold">
+        <TierBadge tier={red.length > 0 ? "red" : "green"} lang={lang} size="md" />
+        {red.length > 0 ? t.redHeading : t.noRed}
+      </h2>
+      {
+        red.length > 0 && (
+          <>
+            <p class="mt-2 text-danger-fg">{t.redIntro}</p>
+            <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+              {red.map((animal) => (
+                <li class="flex gap-3 rounded-xl bg-white p-3">
+                  <Photo
+                    photo={animal.photo}
+                    alt={commonName(animal.common, lang, animal.name)}
+                    width={112}
+                    class="w-28 shrink-0"
+                  />
+                  <div class="min-w-0">
+                    <p class="font-semibold">{commonName(animal.common, lang, animal.name)}</p>
+                    <p class="text-xs italic text-pond-700/80">{animal.name}</p>
+                    <p class="mt-1 text-sm">{animal.entry.reason[lang]}</p>
+                    <p class="mt-1 text-xs text-danger-fg">
+                      {animal.recordedOnly ? t.recordedByScientists : season(animal) && t.mostlySeen(season(animal)!)}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </section>
+
+    {
+      yellow.length > 0 && (
+        <details class="group mt-4 rounded-2xl border-2 border-caution-edge bg-caution-bg p-4 sm:p-6">
+          <summary class="flex cursor-pointer list-none flex-wrap items-center gap-2 font-semibold text-caution-fg">
+            <TierBadge tier="yellow" lang={lang} size="md" />
+            <span>{t.yellowSummary(yellow.length)}</span>
+            <svg viewBox="0 0 20 20" class="ml-auto size-5 transition group-open:rotate-180" aria-hidden="true">
+              <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-caution-fg">{t.yellowIntro}</p>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            {yellowGroups.map((group) => (
+              <li class="rounded-xl bg-white p-3">
+                <p class="font-semibold">
+                  {familyNameFor(group[0]!.entry.aphiaId) ??
+                    group.map((a) => commonName(a.common, lang, a.name)).join(", ")}
+                </p>
+                <p class="mt-1 text-sm">{group[0]!.entry.reason[lang]}</p>
+                <p class="mt-2 text-xs text-pond-700/80">
+                  {group
+                    .slice(0, 6)
+                    .map((a) => commonName(a.common, lang, a.name))
+                    .join(" · ")}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+
+    <section aria-labelledby="families-heading" class="mt-10">
+      <h2 id="families-heading" class="text-2xl font-semibold">{t.familiesHeading}</h2>
+      <ul class="mt-4 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          snapshot.families.slice(0, visibleFamilies).map((family) => {
+            const lead = family.species.find((s) => s.photo) ?? family.species[0]!;
+            const tier = familyTier(family);
+            return (
+              <li class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-pond-100">
+                <Photo photo={lead.photo} alt={commonName(lead.common, lang, lead.name)} width={360} />
+                <div class="p-4 pt-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-semibold leading-snug">{commonName(family.common, lang, family.name)}</h3>
+                    {tier && <TierBadge tier={tier} lang={lang} />}
+                  </div>
+                  <p class="text-xs italic text-pond-700/80">{family.name}</p>
+                  <p class="mt-2 text-sm">
+                    {family.species
+                      .slice(0, 3)
+                      .map((s) => commonName(s.common, lang, s.name))
+                      .join(" · ")}
+                  </p>
+                  <p class="mt-2 text-xs text-pond-700/80">
+                    {t.familyCount(family.species.length)} · {t.seenTimes(formatNumber(lang, family.observations))}
+                  </p>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+      {
+        snapshot.families.length > visibleFamilies && (
+          <details class="mt-4">
+            <summary class="cursor-pointer text-pond-700 font-medium">
+              {t.moreFamilies(snapshot.families.length - visibleFamilies)}
+            </summary>
+            <ul class="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+              {snapshot.families.slice(visibleFamilies).map((family) => {
+                const tier = familyTier(family);
+                return (
+                  <li class="flex items-center justify-between gap-2 border-b border-pond-100 py-1.5">
+                    <span>
+                      {commonName(family.common, lang, family.name)}
+                      <span class="text-xs italic text-pond-700/70"> {family.name}</span>
+                    </span>
+                    {tier && <TierBadge tier={tier} lang={lang} />}
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        )
+      }
+    </section>
+
+    <aside class="mt-10 rounded-2xl bg-white p-4 text-sm ring-1 ring-pond-100">
+      <p>{t.safetyNote} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a></p>
+      <p class="mt-2">{t.reportError} <a href={mailto}>{t.reportErrorLink}</a></p>
+    </aside>
+  </article>
+</Layout>

@@ -1,0 +1,74 @@
+---
+import "../styles/global.css";
+import { imprintUrl, pages, ui, type Lang, type Localized } from "../lib/i18n.ts";
+import { indexable, siteName } from "../lib/site.ts";
+
+type Props = {
+  lang: Lang;
+  title: string;
+  description: string;
+  paths: Localized;
+};
+
+const { lang, title, description, paths } = Astro.props;
+const other: Lang = lang === "en" ? "de" : "en";
+const t = ui[lang];
+const url = (path: string) => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!indexable && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url(paths[lang])} />
+    <link rel="alternate" hreflang="en" href={url(paths.en)} />
+    <link rel="alternate" hreflang="de" href={url(paths.de)} />
+    <link rel="alternate" hreflang="x-default" href={url(paths.en)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(paths[lang])} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={lang === "en" ? "en_GB" : "de_DE"} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-white"
+      >{lang === "en" ? "Skip to content" : "Zum Inhalt"}</a
+    >
+    <header class="bg-pond-500 text-white">
+      <div class="mx-auto max-w-5xl px-4 py-3 flex items-center gap-4">
+        <a href={pages.home[lang]} class="text-white no-underline font-semibold text-lg tracking-tight">
+          {siteName}
+        </a>
+        <nav class="ml-auto flex items-center gap-4 text-sm">
+          <a
+            href={paths[other]}
+            hreflang={other}
+            lang={other}
+            class="text-white no-underline hover:underline"
+            aria-label={t.switchLanguage}>{t.languageName}</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <footer class="bg-pond-900 text-pond-100 text-sm">
+      <div class="mx-auto max-w-5xl px-4 py-6 flex flex-col gap-3">
+        <nav class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href={pages.about[lang]} class="text-pond-100">{t.about}</a>
+          <a href={pages.disclaimer[lang]} class="text-pond-100">{t.disclaimer}</a>
+          <a href={pages.privacy[lang]} class="text-pond-100">{t.privacy}</a>
+          <a href={imprintUrl} class="text-pond-100">{t.imprint}</a>
+        </nav>
+        <p class="text-pond-200">{t.dataCredit}</p>
+      </div>
+    </footer>
+  </body>
+</html>

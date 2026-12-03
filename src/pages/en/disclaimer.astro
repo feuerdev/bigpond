@@ -1,0 +1,43 @@
+---
+import TextPage from "../../components/TextPage.astro";
+import { pages } from "../../lib/i18n.ts";
+---
+
+<TextPage
+  lang="en"
+  title="Disclaimer"
+  description="Big Pond is a guide for orientation. Follow local warnings and lifeguards."
+  paths={pages.disclaimer}
+>
+  <p>
+    Big Pond shows which sea animals people have seen at a place, and which of them can sting, cut or
+    bite. It is a guide for orientation only. It is not a safety service, a medical service or a
+    substitute for local warnings.
+  </p>
+  <h2>The information is incomplete</h2>
+  <p>
+    The lists come from sightings that volunteers share on iNaturalist and from records in the Ocean
+    Biodiversity Information System (OBIS). An animal that nobody photographed or recorded does not
+    appear, even if it lives there. An animal listed for a place may be rare or no longer present.
+    Sightings say nothing about conditions on a given day.
+  </p>
+  <h2>Ratings can be wrong</h2>
+  <p>
+    The ratings "Harmless", "Don't touch" and "Dangerous" are a simplified summary of published
+    sources, applied to whole groups of animals. They can be wrong for a single species, and people
+    react differently, for example with allergies. A missing rating does not mean an animal is safe to
+    touch.
+  </p>
+  <h2>Follow local advice</h2>
+  <p>
+    Always follow beach flags, signs, lifeguards and local authorities. If you are stung, bitten or
+    injured, get medical help. In an emergency, call the local emergency number (112 in the EU).
+  </p>
+  <h2>No liability</h2>
+  <p>
+    We provide this website free of charge and without any guarantee that the information is correct,
+    complete or up to date. You use it at your own risk. To the extent permitted by law, we accept no
+    liability for damage that results from using it. This does not limit liability for intent, gross
+    negligence or injury to life, body or health where the law does not allow it to be limited.
+  </p>
+</TextPage>

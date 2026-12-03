@@ -1,0 +1,36 @@
+---
+import { ui, type Lang } from "../lib/i18n.ts";
+
+type Props = { tier: "green" | "yellow" | "red"; lang: Lang; size?: "sm" | "md" };
+const { tier, lang, size = "sm" } = Astro.props;
+
+const styles = {
+  green: "bg-safe-bg text-safe-fg border-safe-edge",
+  yellow: "bg-caution-bg text-caution-fg border-caution-edge",
+  red: "bg-danger-bg text-danger-fg border-danger-edge",
+};
+const icons = {
+  green: "M5 10.5l3 3 7-7",
+  yellow: "M10 3v8M10 14.5v.5",
+  red: "M10 3L2 17h16L10 3zM10 8v4M10 14.5v.5",
+};
+---
+
+<span
+  class:list={[
+    "inline-flex items-center gap-1 rounded-full border font-medium whitespace-nowrap",
+    size === "sm" ? "text-xs px-2 py-0.5" : "text-sm px-3 py-1",
+    styles[tier],
+  ]}
+>
+  <svg viewBox="0 0 20 20" class={size === "sm" ? "size-3.5" : "size-4"} aria-hidden="true">
+    <path
+      d={icons[tier]}
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+  {ui[lang].tier[tier]}
+</span>

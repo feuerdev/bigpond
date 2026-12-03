@@ -1,0 +1,30 @@
+---
+import type { Spot } from "../../pipeline/spots.ts";
+import { flaggedAnimals, snapshotOf } from "../lib/data.ts";
+import { ui, type Lang } from "../lib/i18n.ts";
+import { spotPath } from "../lib/paths.ts";
+
+type Props = { spot: Spot; lang: Lang };
+const { spot, lang } = Astro.props;
+const t = ui[lang];
+const snapshot = snapshotOf(spot);
+const flagged = flaggedAnimals(snapshot);
+const red = flagged.filter((a) => a.tier === "red").length;
+const yellow = flagged.filter((a) => a.tier === "yellow").length;
+---
+
+<a
+  href={spotPath(spot, lang)}
+  class="block rounded-2xl bg-white p-4 no-underline text-pond-900 shadow-sm ring-1 ring-pond-100 hover:ring-pond-500"
+>
+  <span class="block text-lg font-semibold">{spot.name[lang]}</span>
+  <span class="mt-1 block text-sm text-pond-700">{t.familyCount(snapshot.marineSpecies)}</span>
+  <span class="mt-2 flex flex-wrap gap-2 text-xs font-medium">
+    {red > 0 && <span class="rounded-full bg-danger-bg px-2 py-0.5 text-danger-fg">{t.redCount(red)}</span>}
+    {
+      yellow > 0 && (
+        <span class="rounded-full bg-caution-bg px-2 py-0.5 text-caution-fg">{t.yellowCount(yellow)}</span>
+      )
+    }
+  </span>
+</a>

@@ -1,7 +1,18 @@
 {
   "id": "hurghada",
-  "name": { "en": "Hurghada", "de": "Hurghada" },
-  "slug": { "en": "hurghada", "de": "hurghada" },
+  "name": {
+    "en": "Hurghada",
+    "de": "Hurghada"
+  },
+  "inName": {
+    "en": "in Hurghada",
+    "de": "in Hurghada"
+  },
+  "slug": {
+    "en": "hurghada",
+    "de": "hurghada"
+  },
+  "country": "eg",
   "area": {
     "type": "Polygon",
     "coordinates": [

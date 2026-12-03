@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { countryCodes, spots } from "../lib/data.ts";
+import { countries } from "../lib/countries.ts";
+import { pages, ui, type Lang } from "../lib/i18n.ts";
+import { countryPath } from "../lib/paths.ts";
+import SpotCard from "./SpotCard.astro";
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = ui[lang];
+const byCountry = countryCodes
+  .map((code) => ({ code, country: countries[code]!, spots: spots.filter((s) => s.country === code) }))
+  .sort((a, b) => a.country.name[lang].localeCompare(b.country.name[lang], lang));
+---
+
+<Layout lang={lang} title={t.homeTitle} description={t.homeDescription} paths={pages.home}>
+  <div class="bg-pond-500 text-white">
+    <div class="mx-auto max-w-5xl px-4 pt-6 pb-12">
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight max-w-2xl">{t.tagline}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-pond-50">{t.homeIntro}</p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-5xl px-4 py-8">
+    <h2 class="sr-only">{t.spots}</h2>
+    {
+      byCountry.map(({ code, country, spots }) => (
+        <section class="mb-8">
+          <h3 class="text-xl font-semibold">
+            <a href={countryPath(code, lang)} class="text-pond-900 no-underline hover:underline">
+              {country.name[lang]}
+            </a>
+          </h3>
+          <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {spots.map((spot) => (
+              <li>
+                <SpotCard spot={spot} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Layout>

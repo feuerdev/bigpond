@@ -1,0 +1,48 @@
+---
+import TextPage from "../../components/TextPage.astro";
+import { imprintUrl, pages } from "../../lib/i18n.ts";
+---
+
+<TextPage
+  lang="en"
+  title="Privacy"
+  description="What data Big Pond processes when you visit it."
+  paths={pages.privacy}
+>
+  <p>This notice covers bigpond.feuer.dev. Last updated 3 December 2026.</p>
+  <h2>Contact</h2>
+  <p>
+    Jannik Feuerhahn is responsible for this website. For privacy questions or requests, email
+    <a href="mailto:jannik@feuer.dev">jannik@feuer.dev</a>. The postal address is in the
+    <a href={imprintUrl}>Impressum</a>.
+  </p>
+  <h2>Visiting the website</h2>
+  <p>
+    Big Pond is a static website hosted on GitHub Pages. Your browser sends GitHub the information
+    needed to request and receive pages, including your IP address and request details. GitHub states
+    that it logs visitors' IP addresses for security. This hosting is needed to deliver the website
+    securely, based on the legitimate interest in providing it, under Article 6(1)(f) GDPR. GitHub
+    controls its logs and their retention and may process data in the United States. See the
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      >GitHub privacy statement</a
+    >.
+  </p>
+  <p>
+    Photos are copies stored on this website, so viewing them sends no requests to iNaturalist or other
+    photo sources. Links to photo pages, sources and other websites only send data to their providers
+    when you follow them.
+  </p>
+  <h2>Cookies</h2>
+  <p>Big Pond sets no cookies and uses no advertising trackers.</p>
+  <h2>Email</h2>
+  <p>
+    If you email a correction to bigpond@feuer.dev, your address and message are used to handle it and
+    deleted when no longer needed.
+  </p>
+  <h2>Your rights</h2>
+  <p>
+    You have the right to access, rectify, erase and restrict processing of your data, to object to
+    processing based on legitimate interest and to data portability. You can also complain to a data
+    protection supervisory authority.
+  </p>
+</TextPage>
