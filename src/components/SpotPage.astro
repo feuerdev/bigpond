@@ -155,7 +155,9 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
             <svg viewBox="0 0 20 20" class="order-2 ml-auto size-6 shrink-0 transition group-open:rotate-180 sm:order-3" aria-hidden="true">
               <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
             </svg>
-            <span class="order-3 basis-full sm:order-2 sm:basis-auto">{t.yellowLabel(yellow.length)}</span>
+            <h2 class="order-3 basis-full font-sans text-base font-bold sm:order-2 sm:basis-auto">
+              {t.yellowLabel(yellow.length)}
+            </h2>
           </summary>
           <div class="px-4 pb-4">
             <p class="text-sun-ink">{t.yellowIntro}</p>
@@ -234,7 +236,7 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
       {
         others.length > 0 && (
           <details class="group mt-6">
-            <summary class="mx-auto flex w-max cursor-pointer list-none items-center gap-2 rounded-full bg-navy px-5 py-3 font-bold text-white">
+            <summary class="mx-auto flex w-fit max-w-full cursor-pointer text-center list-none items-center gap-2 rounded-full bg-navy px-5 py-3 font-bold text-white">
               {t.moreFamilies(others.length)}
               <svg viewBox="0 0 20 20" class="size-5 transition group-open:rotate-180" aria-hidden="true">
                 <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />

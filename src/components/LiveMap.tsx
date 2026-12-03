@@ -422,7 +422,7 @@ function Results({
         </ul>
         {families.length > featuredFamilies && (
           <details className="group mt-2">
-            <summary className="flex mx-auto w-max cursor-pointer list-none items-center gap-2 rounded-full bg-navy px-5 py-3 font-bold text-white">
+            <summary className="flex mx-auto w-fit max-w-full cursor-pointer text-center list-none items-center gap-2 rounded-full bg-navy px-5 py-3 font-bold text-white">
               {t.moreFamilies(families.length - featuredFamilies)}
               <Chevron />
             </summary>

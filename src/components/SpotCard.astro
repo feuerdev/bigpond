@@ -3,6 +3,7 @@ import type { Spot } from "../../pipeline/spots.ts";
 import { flaggedAnimals, snapshotOf } from "../lib/data.ts";
 import { ui, type Lang } from "../lib/i18n.ts";
 import { spotPath } from "../lib/paths.ts";
+import { creditParts } from "../lib/credit.ts";
 import Photo from "./Photo.astro";
 import TierBadge from "./TierBadge.astro";
 
@@ -11,6 +12,7 @@ const { spot, lang } = Astro.props;
 const t = ui[lang];
 const snapshot = snapshotOf(spot);
 const red = flaggedAnimals(snapshot).filter((a) => a.tier === "red").length;
+const leadCredit = () => (lead?.photo ? creditParts(lead.photo) : undefined);
 const lead = snapshot.families
   .flatMap((f) => f.species)
   .filter((s) => s.photo)
@@ -55,4 +57,11 @@ const lead = snapshot.families
       )
     }
   </span>
+  {
+    leadCredit() && (
+      <span class="text-xs font-normal text-muted">
+        {leadCredit()!.name} · <span class="whitespace-nowrap">{leadCredit()!.license}</span>
+      </span>
+    )
+  }
 </a>
