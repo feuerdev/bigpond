@@ -1,4 +1,4 @@
-import { dangerFor, type DangerEntry } from "./danger.ts";
+import { dangerFor, type Danger, type DangerEntry } from "./danger.ts";
 import { openPhoto, type Taxon } from "./inat.ts";
 import { lineageIds, type ObisTaxon } from "./obis.ts";
 import {
@@ -30,18 +30,53 @@ function familyCommonName(taxon: Taxon | undefined, familyName: string): string 
     ?.preferred_common_name;
 }
 
-export function dangerousObisOnly(
-  obisTaxa: ObisTaxon[],
-  seenAphiaIds: Set<number>,
+export type ObisAddition = { taxon: ObisTaxon; aphiaId: number; name: string; danger: Danger };
+
+function acceptedLineage(taxon: ObisTaxon): number[] {
+  return [...lineageIds(taxon), taxon.acceptedNameUsageID ?? taxon.taxonID];
+}
+
+export function photographedCoverage(
+  observations: SpeciesObservation[],
+  worms: Map<string, WormsTaxon>,
   dangerList: DangerEntry[],
-): ObisTaxon[] {
-  return obisTaxa.filter(
-    (taxon) =>
-      taxon.taxonRank === "Species" &&
-      taxon.familyid !== undefined &&
-      !seenAphiaIds.has(taxon.acceptedNameUsageID ?? taxon.taxonID) &&
-      dangerFor(lineageIds(taxon), dangerList) !== undefined,
-  );
+) {
+  const taxa = observations.flatMap((o) => {
+    const taxon = worms.get(o.name);
+    return taxon?.isMarine ? [taxon] : [];
+  });
+  return {
+    aphiaIds: new Set(taxa.map((t) => t.aphiaId)),
+    entries: new Set(
+      taxa.flatMap(
+        (t) =>
+          dangerFor(
+            t.lineage.map((node) => node.id),
+            dangerList,
+          )?.entry ?? [],
+      ),
+    ),
+  };
+}
+
+export function obisAdditions(
+  obisTaxa: ObisTaxon[],
+  covered: { aphiaIds: Set<number>; entries: Set<number> },
+  dangerList: DangerEntry[],
+): ObisAddition[] {
+  const additions = new Map<number, ObisAddition>();
+  for (const taxon of obisTaxa) {
+    if (taxon.taxonRank !== "Species" || taxon.familyid === undefined) continue;
+    const aphiaId = taxon.acceptedNameUsageID ?? taxon.taxonID;
+    const danger = dangerFor(acceptedLineage(taxon), dangerList);
+    if (!danger || covered.aphiaIds.has(aphiaId) || covered.entries.has(danger.entry)) continue;
+    const name = taxon.acceptedNameUsage ?? taxon.scientificName;
+    const existing = additions.get(aphiaId);
+    if (existing)
+      existing.taxon = { ...existing.taxon, records: existing.taxon.records + taxon.records };
+    else additions.set(aphiaId, { taxon, aphiaId, name, danger });
+  }
+  return [...additions.values()];
 }
 
 const tierOrder = { red: 0, yellow: 1 };
@@ -111,20 +146,21 @@ export function derive({
   const sortedFamilies = [...families.values()].sort(byObservationsThenName);
   for (const family of sortedFamilies) family.species.sort(byObservationsThenName);
 
-  const alsoRecorded = dangerousObisOnly(obisTaxa, new Set(species.keys()), dangerList)
-    .map((taxon): RecordedEntry => {
-      const en = obisInat.en.get(taxon.scientificName);
+  const covered = photographedCoverage(observations, worms, dangerList);
+  const alsoRecorded = obisAdditions(obisTaxa, covered, dangerList)
+    .map(({ taxon, aphiaId, name, danger }): RecordedEntry => {
+      const en = obisInat.en.get(name);
       return {
-        aphiaId: taxon.taxonID,
+        aphiaId,
         inatId: en?.id,
-        name: taxon.scientificName,
+        name,
         common: {
           en: en?.preferred_common_name,
-          de: obisInat.de.get(taxon.scientificName)?.preferred_common_name,
+          de: obisInat.de.get(name)?.preferred_common_name,
         },
         records: taxon.records,
         family: { aphiaId: taxon.familyid!, name: taxon.family ?? "" },
-        danger: dangerFor(lineageIds(taxon), dangerList)!,
+        danger,
         photo: openPhoto(en?.taxon_photos),
       };
     })

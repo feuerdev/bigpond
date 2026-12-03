@@ -161,12 +161,11 @@ describe("danger tiers", () => {
     expect(breams!.species[0]!.danger).toBeUndefined();
   });
 
-  it("adds dangerous OBIS species that no one photographed", () => {
+  it("adds dangerous OBIS species whose warning is not on the page yet", () => {
     const snapshot = derive(
       input(
-        [observe(10, "Coris julis")],
+        [observe(12, "Diplodus sargus")],
         [
-          obisSpecies(126963, "Coris julis", wrasses.id),
           obisSpecies(500, "Labrus unseen", wrasses.id),
           obisSpecies(501, "Diplodus unseen", breams.id),
         ],
@@ -175,6 +174,51 @@ describe("danger tiers", () => {
 
     expect(snapshot.alsoRecorded.map((r) => [r.name, r.danger.tier])).toEqual([
       ["Labrus unseen", "yellow"],
+    ]);
+  });
+
+  it("skips OBIS species whose warning a photographed species already shows", () => {
+    const snapshot = derive(
+      input(
+        [observe(10, "Coris julis")],
+        [
+          obisSpecies(126963, "Coris julis", wrasses.id),
+          obisSpecies(500, "Labrus unseen", wrasses.id),
+        ],
+      ),
+    );
+
+    expect(snapshot.alsoRecorded).toEqual([]);
+  });
+
+  it("rates an OBIS synonym by its accepted species", () => {
+    const snapshot = derive({
+      ...input(
+        [observe(10, "Coris julis")],
+        [
+          {
+            ...obisSpecies(778, "Coris oldname", wrasses.id),
+            acceptedNameUsageID: 777,
+            acceptedNameUsage: "Coris dangerosa",
+          },
+        ],
+      ),
+      dangerList: [
+        ...dangerList,
+        {
+          name: "Coris dangerosa",
+          rank: "Species",
+          aphiaId: 777,
+          inatId: null,
+          tier: "red",
+          reason: { en: "Test", de: "Test" },
+          sources: [],
+        },
+      ],
+    });
+
+    expect(snapshot.alsoRecorded.map((r) => [r.name, r.aphiaId, r.danger.tier])).toEqual([
+      ["Coris dangerosa", 777, "red"],
     ]);
   });
 });

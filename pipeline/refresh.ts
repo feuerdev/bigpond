@@ -1,6 +1,12 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { dangerousObisOnly, derive, speciesName, type SpeciesObservation } from "./derive.ts";
+import {
+  derive,
+  obisAdditions,
+  photographedCoverage,
+  speciesName,
+  type SpeciesObservation,
+} from "./derive.ts";
 import { loadDangerList, type DangerEntry } from "./danger.ts";
 import { boundingBox, contains, toWkt } from "./geo.ts";
 import { createGetJson, type GetJson } from "./http.ts";
@@ -87,8 +93,8 @@ async function refreshSpot(getJson: GetJson, spot: Spot, dangerList: DangerEntry
     de: await fetchTaxa(getJson, marineIds, "de"),
   };
   const obisTaxa = await fetchChecklist(getJson, toWkt(spot.area), obisStartDate);
-  const seen = new Set(observations.flatMap((o) => worms.get(o.name)?.aphiaId ?? []));
-  const obisNames = dangerousObisOnly(obisTaxa, seen, dangerList).map((t) => t.scientificName);
+  const covered = photographedCoverage(observations, worms, dangerList);
+  const obisNames = obisAdditions(obisTaxa, covered, dangerList).map((a) => a.name);
   const obisInat = await taxaByName(getJson, obisNames);
 
   const snapshot = derive({

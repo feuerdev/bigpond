@@ -3,6 +3,7 @@ import type { GetJson } from "./http.ts";
 export type ObisTaxon = {
   taxonID: number;
   acceptedNameUsageID?: number;
+  acceptedNameUsage?: string;
   scientificName: string;
   family?: string;
   familyid?: number;
