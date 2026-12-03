@@ -1,8 +1,8 @@
 ---
 import { ui, type Lang } from "../lib/i18n.ts";
 
-type Props = { tier: "green" | "yellow" | "red"; lang: Lang; size?: "sm" | "md" };
-const { tier, lang, size = "sm" } = Astro.props;
+type Props = { tier: "green" | "yellow" | "red"; lang: Lang; label?: string; size?: "sm" | "md" };
+const { tier, lang, label, size = "sm" } = Astro.props;
 
 const styles = {
   green: "bg-safe-bg text-safe-fg border-safe-edge",
@@ -32,5 +32,5 @@ const icons = {
       stroke-linecap="round"
       stroke-linejoin="round"></path>
   </svg>
-  {ui[lang].tier[tier]}
+  {label ?? ui[lang].tier[tier]}
 </span>

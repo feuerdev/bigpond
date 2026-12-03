@@ -1,0 +1,11 @@
+---
+import type { Photo } from "../../pipeline/inat.ts";
+import { shortCredit } from "../lib/credit.ts";
+
+type Props = { photo: Photo; class?: string };
+const { photo, class: className } = Astro.props;
+---
+
+<p class:list={["text-xs text-pond-700", className]}>
+  <a href={photo.source} class="text-inherit" rel="nofollow">{shortCredit(photo)}</a>
+</p>

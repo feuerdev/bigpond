@@ -20,18 +20,20 @@
   --color-danger-edge: #e74c3c;
 }
 
-html {
-  color-scheme: light;
-}
+@layer base {
+  html {
+    color-scheme: light;
+  }
 
-body {
-  @apply bg-pond-50 text-pond-900 font-sans antialiased;
-}
+  body {
+    @apply bg-pond-50 text-pond-900 font-sans antialiased;
+  }
 
-a {
-  @apply text-pond-700 underline decoration-pond-200 underline-offset-2 hover:decoration-pond-700;
-}
+  a {
+    @apply text-pond-700 underline decoration-pond-200 underline-offset-2 hover:decoration-pond-700;
+  }
 
-:focus-visible {
-  @apply outline-2 outline-offset-2 outline-pond-600;
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-pond-600;
+  }
 }

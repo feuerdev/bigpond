@@ -7,7 +7,7 @@ import type {
   SpeciesEntry,
 } from "../../pipeline/snapshot.ts";
 import type { Spot } from "../../pipeline/spots.ts";
-import dangerJson from "../../content/danger.json";
+import dangerJson from "../../content/danger.json" with { type: "json" };
 import { countries, type Country } from "./countries.ts";
 import type { Lang } from "./i18n.ts";
 
@@ -43,7 +43,7 @@ export function dangerEntry(aphiaId: number): DangerEntry {
 }
 
 export function commonName(names: SnapshotLocalized, lang: Lang, fallback: string): string {
-  const name = names[lang] ?? names.en;
+  const name = lang === "en" ? names.en : names[lang];
   return name ? name.charAt(0).toUpperCase() + name.slice(1) : fallback;
 }
 
@@ -80,18 +80,16 @@ export function flaggedAnimals(snapshot: Snapshot): FlaggedAnimal[] {
         : [],
     ),
   );
-  const recorded = snapshot.alsoRecorded.map(
-    (r: RecordedEntry): FlaggedAnimal => ({
-      aphiaId: r.aphiaId,
-      name: r.name,
-      common: r.common,
-      tier: r.danger.tier,
-      entry: dangerEntry(r.danger.entry),
-      records: r.records,
-      photo: r.photo,
-      recordedOnly: true,
-    }),
-  );
+  const recorded = snapshot.alsoRecorded.map((r: RecordedEntry): FlaggedAnimal => ({
+    aphiaId: r.aphiaId,
+    name: r.name,
+    common: r.common,
+    tier: r.danger.tier,
+    entry: dangerEntry(r.danger.entry),
+    records: r.records,
+    photo: r.photo,
+    recordedOnly: true,
+  }));
   return [...seen, ...recorded];
 }
 

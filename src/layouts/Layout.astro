@@ -40,17 +40,18 @@ const url = (path: string) => new URL(path, Astro.site).href;
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-white"
       >{lang === "en" ? "Skip to content" : "Zum Inhalt"}</a
     >
-    <header class="bg-pond-500 text-white">
+    <header class="bg-pond-600 text-white">
       <div class="mx-auto max-w-5xl px-4 py-3 flex items-center gap-4">
         <a href={pages.home[lang]} class="text-white no-underline font-semibold text-lg tracking-tight">
           {siteName}
         </a>
         <nav class="ml-auto flex items-center gap-4 text-sm">
+          <a href={pages.map[lang]} class="-my-2 px-2 py-3 text-white no-underline hover:underline">{t.map}</a>
           <a
             href={paths[other]}
             hreflang={other}
             lang={other}
-            class="text-white no-underline hover:underline"
+            class="-my-2 px-2 py-3 text-white no-underline hover:underline"
             aria-label={t.switchLanguage}>{t.languageName}</a
           >
         </nav>

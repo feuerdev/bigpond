@@ -10,36 +10,48 @@ type Props = { lang: Lang };
 const { lang } = Astro.props;
 const t = ui[lang];
 const byCountry = countryCodes
-  .map((code) => ({ code, country: countries[code]!, spots: spots.filter((s) => s.country === code) }))
+  .map((code) => ({
+    code,
+    country: countries[code]!,
+    spots: spots.filter((s) => s.country === code),
+  }))
   .sort((a, b) => a.country.name[lang].localeCompare(b.country.name[lang], lang));
 ---
 
 <Layout lang={lang} title={t.homeTitle} description={t.homeDescription} paths={pages.home}>
-  <div class="bg-pond-500 text-white">
-    <div class="mx-auto max-w-5xl px-4 pt-6 pb-12">
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight max-w-2xl">{t.tagline}</h1>
-      <p class="mt-4 max-w-2xl text-lg text-pond-50">{t.homeIntro}</p>
+  <div class="bg-pond-600 text-white">
+    <div class="mx-auto max-w-5xl px-4 pt-4 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">{t.homeHeading}</h1>
+      <p class="mt-2 max-w-2xl text-lg">{t.homeIntro}</p>
     </div>
   </div>
   <div class="mx-auto max-w-5xl px-4 py-8">
-    <h2 class="sr-only">{t.spots}</h2>
-    {
-      byCountry.map(({ code, country, spots }) => (
-        <section class="mb-8">
-          <h3 class="text-xl font-semibold">
-            <a href={countryPath(code, lang)} class="text-pond-900 no-underline hover:underline">
-              {country.name[lang]}
-            </a>
-          </h3>
-          <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {spots.map((spot) => (
-              <li>
-                <SpotCard spot={spot} lang={lang} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        byCountry.map(({ code, country, spots }) => (
+          <section>
+            <h2 class="text-xl font-semibold">
+              <a href={countryPath(code, lang)} class="text-pond-900 no-underline hover:underline">
+                {country.name[lang]}
+              </a>
+            </h2>
+            <ul class="mt-3 flex flex-col gap-3">
+              {spots.map((spot) => (
+                <li>
+                  <SpotCard spot={spot} lang={lang} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+    <p class="mt-10">
+      <a
+        href={pages.map[lang]}
+        class="inline-flex items-center gap-2 rounded-xl bg-pond-600 px-4 py-3 font-medium text-white no-underline hover:bg-pond-700"
+        >{t.openMap}</a
+      >
+    </p>
   </div>
 </Layout>
