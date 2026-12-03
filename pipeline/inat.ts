@@ -3,20 +3,45 @@ import type { GetJson } from "./http.ts";
 
 const api = "https://api.inaturalist.org";
 
-const marineGroups = {
-  Actinopterygii: 47178,
-  Elasmobranchii: 47273,
-  Cnidaria: 47534,
-  Mollusca: 47115,
-  Echinodermata: 47549,
-  Crustacea: 85493,
-  Reptilia: 26036,
-  Mammalia: 40151,
-  Porifera: 48824,
-  Annelida: 47491,
-  Ctenophora: 51508,
-  Tunicata: 130868,
-};
+const animals = 1;
+const birds = 3;
+const taxonIdsPerRequest = 100;
+
+export type SpeciesCount = { id: number; name: string; rank: string };
+
+export async function fetchAnimalSpecies(
+  getJson: GetJson,
+  box: BoundingBox,
+): Promise<SpeciesCount[]> {
+  const species: SpeciesCount[] = [];
+  for (let page = 1; ; page++) {
+    const params = new URLSearchParams({
+      ...boxParams(box),
+      quality_grade: "research",
+      taxon_id: String(animals),
+      without_taxon_id: String(birds),
+      per_page: "500",
+      page: String(page),
+    });
+    const body = (await getJson(`${api}/v1/observations/species_counts?${params}`)) as {
+      total_results: number;
+      results: { taxon: SpeciesCount }[];
+    };
+    species.push(
+      ...body.results.map(({ taxon }) => ({ id: taxon.id, name: taxon.name, rank: taxon.rank })),
+    );
+    if (body.results.length < 500 || species.length >= body.total_results) return species;
+  }
+}
+
+function boxParams(box: BoundingBox) {
+  return {
+    swlat: String(box.swLat),
+    swlng: String(box.swLng),
+    nelat: String(box.neLat),
+    nelng: String(box.neLng),
+  };
+}
 
 export type Observation = {
   id: number;
@@ -41,18 +66,28 @@ type ObservationPage = {
 export async function fetchObservations(
   getJson: GetJson,
   box: BoundingBox,
-  onProgress: (fetched: number, remaining: number) => void = () => {},
+  taxonIds: number[],
+): Promise<Observation[]> {
+  const observations: Observation[] = [];
+  for (let i = 0; i < taxonIds.length; i += taxonIdsPerRequest) {
+    const batch = taxonIds.slice(i, i + taxonIdsPerRequest);
+    observations.push(...(await fetchObservationBatch(getJson, box, batch)));
+  }
+  return observations;
+}
+
+async function fetchObservationBatch(
+  getJson: GetJson,
+  box: BoundingBox,
+  taxonIds: number[],
 ): Promise<Observation[]> {
   const observations: Observation[] = [];
   let idAbove = 0;
   for (;;) {
     const params = new URLSearchParams({
-      swlat: String(box.swLat),
-      swlng: String(box.swLng),
-      nelat: String(box.neLat),
-      nelng: String(box.neLng),
+      ...boxParams(box),
       quality_grade: "research",
-      taxon_id: Object.values(marineGroups).join(","),
+      taxon_id: taxonIds.join(","),
       per_page: "200",
       order_by: "id",
       order: "asc",
@@ -74,7 +109,6 @@ export async function fetchObservations(
       });
     }
     const last = page.results.at(-1);
-    onProgress(observations.length, page.total_results - page.results.length);
     if (!last || page.results.length < 200) return observations;
     idAbove = last.id;
   }

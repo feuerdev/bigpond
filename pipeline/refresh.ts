@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { derive, speciesName, type SpeciesObservation } from "./derive.ts";
 import { boundingBox, contains, toWkt } from "./geo.ts";
 import { createGetJson, type GetJson } from "./http.ts";
-import { fetchObservations, fetchTaxa, type Observation } from "./inat.ts";
+import { fetchAnimalSpecies, fetchObservations, fetchTaxa, type Observation } from "./inat.ts";
 import { fetchChecklist } from "./obis.ts";
 import { loadSpots, type Spot } from "./spots.ts";
 import { matchNames, resolveTaxon, type WormsTaxon } from "./worms.ts";
@@ -41,14 +41,24 @@ async function resolveWorms(getJson: GetJson, names: string[]): Promise<Map<stri
 async function refreshSpot(getJson: GetJson, spot: Spot) {
   const log = (message: string) => console.log(`[${spot.id}] ${message}`);
 
-  const fetched = await fetchObservations(getJson, boundingBox(spot.area), (count, remaining) =>
-    log(`observations ${count}, ${remaining} left`),
+  const box = boundingBox(spot.area);
+  const candidates = (await fetchAnimalSpecies(getJson, box)).filter((s) => s.rank === "species");
+  const worms = await resolveWorms(
+    getJson,
+    candidates.map((s) => s.name),
+  );
+  const marine = candidates.filter((s) => worms.get(s.name)?.isMarine);
+  log(`${marine.length} of ${candidates.length} animal species in the box are marine`);
+
+  const fetched = await fetchObservations(
+    getJson,
+    box,
+    marine.map((s) => s.id),
   );
   const inside = fetched.filter((o) => contains(spot.area, [o.lng, o.lat]));
   const observations = await toSpeciesObservations(getJson, inside);
   log(`${observations.length} species-level observations inside the area`);
 
-  const worms = await resolveWorms(getJson, [...new Set(observations.map((o) => o.name))]);
   const marineIds = observations.filter((o) => worms.get(o.name)?.isMarine).map((o) => o.inatId);
   const taxa = {
     en: await fetchTaxa(getJson, marineIds, "en"),
@@ -66,9 +76,15 @@ async function refreshSpot(getJson: GetJson, spot: Spot) {
 }
 
 const requested = process.argv.slice(2);
-const spots = (await loadSpots(join(root, "spots"))).filter(
-  (spot) => requested.length === 0 || requested.includes(spot.id),
-);
+const allSpots = await loadSpots(join(root, "spots"));
+const unknown = requested.filter((id) => !allSpots.some((spot) => spot.id === id));
+if (unknown.length > 0) {
+  console.error(
+    `Unknown spot ${unknown.join(", ")}. Spots: ${allSpots.map((s) => s.id).join(", ")}`,
+  );
+  process.exit(1);
+}
+const spots = allSpots.filter((spot) => requested.length === 0 || requested.includes(spot.id));
 const getJson = createGetJson(join(root, ".cache"));
 await mkdir(snapshotDir, { recursive: true });
 for (const spot of spots) await refreshSpot(getJson, spot);

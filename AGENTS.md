@@ -5,7 +5,7 @@ Shows beachgoers which sea animals live at a coast and which ones to watch out f
 ## Structure
 
 - `spots/`: one JSON file per spot: names and URL slugs in English and German, and the sea area as a GeoJSON polygon.
-- `pipeline/`: the refresh script and its parts. It fetches iNaturalist sightings inside each spot's area, keeps the species WoRMS marks as marine, groups them by WoRMS family and adds common names and openly licensed photos.
+- `pipeline/`: the refresh script and its parts. It lists the animal species iNaturalist has around each spot (birds left out), keeps the ones WoRMS marks as marine, fetches their sightings inside the spot's area, groups them by WoRMS family and adds common names and openly licensed photos.
 - `data/snapshots/`: one generated JSON file per spot. Never edit these by hand.
 
 ## Data refresh
@@ -15,17 +15,17 @@ pnpm refresh            # all spots
 pnpm refresh crete      # one spot
 ```
 
-A refresh is manual and takes a few minutes per spot, because iNaturalist allows about one request per second. Taxonomy lookups are cached in `.cache/`. Sightings and the OBIS checklist are fetched fresh every time. Review the snapshot diff before committing it.
+A refresh is manual and takes a few minutes per spot, because iNaturalist allows about one request per second. Taxonomy lookups are cached in `.cache/`. Species lists, sightings and the OBIS checklist are fetched fresh every time. Review the snapshot diff before committing it.
 
 Only photos under CC0, CC BY, CC BY-SA or public domain end up in snapshots, so that the site can carry ads or affiliate links later.
 
 ## Verification
 
-| Change              | Run                                                                       |
-| ------------------- | ------------------------------------------------------------------------- |
-| Any code            | `pnpm check`                                                              |
-| Pipeline behaviour  | also `pnpm refresh <spot>` for one spot and read the snapshot diff        |
-| Only Markdown       | `pnpm lint`                                                               |
+| Change             | Run                                                                |
+| ------------------ | ------------------------------------------------------------------ |
+| Any code           | `pnpm check`                                                       |
+| Pipeline behaviour | also `pnpm refresh <spot>` for one spot and read the snapshot diff |
+| Only Markdown      | `pnpm lint`                                                        |
 
 The PR description has a Verification section: the head commit, each command with its result, and what you checked by hand.
 
