@@ -6,6 +6,7 @@ const api = "https://api.inaturalist.org";
 const animals = 1;
 const birds = 3;
 const taxonIdsPerRequest = 100;
+const speciesPerPage = 500;
 
 export type SpeciesCount = { id: number; name: string; rank: string };
 
@@ -13,24 +14,24 @@ export async function fetchAnimalSpecies(
   getJson: GetJson,
   box: BoundingBox,
 ): Promise<SpeciesCount[]> {
-  const species: SpeciesCount[] = [];
+  const species = new Map<number, SpeciesCount>();
   for (let page = 1; ; page++) {
     const params = new URLSearchParams({
       ...boxParams(box),
       quality_grade: "research",
       taxon_id: String(animals),
       without_taxon_id: String(birds),
-      per_page: "500",
+      per_page: String(speciesPerPage),
       page: String(page),
     });
     const body = (await getJson(`${api}/v1/observations/species_counts?${params}`)) as {
       total_results: number;
       results: { taxon: SpeciesCount }[];
     };
-    species.push(
-      ...body.results.map(({ taxon }) => ({ id: taxon.id, name: taxon.name, rank: taxon.rank })),
-    );
-    if (body.results.length < 500 || species.length >= body.total_results) return species;
+    for (const { taxon } of body.results) {
+      species.set(taxon.id, { id: taxon.id, name: taxon.name, rank: taxon.rank });
+    }
+    if (page * speciesPerPage >= body.total_results) return [...species.values()];
   }
 }
 
@@ -69,8 +70,9 @@ export async function fetchObservations(
   taxonIds: number[],
 ): Promise<Observation[]> {
   const observations: Observation[] = [];
-  for (let i = 0; i < taxonIds.length; i += taxonIdsPerRequest) {
-    const batch = taxonIds.slice(i, i + taxonIdsPerRequest);
+  const uniqueIds = [...new Set(taxonIds)];
+  for (let i = 0; i < uniqueIds.length; i += taxonIdsPerRequest) {
+    const batch = uniqueIds.slice(i, i + taxonIdsPerRequest);
     observations.push(...(await fetchObservationBatch(getJson, box, batch)));
   }
   return observations;
@@ -109,7 +111,7 @@ async function fetchObservationBatch(
       });
     }
     const last = page.results.at(-1);
-    if (!last || page.results.length < 200) return observations;
+    if (!last || page.results.length >= page.total_results) return observations;
     idAbove = last.id;
   }
 }
