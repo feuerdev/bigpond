@@ -2,7 +2,10 @@ import type { GetJson } from "./http.ts";
 
 export type ObisTaxon = {
   taxonID: number;
+  acceptedNameUsageID?: number;
   scientificName: string;
+  family?: string;
+  familyid?: number;
   taxonRank: string;
   records: number;
   [rankId: string]: unknown;
@@ -28,13 +31,35 @@ export async function fetchChecklist(
       results: ObisTaxon[];
     };
     taxa.push(...page.results);
-    if (page.results.length < pageSize || taxa.length >= page.total) return taxa;
+    if (skip + pageSize >= page.total) return taxa;
   }
 }
 
+const ranksFromRoot = [
+  "kingdom",
+  "phylum",
+  "subphylum",
+  "infraphylum",
+  "superclass",
+  "class",
+  "subclass",
+  "infraclass",
+  "superorder",
+  "order",
+  "suborder",
+  "infraorder",
+  "superfamily",
+  "family",
+  "subfamily",
+  "tribe",
+  "genus",
+  "subgenus",
+  "species",
+];
+
 export function lineageIds(taxon: ObisTaxon): number[] {
-  return Object.entries(taxon)
-    .filter(([key, value]) => key.endsWith("id") && key !== "ncbi_id" && typeof value === "number")
-    .map(([, value]) => value as number)
+  return ranksFromRoot
+    .map((rank) => taxon[`${rank}id`])
+    .filter((id): id is number => typeof id === "number")
     .concat(taxon.taxonID);
 }

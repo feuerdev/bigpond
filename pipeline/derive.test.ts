@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { DangerEntry } from "./danger.ts";
 import { derive, speciesName, type DeriveInput } from "./derive.ts";
 import { openPhoto, type Taxon } from "./inat.ts";
 import type { WormsTaxon } from "./worms.ts";
@@ -10,7 +11,12 @@ const worms = new Map<string, WormsTaxon>([
   ["Coris julis", { aphiaId: 126963, name: "Coris julis", isMarine: true, lineage: [wrasses] }],
   [
     "Thalassoma pavo",
-    { aphiaId: 126965, name: "Thalassoma pavo", isMarine: true, lineage: [wrasses] },
+    {
+      aphiaId: 126965,
+      name: "Thalassoma pavo",
+      isMarine: true,
+      lineage: [wrasses, { id: 126086, rank: "Genus", name: "Thalassoma" }],
+    },
   ],
   [
     "Diplodus sargus",
@@ -46,12 +52,53 @@ const observe = (inatId: number, name: string, observedOn: string | null = "2024
   observedOn,
 });
 
-const input = (observations: DeriveInput["observations"]): DeriveInput => ({
+const dangerList: DangerEntry[] = [
+  {
+    name: "Labridae",
+    rank: "Family",
+    aphiaId: wrasses.id,
+    inatId: null,
+    tier: "yellow",
+    reason: { en: "Test", de: "Test" },
+    sources: [],
+  },
+  {
+    name: "Thalassoma",
+    rank: "Genus",
+    aphiaId: 126086,
+    inatId: null,
+    tier: "red",
+    reason: { en: "Test", de: "Test" },
+    sources: [],
+  },
+];
+
+worms.get("Thalassoma pavo")!.lineage = [
+  wrasses,
+  { id: 126086, rank: "Genus", name: "Thalassoma" },
+];
+
+const input = (
+  observations: DeriveInput["observations"],
+  obisTaxa: DeriveInput["obisTaxa"] = [],
+): DeriveInput => ({
   spot: "test",
   observations,
   worms,
   taxa: { en: enTaxa, de: new Map() },
-  obisTaxa: [],
+  obisTaxa,
+  obisInat: { en: new Map(), de: new Map() },
+  dangerList,
+});
+
+const obisSpecies = (taxonID: number, scientificName: string, familyid: number) => ({
+  taxonID,
+  scientificName,
+  taxonRank: "Species",
+  records: 3,
+  family: "Some family",
+  familyid,
+  speciesid: taxonID,
 });
 
 describe("derive", () => {
@@ -93,6 +140,42 @@ describe("derive", () => {
 
   it("passes the gate only with at least 50 marine species", () => {
     expect(derive(input([observe(10, "Coris julis")])).passesGate).toBe(false);
+  });
+});
+
+describe("danger tiers", () => {
+  it("uses the most specific entry in a species' lineage", () => {
+    const [wrasseFamily] = derive(
+      input([observe(10, "Coris julis"), observe(11, "Thalassoma pavo")]),
+    ).families;
+
+    expect(wrasseFamily!.species.map((s) => [s.name, s.danger?.tier])).toEqual([
+      ["Coris julis", "yellow"],
+      ["Thalassoma pavo", "red"],
+    ]);
+  });
+
+  it("leaves harmless species without a tier", () => {
+    const [breams] = derive(input([observe(12, "Diplodus sargus")])).families;
+
+    expect(breams!.species[0]!.danger).toBeUndefined();
+  });
+
+  it("adds dangerous OBIS species that no one photographed", () => {
+    const snapshot = derive(
+      input(
+        [observe(10, "Coris julis")],
+        [
+          obisSpecies(126963, "Coris julis", wrasses.id),
+          obisSpecies(500, "Labrus unseen", wrasses.id),
+          obisSpecies(501, "Diplodus unseen", breams.id),
+        ],
+      ),
+    );
+
+    expect(snapshot.alsoRecorded.map((r) => [r.name, r.danger.tier])).toEqual([
+      ["Labrus unseen", "yellow"],
+    ]);
   });
 });
 

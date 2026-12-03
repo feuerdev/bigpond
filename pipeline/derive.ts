@@ -1,8 +1,10 @@
+import { dangerFor, type DangerEntry } from "./danger.ts";
 import { openPhoto, type Taxon } from "./inat.ts";
-import type { ObisTaxon } from "./obis.ts";
+import { lineageIds, type ObisTaxon } from "./obis.ts";
 import {
   minimumMarineSpecies,
   type FamilyEntry,
+  type RecordedEntry,
   type Snapshot,
   type SpeciesEntry,
 } from "./snapshot.ts";
@@ -16,6 +18,8 @@ export type DeriveInput = {
   worms: Map<string, WormsTaxon>;
   taxa: { en: Map<number, Taxon>; de: Map<number, Taxon> };
   obisTaxa: ObisTaxon[];
+  obisInat: { en: Map<string, Taxon>; de: Map<string, Taxon> };
+  dangerList: DangerEntry[];
 };
 
 const byObservationsThenName = <T extends { observations: number; name: string }>(a: T, b: T) =>
@@ -26,7 +30,31 @@ function familyCommonName(taxon: Taxon | undefined, familyName: string): string 
     ?.preferred_common_name;
 }
 
-export function derive({ spot, observations, worms, taxa, obisTaxa }: DeriveInput): Snapshot {
+export function dangerousObisOnly(
+  obisTaxa: ObisTaxon[],
+  seenAphiaIds: Set<number>,
+  dangerList: DangerEntry[],
+): ObisTaxon[] {
+  return obisTaxa.filter(
+    (taxon) =>
+      taxon.taxonRank === "Species" &&
+      taxon.familyid !== undefined &&
+      !seenAphiaIds.has(taxon.acceptedNameUsageID ?? taxon.taxonID) &&
+      dangerFor(lineageIds(taxon), dangerList) !== undefined,
+  );
+}
+
+const tierOrder = { red: 0, yellow: 1 };
+
+export function derive({
+  spot,
+  observations,
+  worms,
+  taxa,
+  obisTaxa,
+  obisInat,
+  dangerList,
+}: DeriveInput): Snapshot {
   const species = new Map<number, SpeciesEntry & { family: { id: number; name: string } }>();
 
   for (const observation of observations) {
@@ -47,6 +75,10 @@ export function derive({ spot, observations, worms, taxa, obisTaxa }: DeriveInpu
         observations: 0,
         months: Array<number>(12).fill(0),
         photo: openPhoto(en?.taxon_photos),
+        danger: dangerFor(
+          taxon.lineage.map((node) => node.id),
+          dangerList,
+        ),
         family: { id: family.id, name: family.name },
       };
       species.set(taxon.aphiaId, entry);
@@ -79,12 +111,37 @@ export function derive({ spot, observations, worms, taxa, obisTaxa }: DeriveInpu
   const sortedFamilies = [...families.values()].sort(byObservationsThenName);
   for (const family of sortedFamilies) family.species.sort(byObservationsThenName);
 
+  const alsoRecorded = dangerousObisOnly(obisTaxa, new Set(species.keys()), dangerList)
+    .map((taxon): RecordedEntry => {
+      const en = obisInat.en.get(taxon.scientificName);
+      return {
+        aphiaId: taxon.taxonID,
+        inatId: en?.id,
+        name: taxon.scientificName,
+        common: {
+          en: en?.preferred_common_name,
+          de: obisInat.de.get(taxon.scientificName)?.preferred_common_name,
+        },
+        records: taxon.records,
+        family: { aphiaId: taxon.familyid!, name: taxon.family ?? "" },
+        danger: dangerFor(lineageIds(taxon), dangerList)!,
+        photo: openPhoto(en?.taxon_photos),
+      };
+    })
+    .sort(
+      (a, b) =>
+        tierOrder[a.danger.tier] - tierOrder[b.danger.tier] ||
+        b.records - a.records ||
+        a.name.localeCompare(b.name),
+    );
+
   return {
     spot,
     observations: sortedFamilies.reduce((sum, family) => sum + family.observations, 0),
     marineSpecies: species.size,
     passesGate: species.size >= minimumMarineSpecies,
     families: sortedFamilies,
+    alsoRecorded,
     obisTaxa: obisTaxa.length,
   };
 }
