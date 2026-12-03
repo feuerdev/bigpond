@@ -1,0 +1,1 @@
+Lanzarote is a treat for snorkellers, with cuttlefish, octopuses and short-snouted seahorses among its most-photographed locals. Portuguese man o' wars appear here too, so keep clear of their blue floats and long tentacles.

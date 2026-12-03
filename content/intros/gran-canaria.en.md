@@ -1,0 +1,1 @@
+In Gran Canaria, look for spotted sea hares, Canary damsels and European parrotfish. The Portuguese man o' war is recorded here too, so leave any blue, balloon-like float alone, even when it lies on the sand.

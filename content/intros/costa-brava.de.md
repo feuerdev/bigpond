@@ -1,0 +1,1 @@
+An der Costa Brava gehören Kraken, Pfauen-Lippfische und neugierige kleine Schleimfische zu den meistfotografierten Bewohnern. Drachenköpfe liegen gut getarnt am Grund, also pass auf, wohin du greifst und trittst, denn ihre Stacheln sind giftig.

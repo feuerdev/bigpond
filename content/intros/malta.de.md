@@ -1,0 +1,1 @@
+Auf Malta kannst du Rennkrabben, Pfauenschleimfische und Europäische Papageifische entdecken. Eine Portugiesische Galeere wurde hier nur einmal beobachtet, Leuchtquallen dagegen viel öfter, also halte zu Quallen immer gut Abstand.

@@ -1,0 +1,1 @@
+Vor Madeira sind Zügeldelfine und Kurzflossen-Grindwale die Stars, näher am Ufer schwimmen Papageifische und Meerpfauen. Auch Portugiesische Galeeren wurden hier beobachtet, also halte Abstand von blauen, ballonartigen Blasen auf dem Wasser.

@@ -1,0 +1,1 @@
+Snorkellers in Hurghada often meet Red Sea anemonefish, bluespotted fantail rays and giant morays. Stonefish, oceanic whitetip sharks and geography cones have also been recorded, so watch your step and leave shells where they lie.

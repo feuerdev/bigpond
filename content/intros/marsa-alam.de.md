@@ -1,0 +1,1 @@
+In Marsa Alam gehören Arabische Doktorfische, Masken-Kugelfische und Blaupunktrochen zu den meistfotografierten Riffbewohnern. Weißspitzen-Hochseehaie wurden hier gesichtet, seltener auch Steinfische, Landkarten-Kegelschnecken und ein Tigerhai, also halte Abstand und lass Schneckenhäuser liegen.

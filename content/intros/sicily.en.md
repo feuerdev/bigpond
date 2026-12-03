@@ -1,0 +1,1 @@
+In Sicily you'll meet ornate wrasses, salema and other sea breams, and now and then a cuttlefish. Portuguese man o' wars have been recorded only rarely, so the jellyfish to watch for here is the mauve stinger.

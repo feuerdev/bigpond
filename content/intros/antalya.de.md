@@ -1,0 +1,1 @@
+In Antalya begegnen dir oft Meerpfauen, Kugelfische und mit etwas Glück sogar Meeresschildkröten. Auch Kaninchenfische sind hier häufig, fass sie aber lieber nicht an, denn ihre Flossenstacheln können schmerzhaft stechen.

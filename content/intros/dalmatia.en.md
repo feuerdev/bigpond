@@ -1,0 +1,1 @@
+Around Split you'll often meet marbled crabs, painted combers and little rusty blennies. A great white shark has been recorded here just once, and sea urchins on the rocks are the more everyday reason to wear water shoes.

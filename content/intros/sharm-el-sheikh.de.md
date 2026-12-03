@@ -1,0 +1,1 @@
+In Sharm El-Sheikh wimmelt das Riff von Papageifischen, Falterfischen und orangefarbenen Juwelen-Fahnenbarschen. Auch Steinfische und Weißspitzen-Hochseehaie wurden hier beobachtet, also achte darauf, wohin du trittst, und halte respektvollen Abstand zu Haien.

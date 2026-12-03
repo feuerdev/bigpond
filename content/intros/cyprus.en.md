@@ -1,0 +1,1 @@
+Cyprus is a lovely place to spot green sea turtles, long, slender cornetfish and goatfish poking about in the sand. Keep your hands off the rabbitfish, though, as their fin spines can give a painful sting.

@@ -1,0 +1,1 @@
+On the Côte d'Azur, look out for lizardfish resting on the bottom, curious octopuses and brightly coloured sea slugs. Scorpionfish blend in perfectly with their surroundings, so take care where you step or reach, as their spines sting painfully.

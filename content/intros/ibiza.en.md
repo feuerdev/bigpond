@@ -1,0 +1,1 @@
+In Ibiza you'll mostly meet sea breams, ornate wrasses and painted combers. Mauve stingers are the jellyfish seen most often here, so keep an eye on the water and give them space, as they sting on contact.

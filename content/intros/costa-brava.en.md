@@ -1,0 +1,1 @@
+On the Costa Brava, common octopuses, peacock wrasses and cheeky little blennies are among the most-photographed locals. Scorpionfish lie well camouflaged on the bottom, so watch where you put your hands and feet, as their spines sting.

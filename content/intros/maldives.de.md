@@ -1,0 +1,1 @@
+Auf den Malediven begegnen dir Echte Karettschildkröten, Weißkehl-Doktorfische und Schwarzspitzen-Riffhaie. Auch Tiger-, Bullen- und Weißspitzen-Hochseehaie, Steinfische, Landkarten-Kegelschnecken und Indopazifische Galeeren wurden hier beobachtet, also achte darauf, wohin du trittst, und lass Schneckenhäuser liegen.

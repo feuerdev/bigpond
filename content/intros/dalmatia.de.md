@@ -1,0 +1,1 @@
+Rund um Split begegnen dir oft Rennkrabben, Schriftbarsche und kleine Blutstriemen-Schleimfische. Ein Weißer Hai wurde hier nur ein einziges Mal beobachtet, im Alltag sind eher die Seeigel auf den Felsen ein guter Grund für Badeschuhe.
