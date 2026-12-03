@@ -1,0 +1,1 @@
+An der Algarve begegnen dir Winkerkrabben im Watt, Wachsrosen in den Felsentümpeln und weiter draußen viele Delfine. Ab und zu treiben Portugiesische Galeeren an, also fass nie eine blaue Blase am Strand an und pass auf die Seeigel an den Felsen auf.

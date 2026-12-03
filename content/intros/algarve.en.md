@@ -1,0 +1,1 @@
+On the Algarve you'll meet fiddler crabs on the mudflats, snakelocks anemones in rock pools and plenty of dolphins offshore. Portuguese man o' war wash up now and then, so never touch a blue float on the beach, and mind the sea urchins.
