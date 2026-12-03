@@ -23,6 +23,7 @@ type AphiaRecord = {
   isMarine: number | null;
   family: string | null;
   kingdom: string | null;
+  match_type: string;
 };
 
 export async function fetchNearby(lat: number, lng: number, lang: Lang): Promise<LiveSpecies[]> {
@@ -75,7 +76,9 @@ async function marineFamilies(names: string[]): Promise<Map<string, string>> {
   );
   const families = new Map<string, string>();
   results.flat().forEach((matches, index) => {
-    const record = matches.find((m) => m.kingdom === "Animalia" && m.isMarine === 1 && m.family);
+    const record = matches.find(
+      (m) => m.kingdom === "Animalia" && m.match_type === "exact" && m.isMarine === 1 && m.family,
+    );
     if (record) families.set(names[index]!, record.family!);
   });
   return families;
