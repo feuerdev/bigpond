@@ -9,6 +9,7 @@ Shows beachgoers which sea animals live at a coast and which ones to watch out f
 - `content/danger.json`: the curated danger list. Each entry rates a WoRMS taxon yellow ("look, don't touch") or red (can kill or seriously injure a swimmer) and covers every species below it. The most specific entry wins. Every entry needs a reason in English and German and at least one source that supports it. Red is only for animals that can kill or seriously injure a swimmer.
 - `data/snapshots/`: one generated JSON file per spot. Never edit these by hand.
 - `content/intros/<spot>.<lang>.md`: the short intro under each spot title, one paragraph per blank line.
+- `content/photos.json`: hand-picked photos for dangerous species, keyed by WoRMS id, in the snapshot photo format. Only CC0, CC BY, CC BY-SA or public domain.
 - `content/families.json`: common names for WoRMS families, in English and German, that replace iNaturalist's names where those are missing or awkward.
 - `src/`: the Astro site. Country pages only exist for countries with at least two spots.
 
