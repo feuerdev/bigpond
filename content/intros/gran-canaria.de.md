@@ -1,0 +1,1 @@
+Auf Gran Canaria kannst du Geringelte Seehasen, Kanaren-Demoisellen und Europäische Papageifische entdecken. Auch die Portugiesische Galeere wurde hier beobachtet, also lass jede blaue, ballonartige Blase in Ruhe, selbst wenn sie am Strand liegt.

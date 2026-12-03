@@ -1,0 +1,1 @@
+Off Madeira, spotted dolphins and short-finned pilot whales steal the show, while parrotfish and ornate wrasses swim closer to shore. Portuguese man o' wars are recorded here as well, so keep clear of any blue floats.

@@ -1,0 +1,1 @@
+On the Costa Blanca you may meet common octopuses, fried egg jellyfish and marbled crabs. Portuguese man o' wars turn up only rarely, but if you spot one, keep well away, as its long tentacles sting badly.

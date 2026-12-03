@@ -1,0 +1,1 @@
+In Punta Cana you'll find Caribbean hermit crabs, sergeant majors and red cushion sea stars. The Portuguese man o' war has been recorded a few times, so if you see a blue, balloon-like float, don't touch it.

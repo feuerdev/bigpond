@@ -1,0 +1,1 @@
+Around Sharm El Sheikh the reef is busy with parrotfish, butterflyfish and orange lyretail anthias. Stonefish and oceanic whitetip sharks are on record here too, so watch where you step and keep a respectful distance from any shark.

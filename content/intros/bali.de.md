@@ -1,0 +1,1 @@
+Auf Bali findest du ein Paradies für Meeresnacktschnecken, dazu Falterfische und Harlekin-Geisterpfeifenfische. Auch Steinfische, Blaugeringelte Kraken, Landkarten-Kegelschnecken und einmal ein Weißer Hai wurden hier beobachtet, also achte darauf, wohin du trittst, und heb keine Tiere oder Schneckenhäuser auf.

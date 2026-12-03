@@ -1,0 +1,1 @@
+Auf Fuerteventura kannst du Kurzschnäuzige Seepferdchen, Madeiragrundeln und flinke Klippenkrabben am Ufer entdecken. Auch Portugiesische Galeeren tauchen hier auf, also fass niemals eine blaue, ballonartige Blase im Wasser oder am Strand an.

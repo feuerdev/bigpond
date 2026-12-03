@@ -1,0 +1,1 @@
+Auf Phuket wuseln Einsiedlerkrebse am Ufer, und im Wasser warten Halfterfische und Gepunktete Igelfische. Auch Steinfische und Indopazifische Galeeren wurden hier beobachtet, also achte darauf, wohin du trittst, und fass nichts Blaues an, das im Wasser treibt.

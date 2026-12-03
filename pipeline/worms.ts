@@ -10,6 +10,7 @@ export type AphiaRecord = {
   valid_AphiaID: number | null;
   kingdom: string | null;
   isMarine: number | null;
+  match_type?: string;
 };
 
 export type Lineage = { id: number; rank: string; name: string }[];
@@ -37,7 +38,9 @@ export async function matchNames(
       cache: true,
     })) as AphiaRecord[][] | null;
     batch.forEach((name, index) => {
-      const record = body?.[index]?.find((candidate) => candidate.kingdom === "Animalia");
+      const record = body?.[index]?.find(
+        (candidate) => candidate.kingdom === "Animalia" && candidate.match_type === "exact",
+      );
       if (record) matches.set(name, record);
     });
   }

@@ -1,0 +1,1 @@
+Auf Sizilien begegnen dir Meerpfauen, Goldstriemen und andere Meerbrassen und ab und zu eine Sepia. Portugiesische Galeeren wurden hier nur selten beobachtet, die Qualle, auf die du eher achten solltest, ist die Leuchtqualle.

@@ -8,6 +8,7 @@ export type Spot = {
   inName: { en: string; de: string };
   slug: { en: string; de: string };
   country: string;
+  osm?: string;
   area: Area;
 };
 

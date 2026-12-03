@@ -1,0 +1,370 @@
+{
+  "Acanthasteridae": {
+    "en": "Crown-of-thorns sea stars",
+    "de": "Dornenkronenseesterne"
+  },
+  "Acroporidae": {
+    "en": "Table and staghorn corals",
+    "de": "Geweih- und Tischkorallen"
+  },
+  "Actiniidae": {
+    "en": "Sea anemones",
+    "de": "Seeanemonen"
+  },
+  "Aetobatidae": {
+    "en": "Spotted eagle rays",
+    "de": "Gefleckte Adlerrochen"
+  },
+  "Aiptasiidae": {
+    "en": "Trumpet anemones",
+    "de": "Glasrosen"
+  },
+  "Amphinomidae": {
+    "en": "Fireworms",
+    "de": "Feuerborstenwürmer"
+  },
+  "Andvakiidae": {
+    "en": "Club-tipped anemones",
+    "de": "Keulenanemonen"
+  },
+  "Anomiidae": {
+    "en": "Jingle shells",
+    "de": "Sattelmuscheln"
+  },
+  "Aplustridae": {
+    "en": "Bubble snails",
+    "de": "Blasenschnecken"
+  },
+  "Aplysiidae": {
+    "en": "Sea hares",
+    "de": "Seehasen"
+  },
+  "Aplysinidae": {
+    "en": "Yellow tube sponges",
+    "de": "Goldschwämme"
+  },
+  "Arbaciidae": {
+    "en": "Black sea urchins",
+    "de": "Schwarze Seeigel"
+  },
+  "Arcidae": {
+    "en": "Ark clams",
+    "de": "Archenmuscheln"
+  },
+  "Asteriidae": {
+    "en": "Common sea stars",
+    "de": "Gemeine Seesterne"
+  },
+  "Astropectinidae": {
+    "en": "Comb stars",
+    "de": "Kammseesterne"
+  },
+  "Atherinomoridae": {
+    "en": "Tropical silversides",
+    "de": "Tropische Ährenfische"
+  },
+  "Axinellidae": {
+    "en": "Antler sponges",
+    "de": "Geweihschwämme"
+  },
+  "Bolinopsidae": {
+    "en": "Comb jellies",
+    "de": "Rippenquallen"
+  },
+  "Bonelliidae": {
+    "en": "Spoon worms",
+    "de": "Igelwürmer"
+  },
+  "Caesionidae": {
+    "en": "Fusiliers",
+    "de": "Füsiliere"
+  },
+  "Carangidae": {
+    "en": "Jacks and trevallies",
+    "de": "Stachelmakrelen"
+  },
+  "Cepheidae": {
+    "en": "Fried egg jellyfish",
+    "de": "Spiegeleiquallen"
+  },
+  "Cerianthidae": {
+    "en": "Tube anemones",
+    "de": "Zylinderrosen"
+  },
+  "Chitonidae": {
+    "en": "Chitons",
+    "de": "Käferschnecken"
+  },
+  "Chondrosiidae": {
+    "en": "Kidney sponges",
+    "de": "Nierenschwämme"
+  },
+  "Chthamalidae": {
+    "en": "Star barnacles",
+    "de": "Sternseepocken"
+  },
+  "Cladocoridae": {
+    "en": "Cushion corals",
+    "de": "Rasenkorallen"
+  },
+  "Clionaidae": {
+    "en": "Boring sponges",
+    "de": "Bohrschwämme"
+  },
+  "Colubridae": {
+    "en": "Colubrid snakes",
+    "de": "Nattern"
+  },
+  "Columbellidae": {
+    "en": "Dove snails",
+    "de": "Täubchenschnecken"
+  },
+  "Crambeidae": {
+    "en": "Encrusting sponges",
+    "de": "Krustenschwämme"
+  },
+  "Dendrophylliidae": {
+    "en": "Cup and sun corals",
+    "de": "Becher- und Sonnenkorallen"
+  },
+  "Diadematidae": {
+    "en": "Long-spined sea urchins",
+    "de": "Diademseeigel"
+  },
+  "Didemnidae": {
+    "en": "Colonial sea squirts",
+    "de": "Koloniale Seescheiden"
+  },
+  "Discodorididae": {
+    "en": "Dorid sea slugs",
+    "de": "Sternschnecken"
+  },
+  "Donacidae": {
+    "en": "Wedge clams",
+    "de": "Koffermuscheln"
+  },
+  "Echinasteridae": {
+    "en": "Red sea stars",
+    "de": "Rote Seesterne"
+  },
+  "Echinometridae": {
+    "en": "Rock-boring and pencil urchins",
+    "de": "Bohr- und Griffelseeigel"
+  },
+  "Eriphiidae": {
+    "en": "Warty crabs",
+    "de": "Warzenkrabben"
+  },
+  "Eubranchidae": {
+    "en": "Balloon sea slugs",
+    "de": "Fadenschnecken"
+  },
+  "Facelinidae": {
+    "en": "Facelinid sea slugs",
+    "de": "Fadenschnecken"
+  },
+  "Faviidae": {
+    "en": "Brain corals",
+    "de": "Hirnkorallen"
+  },
+  "Flabellinidae": {
+    "en": "Flabellinid sea slugs",
+    "de": "Fadenschnecken"
+  },
+  "Goniodorididae": {
+    "en": "Goniodorid sea slugs",
+    "de": "Faltenschnecken"
+  },
+  "Gorgoniidae": {
+    "en": "Sea fans",
+    "de": "Echte Gorgonien"
+  },
+  "Haliotidae": {
+    "en": "Abalones",
+    "de": "Seeohren"
+  },
+  "Holothuriidae": {
+    "en": "Sea cucumbers",
+    "de": "Seegurken"
+  },
+  "Hymedesmiidae": {
+    "en": "Crater sponges",
+    "de": "Kraterschwämme"
+  },
+  "Inachoididae": {
+    "en": "Arrow crabs",
+    "de": "Pfeilkrabben"
+  },
+  "Irciniidae": {
+    "en": "Leather sponges",
+    "de": "Lederschwämme"
+  },
+  "Lepadidae": {
+    "en": "Goose barnacles",
+    "de": "Entenmuscheln"
+  },
+  "Leucotheidae": {
+    "en": "Warty comb jellies",
+    "de": "Gelappte Rippenquallen"
+  },
+  "Ligiidae": {
+    "en": "Sea slaters",
+    "de": "Klippenasseln"
+  },
+  "Loliginidae": {
+    "en": "Squids",
+    "de": "Kalmare"
+  },
+  "Lucinidae": {
+    "en": "Lucine clams",
+    "de": "Mondmuscheln"
+  },
+  "Lysmatidae": {
+    "en": "Cleaner shrimps",
+    "de": "Putzergarnelen"
+  },
+  "Margaritidae": {
+    "en": "Pearl oysters",
+    "de": "Perlmuscheln"
+  },
+  "Matutidae": {
+    "en": "Moon crabs",
+    "de": "Mondkrabben"
+  },
+  "Merulinidae": {
+    "en": "Brain and star corals",
+    "de": "Hirn- und Sternkorallen"
+  },
+  "Moronidae": {
+    "en": "Sea basses",
+    "de": "Wolfsbarsche"
+  },
+  "Octopodidae": {
+    "en": "Octopuses",
+    "de": "Kraken"
+  },
+  "Oculinidae": {
+    "en": "Ivory corals",
+    "de": "Elfenbeinkorallen"
+  },
+  "Ocypodidae": {
+    "en": "Ghost and fiddler crabs",
+    "de": "Reiter- und Winkerkrabben"
+  },
+  "Odontodactylidae": {
+    "en": "Mantis shrimps",
+    "de": "Fangschreckenkrebse"
+  },
+  "Ophidiasteridae": {
+    "en": "Slender sea stars",
+    "de": "Schlanke Seesterne"
+  },
+  "Ophiotrichidae": {
+    "en": "Brittle stars",
+    "de": "Schlangensterne"
+  },
+  "Oxudercidae": {
+    "en": "Gobies and mudskippers",
+    "de": "Grundeln und Schlammspringer"
+  },
+  "Parechinidae": {
+    "en": "Rock sea urchins",
+    "de": "Steinseeigel"
+  },
+  "Pelagiidae": {
+    "en": "Stinging jellyfish",
+    "de": "Leucht- und Kompassquallen"
+  },
+  "Percnidae": {
+    "en": "Flat crabs",
+    "de": "Flachkrabben"
+  },
+  "Physaliidae": {
+    "en": "Portuguese man o' war",
+    "de": "Portugiesische Galeeren"
+  },
+  "Physeteridae": {
+    "en": "Sperm whales",
+    "de": "Pottwale"
+  },
+  "Pinnidae": {
+    "en": "Pen shells",
+    "de": "Steckmuscheln"
+  },
+  "Pisaniidae": {
+    "en": "Whelks",
+    "de": "Wellhornschnecken"
+  },
+  "Plakobranchidae": {
+    "en": "Leaf sea slugs",
+    "de": "Schlundsackschnecken"
+  },
+  "Pocilloporidae": {
+    "en": "Cauliflower corals",
+    "de": "Blumenkohlkorallen"
+  },
+  "Polyceridae": {
+    "en": "Polycerid sea slugs",
+    "de": "Hörnchenschnecken"
+  },
+  "Poritidae": {
+    "en": "Finger and boulder corals",
+    "de": "Porenkorallen"
+  },
+  "Porpitidae": {
+    "en": "By-the-wind sailors and blue buttons",
+    "de": "Segelquallen und Blauknöpfe"
+  },
+  "Priacanthidae": {
+    "en": "Bigeyes",
+    "de": "Großaugenbarsche"
+  },
+  "Pyuridae": {
+    "en": "Sea squirts",
+    "de": "Seescheiden"
+  },
+  "Samlidae": {
+    "en": "Aeolid sea slugs",
+    "de": "Fadenschnecken"
+  },
+  "Sciaenidae": {
+    "en": "Drums and croakers",
+    "de": "Umberfische"
+  },
+  "Sepiidae": {
+    "en": "Cuttlefish",
+    "de": "Sepien"
+  },
+  "Siphonariidae": {
+    "en": "False limpets",
+    "de": "Falsche Napfschnecken"
+  },
+  "Spirulidae": {
+    "en": "Ram's horn squid",
+    "de": "Posthörnchen"
+  },
+  "Synaptidae": {
+    "en": "Worm sea cucumbers",
+    "de": "Wurmseegurken"
+  },
+  "Synodontidae": {
+    "en": "Lizardfishes",
+    "de": "Eidechsenfische"
+  },
+  "Tegulidae": {
+    "en": "Top shells",
+    "de": "Kreiselschnecken"
+  },
+  "Tylodinidae": {
+    "en": "Umbrella slugs",
+    "de": "Schirmschnecken"
+  },
+  "Veretillidae": {
+    "en": "Sea pens",
+    "de": "Seefedern"
+  },
+  "Ziphiidae": {
+    "en": "Beaked whales",
+    "de": "Schnabelwale"
+  }
+}

@@ -1,0 +1,1 @@
+In Istrien leben Rennkrabben, Italienische Taschenkrebse, Pfauen-Lippfische und jede Menge Einsiedlerkrebse. Seeigel sitzen hier oft auf den Felsen, deshalb lohnen sich Badeschuhe, wenn du ins Wasser gehst.

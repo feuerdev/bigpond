@@ -1,0 +1,1 @@
+Beim Schnorcheln in Hurghada triffst du oft Rotmeer-Anemonenfische, Blaupunktrochen und Riesenmuränen. Auch Steinfische, Weißspitzen-Hochseehaie und Landkarten-Kegelschnecken wurden hier beobachtet, also achte darauf, wohin du trittst, und lass Schneckenhäuser liegen.

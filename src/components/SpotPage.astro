@@ -2,7 +2,10 @@
 import type { Spot } from "../../pipeline/spots.ts";
 import Layout from "../layouts/Layout.astro";
 import {
+  hubCodes,
   commonName,
+  familyName,
+  introOf,
   countryOf,
   familyTier,
   flaggedAnimals,
@@ -41,7 +44,7 @@ function total(animals: FlaggedAnimal[]) {
 
 function familyNameFor(entryId: number): string | undefined {
   const family = snapshot.families.find((f) => f.aphiaId === entryId);
-  return family && commonName(family.common, lang, family.name);
+  return family && familyName(family, lang);
 }
 
 function season(animal: FlaggedAnimal): string | undefined {
@@ -63,12 +66,27 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
     <nav class="pt-4 text-sm" aria-label="Breadcrumb">
       <a href={pages.home[lang]}>{t.home}</a>
       <span aria-hidden="true" class="mx-1 text-pond-700">/</span>
-      <a href={countryPath(spot.country, lang)}>{country.name[lang]}</a>
+      {
+        hubCodes.includes(spot.country) ? (
+          <a href={countryPath(spot.country, lang)}>{country.name[lang]}</a>
+        ) : (
+          <span>{country.name[lang]}</span>
+        )
+      }
     </nav>
 
     <h1 class="pt-3 pb-5 text-3xl sm:text-4xl font-bold tracking-tight">
       {t.spotTitle(spot.inName[lang])}
     </h1>
+    {
+      introOf(spot, lang).length > 0 && (
+        <div class="-mt-2 mb-5 max-w-3xl space-y-3 text-lg">
+          {introOf(spot, lang).map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      )
+    }
 
     {
       red.length > 0 ? (
@@ -210,7 +228,7 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
                 )}
                 <div class="flex flex-1 flex-col p-4">
                   <h3 class="font-semibold leading-snug">
-                    {commonName(family.common, lang, family.name)}
+                    {familyName(family, lang)}
                   </h3>
                   {tier && (
                     <span class="mt-1">
@@ -246,7 +264,7 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
                 return (
                   <li class="flex items-center justify-between gap-2 border-b border-pond-100 py-1.5">
                     <span>
-                      {commonName(family.common, lang, family.name)}
+                      {familyName(family, lang)}
                       <span class="text-muted"> · {t.speciesCount(family.species.length)}</span>
                     </span>
                     {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}

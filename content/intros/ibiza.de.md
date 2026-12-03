@@ -1,0 +1,1 @@
+Auf Ibiza triffst du vor allem Meerbrassen, Meerpfauen und Schriftbarsche. Die Leuchtqualle ist hier die am häufigsten gesichtete Qualle, also behalte das Wasser im Blick und halte Abstand, denn sie nesselt bei Berührung.
