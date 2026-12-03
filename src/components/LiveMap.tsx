@@ -1,4 +1,5 @@
-import { Map as MapLibre, NavigationControl, type GeoJSONSource } from "maplibre-gl";
+import { Map as MapLibre, NavigationControl, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DangerEntry } from "../../pipeline/danger.ts";
@@ -25,6 +26,7 @@ type Result =
   | { state: "done"; species: LiveSpecies[] };
 
 const styleUrl = "https://tiles.openfreemap.org/styles/positron";
+setWorkerUrl(workerUrl);
 
 export default function LiveMap({ lang, spots, dangerList, familyNames }: Props) {
   const t = ui[lang];
@@ -33,6 +35,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
   const [result, setResult] = useState<Result>({ state: "idle" });
   const [query, setQuery] = useState("");
   const [places, setPlaces] = useState<Place[]>([]);
+  const [chosen, setChosen] = useState("");
   const pick = useRef<(lng: number, lat: number) => void>(() => {});
 
   pick.current = async (lng: number, lat: number) => {
@@ -86,13 +89,13 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
   }, []);
 
   useEffect(() => {
-    if (query.trim().length < 3) return setPlaces([]);
+    if (query.trim().length < 3 || query === chosen) return setPlaces([]);
     const timer = setTimeout(async () => setPlaces(await searchPlaces(query, lang)), 300);
     return () => clearTimeout(timer);
-  }, [query, lang]);
+  }, [query, chosen, lang]);
 
   function goTo(lng: number, lat: number) {
-    map.current?.flyTo({ center: [lng, lat], zoom: 9 });
+    map.current?.flyTo({ center: [lng, lat], zoom: 8 });
     pick.current(lng, lat);
   }
 
@@ -135,7 +138,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
                   type="button"
                   className="block w-full px-4 py-2 text-left hover:bg-pond-50"
                   onClick={() => {
-                    setPlaces([]);
+                    setChosen(place.name);
                     setQuery(place.name);
                     goTo(place.lng, place.lat);
                   }}
@@ -195,7 +198,19 @@ function Results({
       <p className="text-sm text-pond-700">{t.mapSummary(result.species.length, radiusKm)}</p>
       {red.length > 0 && (
         <section className="rounded-2xl border-2 border-danger-edge bg-danger-bg p-4">
-          <h2 className="font-semibold text-danger-fg">{t.redHeadingCount(red.length)}</h2>
+          <h2 className="flex items-center gap-2 font-semibold text-danger-fg">
+            <svg viewBox="0 0 20 20" className="size-5 shrink-0" aria-hidden="true">
+              <path
+                d="M10 3L2 17h16L10 3zM10 8v4M10 14.5v.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {t.redHeadingCount(red.length)}
+          </h2>
           <ul className="mt-2 flex flex-col gap-2 text-sm">
             {red.map(({ species, reason }) => (
               <li key={species.inatId}>
@@ -207,7 +222,16 @@ function Results({
       )}
       {yellow.length > 0 && (
         <details className="rounded-2xl border-2 border-caution-edge bg-caution-bg p-4">
-          <summary className="cursor-pointer font-semibold text-caution-fg">
+          <summary className="flex cursor-pointer items-center gap-2 font-semibold text-caution-fg">
+            <svg viewBox="0 0 20 20" className="size-5 shrink-0" aria-hidden="true">
+              <path
+                d="M10 3v8M10 14.5v.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            </svg>
             {t.yellowLabel(yellow.length)}
           </summary>
           <ul className="mt-2 flex flex-col gap-2 text-sm">

@@ -49,7 +49,7 @@ export const ui = {
     switchLanguage: "Auf Deutsch lesen",
     spotTitle: (inName: string) => `Sea animals ${inName}`,
     spotDescription: (inName: string, species: number) =>
-      `${species} kinds of sea animals have been seen ${inName}. Which are harmless, which to look at but not touch, and which are dangerous.`,
+      `${species} species of sea animals have been seen ${inName}. Which are harmless, which to look at but not touch, and which are dangerous.`,
     spotStats: (species: number, photos: string) =>
       `${species} species, from ${photos} photos people shared on iNaturalist.`,
     tier: { green: "Harmless", yellow: "Don't touch", red: "Dangerous" },
@@ -98,7 +98,7 @@ export const ui = {
     mapInsideSpot: "We have a full page for this area:",
     mapNothing: "Nobody has photographed sea animals here yet.",
     mapSummary: (species: number, km: number) =>
-      `${species} kinds of sea animals photographed within ${km} km, from iNaturalist.`,
+      `${species} species photographed within ${km} km, from iNaturalist.`,
   },
   de: {
     homeTitle: "Big Pond: Meerestiere am Urlaubsstrand",
@@ -164,6 +164,6 @@ export const ui = {
     mapInsideSpot: "Für diese Gegend gibt es eine ausführliche Seite:",
     mapNothing: "Hier hat noch niemand Meerestiere fotografiert.",
     mapSummary: (species: number, km: number) =>
-      `${species} Arten von Meerestieren im Umkreis von ${km} km fotografiert, von iNaturalist.`,
+      `${species} Arten im Umkreis von ${km} km fotografiert, von iNaturalist.`,
   },
 };
