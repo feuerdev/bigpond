@@ -1,16 +1,22 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import type { Lang, Localized } from "../lib/i18n.ts";
+import Wave from "./Wave.astro";
 
 type Props = { lang: Lang; title: string; description: string; paths: Localized };
 const { lang, title, description, paths } = Astro.props;
 ---
 
 <Layout lang={lang} title={`${title} | Big Pond`} description={description} paths={paths}>
+  <div class="bg-sea text-white">
+    <div class="mx-auto max-w-2xl px-4 pt-6 pb-4">
+      <h1 class="text-4xl leading-tight font-extrabold sm:text-5xl">{title}</h1>
+    </div>
+    <Wave class="text-cream" />
+  </div>
   <article
-    class="mx-auto max-w-2xl px-4 py-8 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-1"
+    class="mx-auto max-w-2xl px-4 py-6 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_li]:mt-1 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6"
   >
-    <h1 class="text-3xl font-bold tracking-tight">{title}</h1>
     <slot />
   </article>
 </Layout>

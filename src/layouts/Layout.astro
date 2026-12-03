@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Fish from "../components/Fish.astro";
 import { imprintUrl, pages, ui, type Lang, type Localized } from "../lib/i18n.ts";
 import { indexable, siteName } from "../lib/site.ts";
 
@@ -14,6 +15,8 @@ const { lang, title, description, paths } = Astro.props;
 const other: Lang = lang === "en" ? "de" : "en";
 const t = ui[lang];
 const url = (path: string) => new URL(path, Astro.site).href;
+const navLink =
+  "-my-2 rounded-full px-3 py-2 text-white no-underline hover:bg-white/15 focus-visible:outline-white";
 ---
 
 <!doctype html>
@@ -33,28 +36,32 @@ const url = (path: string) => new URL(path, Astro.site).href;
     <meta property="og:url" content={url(paths[lang])} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content={lang === "en" ? "en_GB" : "de_DE"} />
+    <meta name="theme-color" content="#0e7c88" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <slot name="head" />
   </head>
-  <body class="min-h-dvh flex flex-col">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-white"
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:rounded-full focus:bg-white focus:px-4 focus:py-2"
       >{lang === "en" ? "Skip to content" : "Zum Inhalt"}</a
     >
-    <header class="bg-pond-600 text-white">
-      <div class="mx-auto max-w-5xl px-4 py-3 flex items-center gap-4">
+    <header class="bg-sea text-white">
+      <div class="mx-auto flex max-w-5xl items-center gap-2 px-4 py-3">
         <a
           href={pages.home[lang]}
-          class="text-white no-underline font-semibold text-lg tracking-tight focus-visible:outline-white"
+          class="flex items-center gap-2 font-display text-2xl font-extrabold text-white no-underline focus-visible:outline-white"
         >
-          {siteName}
+          <Fish class="h-5 w-8" />
+          Big Pond
         </a>
-        <nav class="ml-auto flex items-center gap-4 text-sm">
-          <a href={pages.map[lang]} class="-my-2 px-2 py-3 text-white no-underline hover:underline focus-visible:outline-white">{t.map}</a>
+        <nav class="ml-auto flex items-center gap-1 text-[0.9375rem] font-bold">
+          <a href={pages.map[lang]} class={navLink}>{t.map}</a>
           <a
             href={paths[other]}
             hreflang={other}
             lang={other}
-            class="-my-2 px-2 py-3 text-white no-underline hover:underline focus-visible:outline-white"
+            class={navLink}
             aria-label={t.switchLanguage}>{t.languageName}</a
           >
         </nav>
@@ -63,15 +70,16 @@ const url = (path: string) => new URL(path, Astro.site).href;
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <footer class="bg-pond-900 text-pond-100 text-sm">
-      <div class="mx-auto max-w-5xl px-4 py-6 flex flex-col gap-3">
-        <nav class="flex flex-wrap gap-x-5 gap-y-2">
-          <a href={pages.about[lang]} class="text-pond-100">{t.about}</a>
-          <a href={pages.disclaimer[lang]} class="text-pond-100">{t.disclaimer}</a>
-          <a href={pages.privacy[lang]} class="text-pond-100">{t.privacy}</a>
-          <a href={imprintUrl} class="text-pond-100">{t.imprint}</a>
+    <footer class="text-sm text-muted">
+      <div class="mx-auto flex max-w-5xl flex-col items-center gap-3 px-4 py-10 text-center">
+        <Fish class="h-5 w-8" />
+        <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+          <a href={pages.about[lang]} class="text-muted">{t.about}</a>
+          <a href={pages.disclaimer[lang]} class="text-muted">{t.disclaimer}</a>
+          <a href={pages.privacy[lang]} class="text-muted">{t.privacy}</a>
+          <a href={imprintUrl} class="text-muted">{t.imprint}</a>
         </nav>
-        <p class="text-pond-200">{t.dataCredit}</p>
+        <p>{t.dataCredit}</p>
       </div>
     </footer>
   </body>
