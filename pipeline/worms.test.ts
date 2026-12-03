@@ -16,8 +16,8 @@ const record = (name: string, matchType: string) => ({
 describe("matchNames", () => {
   it("only accepts exact name matches", async () => {
     const getJson: GetJson = async () => [
-      [record("Pama pama", "near_2")],
       [record("Coris julis", "exact")],
+      [record("Pama pama", "near_2")],
     ];
 
     const matches = await matchNames(getJson, ["Dama dama", "Coris julis"]);
