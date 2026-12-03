@@ -56,7 +56,8 @@ export const ui = {
     spotHeading: (inName: string) => `Who lives in the water ${inName}?`,
     redHeadingCount: (count: number) => `${count} to keep clear of`,
     redIntro: "They're rare, but they can really hurt.",
-    noRed: "No dangerous animals recorded here",
+    noRed: "No dangerous animals in these sightings",
+    sightingsIncomplete: "Sightings are never complete, so stay alert.",
     yellowLabel: (count: number) =>
       `${count} ${count === 1 ? "kind stings" : "kinds sting"} or ${count === 1 ? "bites" : "bite"} if you touch ${count === 1 ? "it" : "them"}`,
     yellowIntro:
@@ -69,7 +70,7 @@ export const ui = {
     moreFamilies: (count: number) => `Show ${count} more groups`,
     otherSpecies: "Also in this group",
     photoBy: "Photo",
-    shortSafety: "Sightings are never complete. Always listen to beach flags and lifeguards.",
+    shortSafety: "Always listen to beach flags and lifeguards.",
     safetyNote:
       "This page is a guide, not a safety service. Sightings come from the public and are incomplete. Always follow local warnings, beach flags and lifeguards.",
     readDisclaimer: "Read the disclaimer",
@@ -99,7 +100,7 @@ export const ui = {
     mapNoRed: "No dangerous animals in these sightings",
     mapPicked: "The point you picked",
     mapCredit: "Map: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors",
-    includesTier: { yellow: "Some don't touch", red: "Some dangerous" },
+    includesTier: { yellow: "Some: don't touch", red: "Some: dangerous" },
     mapNear: (place: string) => `Near ${place}`,
     mapSummary: (species: number, km: number) =>
       `${species} species photographed within ${km} km, from iNaturalist.`,
@@ -126,7 +127,8 @@ export const ui = {
     redHeadingCount: (count: number) =>
       `${count} ${count === 1 ? "Tier" : "Tiere"}, von denen du Abstand hältst`,
     redIntro: "Sie sind selten, können aber richtig wehtun.",
-    noRed: "Hier wurden keine gefährlichen Tiere nachgewiesen",
+    noRed: "Keine gefährlichen Tiere in diesen Sichtungen",
+    sightingsIncomplete: "Sichtungen sind nie vollständig, bleib also aufmerksam.",
     yellowLabel: (count: number) =>
       count === 1
         ? "1 Art sticht oder beißt, wenn man sie anfasst"
@@ -141,8 +143,7 @@ export const ui = {
     moreFamilies: (count: number) => `${count} weitere Gruppen anzeigen`,
     otherSpecies: "Außerdem in dieser Gruppe",
     photoBy: "Foto",
-    shortSafety:
-      "Sichtungen sind nie vollständig. Hör immer auf Strandflaggen und Rettungsschwimmer.",
+    shortSafety: "Hör immer auf Strandflaggen und Rettungsschwimmer.",
     safetyNote:
       "Diese Seite ist eine Orientierungshilfe, kein Sicherheitsdienst. Die Sichtungen stammen von Freiwilligen und sind unvollständig. Halte dich immer an Warnungen vor Ort, Strandflaggen und Rettungsschwimmer.",
     readDisclaimer: "Zum Haftungsausschluss",

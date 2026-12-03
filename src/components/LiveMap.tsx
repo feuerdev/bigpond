@@ -189,7 +189,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames, familyPh
               <li key={`${place.lat},${place.lng}`}>
                 <button
                   type="button"
-                  className="block w-full px-4 py-2 text-left hover:bg-cream"
+                  className="block w-full px-4 py-2 text-left hover:bg-cream focus-visible:outline-offset-[-3px]"
                   onClick={() => {
                     setChosen(place.name);
                     setQuery(place.name);
@@ -352,7 +352,7 @@ function Results({
             {familyName(family.name)}
           </span>
           <span className="block text-sm text-muted">
-            {family.species.slice(0, 3).map(name).join(" · ")}
+            {family.species.slice(0, 2).map(name).join(" · ")}
           </span>
           {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}
           {photo && (

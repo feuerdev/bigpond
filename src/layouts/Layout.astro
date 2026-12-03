@@ -40,7 +40,7 @@ const navLink =
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <slot name="head" />
   </head>
-  <body class="flex min-h-dvh flex-col">
+  <body>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:rounded-full focus:bg-white focus:px-4 focus:py-2"
@@ -67,7 +67,7 @@ const navLink =
         </nav>
       </div>
     </header>
-    <main id="main" class="flex-1">
+    <main id="main">
       <slot />
     </main>
     <footer class="text-sm text-muted">
