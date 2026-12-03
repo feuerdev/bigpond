@@ -25,6 +25,10 @@ const flagged = flaggedAnimals(snapshot);
 const red = flagged.filter((a) => a.tier === "red");
 const yellow = flagged.filter((a) => a.tier === "yellow");
 const featuredFamilies = 6;
+const featured = snapshot.families
+  .filter((family) => family.species.some((s) => s.photo))
+  .slice(0, featuredFamilies);
+const others = snapshot.families.filter((family) => !featured.includes(family));
 const effort = monthlyEffort(snapshot.families.flatMap((f) => f.species.map((s) => s.months)));
 
 const yellowGroups = [...Map.groupBy(yellow, (a) => a.entry.aphiaId).values()].sort(
@@ -72,27 +76,38 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
           aria-labelledby="red-heading"
           class="rounded-2xl border-2 border-danger-edge bg-danger-bg p-4 sm:p-6"
         >
-          <h2 id="red-heading" class="flex flex-wrap items-center gap-2 text-xl font-semibold">
-            <TierBadge tier="red" lang={lang} size="md" />
+          <h2 id="red-heading" class="flex items-start gap-2 text-xl font-semibold text-danger-fg">
+            <svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0" aria-hidden="true">
+              <path
+                d="M10 3L2 17h16L10 3zM10 8v4M10 14.5v.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
             {t.redHeadingCount(red.length)}
           </h2>
-          <p class="mt-2 text-danger-fg">{t.redIntro}</p>
-          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          <p class="mt-1 text-danger-fg">{t.redIntro}</p>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {red.map((animal) => (
               <li class="rounded-xl bg-white p-3">
-                <div class="flex items-center gap-3">
+                <div class="flex items-start gap-3">
                   {animal.photo && (
                     <Photo
                       photo={animal.photo}
                       alt={commonName(animal.common, lang, animal.name)}
-                      width={88}
+                      width={72}
                       aspect="aspect-square"
-                      class="w-[88px] shrink-0 rounded-lg"
+                      class="w-[72px] shrink-0 rounded-lg"
                     />
                   )}
                   <div class="min-w-0">
-                    <p class="font-semibold">{commonName(animal.common, lang, animal.name)}</p>
-                    <p class="text-xs italic text-pond-700">{animal.name}</p>
+                    <p class="font-semibold leading-snug">
+                      {commonName(animal.common, lang, animal.name)}
+                    </p>
+                    <p class="mt-1 text-sm">{animal.entry.reason[lang]}</p>
                     <p class="mt-1 text-xs font-medium text-danger-fg">
                       {animal.recordedOnly
                         ? t.recordedByScientists
@@ -100,15 +115,14 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
                     </p>
                   </div>
                 </div>
-                <p class="mt-2 text-sm">{animal.entry.reason[lang]}</p>
                 {animal.photo && <Credit photo={animal.photo} class="mt-2" />}
               </li>
             ))}
           </ul>
         </section>
       ) : (
-        <section class="flex flex-wrap items-center gap-2 rounded-2xl border-2 border-safe-edge bg-safe-bg p-4 sm:p-5">
-          <svg viewBox="0 0 20 20" class="size-5 text-safe-fg" aria-hidden="true">
+        <section class="flex items-start gap-2 rounded-2xl border-2 border-safe-edge bg-safe-bg p-4 sm:p-5">
+          <svg viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-safe-fg" aria-hidden="true">
             <path
               d="M5 10.5l3 3 7-7"
               fill="none"
@@ -179,9 +193,9 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
       <p class="mt-1 text-sm text-pond-700">
         {t.spotStats(snapshot.marineSpecies, formatNumber(lang, snapshot.observations))}
       </p>
-      <ul class="mt-4 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-4 grid items-start gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {
-          snapshot.families.slice(0, featuredFamilies).map((family) => {
+          featured.map((family) => {
             const lead = family.species.find((s) => s.photo);
             const tier = familyTier(family);
             return (
@@ -204,7 +218,7 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
                     {family.species
                       .slice(0, 3)
                       .map((s) => commonName(s.common, lang, s.name))
-                      .join(" · ")}
+                      .join("\u00a0· ")}
                   </p>
                   <p class="mt-1 text-sm text-pond-700">{t.speciesCount(family.species.length)}</p>
                   {lead?.photo && <Credit photo={lead.photo} class="mt-auto pt-3" />}
@@ -215,13 +229,16 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
         }
       </ul>
       {
-        snapshot.families.length > featuredFamilies && (
-          <details class="mt-4">
-            <summary class="cursor-pointer font-medium text-pond-700">
-              {t.moreFamilies(snapshot.families.length - featuredFamilies)}
+        others.length > 0 && (
+          <details class="group mt-6">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-pond-700">
+              {t.moreFamilies(others.length)}
+              <svg viewBox="0 0 20 20" class="size-5 transition group-open:rotate-180" aria-hidden="true">
+                <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
             </summary>
             <ul class="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
-              {snapshot.families.slice(featuredFamilies).map((family) => {
+              {others.map((family) => {
                 const tier = familyTier(family);
                 return (
                   <li class="flex items-center justify-between gap-2 border-b border-pond-100 py-1.5">
@@ -240,7 +257,7 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
     </section>
 
     <aside class="mt-10 rounded-2xl bg-white p-4 text-sm ring-1 ring-pond-100">
-      <p>{t.safetyNote} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a></p>
+      <p>{t.guideNote}</p>
       <p class="mt-2">{t.reportError} <a href={mailto}>{t.reportErrorLink}</a></p>
     </aside>
   </article>

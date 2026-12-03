@@ -7,5 +7,5 @@ const { photo, class: className } = Astro.props;
 ---
 
 <p class:list={["text-xs text-pond-700", className]}>
-  <a href={photo.source} class="text-inherit" rel="nofollow">{shortCredit(photo)}</a>
+  <a href={photo.source} class="inline-block py-1 text-inherit" rel="nofollow">{shortCredit(photo)}</a>
 </p>

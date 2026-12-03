@@ -23,6 +23,11 @@ const byCountry = countryCodes
     <div class="mx-auto max-w-5xl px-4 pt-4 pb-8">
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">{t.homeHeading}</h1>
       <p class="mt-2 max-w-2xl text-lg">{t.homeIntro}</p>
+      <a
+        href={pages.map[lang]}
+        class="mt-4 inline-flex items-center gap-2 rounded-xl border-2 border-white px-4 py-2.5 font-medium text-white no-underline hover:bg-white hover:text-pond-700"
+        >{t.openMap}</a
+      >
     </div>
   </div>
   <div class="mx-auto max-w-5xl px-4 py-8">
@@ -46,12 +51,5 @@ const byCountry = countryCodes
         ))
       }
     </div>
-    <p class="mt-10">
-      <a
-        href={pages.map[lang]}
-        class="inline-flex items-center gap-2 rounded-xl bg-pond-600 px-4 py-3 font-medium text-white no-underline hover:bg-pond-700"
-        >{t.openMap}</a
-      >
-    </p>
   </div>
 </Layout>

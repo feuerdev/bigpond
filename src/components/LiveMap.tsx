@@ -2,9 +2,9 @@ import { Map as MapLibre, NavigationControl, setWorkerUrl, type GeoJSONSource } 
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { DangerEntry } from "../../pipeline/danger.ts";
+import type { DangerEntry, Tier } from "../../pipeline/danger.ts";
 import { contains, type Area } from "../../pipeline/geo.ts";
-import { ui, type Lang } from "../lib/i18n.ts";
+import { pages, ui, type Lang } from "../lib/i18n.ts";
 import { circle, dangerByAncestors, groupByFamily, type LiveSpecies } from "../lib/live.ts";
 import { fetchNearby, radiusKm, searchPlaces, type Place } from "../lib/liveApi.ts";
 
@@ -23,37 +23,51 @@ type Result =
   | { state: "loading" }
   | { state: "error" }
   | { state: "spot"; spot: MapSpot }
-  | { state: "done"; species: LiveSpecies[] };
+  | { state: "done"; species: LiveSpecies[]; place?: string };
 
 const styleUrl = "https://tiles.openfreemap.org/styles/positron";
+const featuredFamilies = 6;
 setWorkerUrl(workerUrl);
 
 export default function LiveMap({ lang, spots, dangerList, familyNames }: Props) {
   const t = ui[lang];
   const container = useRef<HTMLDivElement>(null);
+  const results = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibre | null>(null);
   const [result, setResult] = useState<Result>({ state: "idle" });
   const [query, setQuery] = useState("");
   const [places, setPlaces] = useState<Place[]>([]);
   const [chosen, setChosen] = useState("");
-  const pick = useRef<(lng: number, lat: number) => void>(() => {});
+  const pick = useRef<(lng: number, lat: number, place?: string) => void>(() => {});
 
-  pick.current = async (lng: number, lat: number) => {
+  pick.current = async (lng: number, lat: number, place?: string) => {
     const source = map.current?.getSource("pick") as GeoJSONSource | undefined;
     source?.setData({
-      type: "Feature",
-      properties: {},
-      geometry: { type: "Polygon", coordinates: [circle(lng, lat, radiusKm)] },
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: {},
+          geometry: { type: "Polygon", coordinates: [circle(lng, lat, radiusKm)] },
+        },
+        { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [lng, lat] } },
+      ],
     });
     const spot = spots.find((s) => contains(s.area, [lng, lat]));
     if (spot) return setResult({ state: "spot", spot });
     setResult({ state: "loading" });
     try {
-      setResult({ state: "done", species: await fetchNearby(lat, lng, lang) });
+      setResult({ state: "done", species: await fetchNearby(lat, lng, lang), place });
     } catch {
       setResult({ state: "error" });
     }
   };
+
+  useEffect(() => {
+    if (result.state === "done" || result.state === "spot") {
+      results.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [result]);
 
   useEffect(() => {
     if (!container.current) return;
@@ -74,13 +88,27 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
         id: "pick-fill",
         type: "fill",
         source: "pick",
+        filter: ["==", "$type", "Polygon"],
         paint: { "fill-color": "#3498db", "fill-opacity": 0.15 },
       });
       instance.addLayer({
         id: "pick-line",
         type: "line",
         source: "pick",
+        filter: ["==", "$type", "Polygon"],
         paint: { "line-color": "#2378b5", "line-width": 2 },
+      });
+      instance.addLayer({
+        id: "pick-centre",
+        type: "circle",
+        source: "pick",
+        filter: ["==", "$type", "Point"],
+        paint: {
+          "circle-radius": 6,
+          "circle-color": "#2378b5",
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 2,
+        },
       });
     });
     instance.on("click", (event) => pick.current(event.lngLat.lng, event.lngLat.lat));
@@ -94,9 +122,9 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
     return () => clearTimeout(timer);
   }, [query, chosen, lang]);
 
-  function goTo(lng: number, lat: number) {
+  function goTo(lng: number, lat: number, place?: string) {
     map.current?.flyTo({ center: [lng, lat], zoom: 8 });
-    pick.current(lng, lat);
+    pick.current(lng, lat, place);
   }
 
   function useMyLocation() {
@@ -140,7 +168,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
                   onClick={() => {
                     setChosen(place.name);
                     setQuery(place.name);
-                    goTo(place.lng, place.lat);
+                    goTo(place.lng, place.lat, place.name);
                   }}
                 >
                   <span className="font-medium">{place.name}</span>
@@ -153,10 +181,60 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
       </div>
       <div
         ref={container}
-        className="h-[55vh] min-h-80 overflow-hidden rounded-2xl ring-1 ring-pond-100"
+        className="h-[45vh] min-h-72 overflow-hidden rounded-2xl ring-1 ring-pond-100"
       />
-      <Results result={result} lang={lang} dangerList={dangerList} familyNames={familyNames} />
+      <div ref={results} className="scroll-mt-4">
+        <Results result={result} lang={lang} dangerList={dangerList} familyNames={familyNames} />
+      </div>
     </div>
+  );
+}
+
+const icons = {
+  red: "M10 3L2 17h16L10 3zM10 8v4M10 14.5v.5",
+  yellow: "M10 3v8M10 14.5v.5",
+  green: "M5 10.5l3 3 7-7",
+};
+
+function Icon({ tier, className = "size-5" }: { tier: keyof typeof icons; className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" className={`${className} shrink-0`} aria-hidden="true">
+      <path
+        d={icons[tier]}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className="ml-auto size-5 shrink-0 transition group-open:rotate-180"
+      aria-hidden="true"
+    >
+      <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function TierBadge({ tier, lang }: { tier: Tier; lang: Lang }) {
+  const style =
+    tier === "red"
+      ? "bg-danger-bg text-danger-fg border-danger-edge"
+      : "bg-caution-bg text-caution-fg border-caution-edge";
+  return (
+    <span
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${style}`}
+    >
+      <Icon tier={tier} className="size-3.5" />
+      {ui[lang].tier[tier]}
+    </span>
   );
 }
 
@@ -191,24 +269,39 @@ function Results({
   const families = groupByFamily(result.species);
   const red = flagged.filter((f) => f.tier === "red");
   const yellow = flagged.filter((f) => f.tier === "yellow");
+  const tierOf = (species: LiveSpecies) => flagged.find((f) => f.species === species)?.tier;
+  const familyTier = (familySpecies: LiveSpecies[]): Tier | undefined => {
+    const tiers = familySpecies.map(tierOf);
+    return tiers.includes("red") ? "red" : tiers.includes("yellow") ? "yellow" : undefined;
+  };
   const name = (s: LiveSpecies) => s.common ?? s.name;
+  const familyName = (family: string) =>
+    (lang === "en" ? familyNames[family]?.en : familyNames[family]?.[lang]) ?? family;
+  const row = (family: ReturnType<typeof groupByFamily>[number]) => {
+    const tier = familyTier(family.species);
+    return (
+      <li key={family.name} className="border-b border-pond-100 py-2">
+        <span className="flex items-start justify-between gap-2">
+          <span className="font-medium">{familyName(family.name)}</span>
+          {tier && <TierBadge tier={tier} lang={lang} />}
+        </span>
+        <span className="block text-sm text-pond-700">
+          {family.species.slice(0, 3).map(name).join(" · ")}
+        </span>
+      </li>
+    );
+  };
 
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-sm text-pond-700">{t.mapSummary(result.species.length, radiusKm)}</p>
-      {red.length > 0 && (
+    <div className="flex flex-col gap-3">
+      <p className="text-sm text-pond-700">
+        {result.place && <strong className="text-pond-900">{t.mapNear(result.place)} · </strong>}
+        {t.mapSummary(result.species.length, radiusKm)}
+      </p>
+      {red.length > 0 ? (
         <section className="rounded-2xl border-2 border-danger-edge bg-danger-bg p-4">
-          <h2 className="flex items-center gap-2 font-semibold text-danger-fg">
-            <svg viewBox="0 0 20 20" className="size-5 shrink-0" aria-hidden="true">
-              <path
-                d="M10 3L2 17h16L10 3zM10 8v4M10 14.5v.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+          <h2 className="flex items-start gap-2 font-semibold text-danger-fg">
+            <Icon tier="red" />
             {t.redHeadingCount(red.length)}
           </h2>
           <ul className="mt-2 flex flex-col gap-2 text-sm">
@@ -219,22 +312,20 @@ function Results({
             ))}
           </ul>
         </section>
+      ) : (
+        <p className="flex items-start gap-2 rounded-2xl border-2 border-safe-edge bg-safe-bg p-4 font-semibold text-safe-fg">
+          <Icon tier="green" />
+          {t.mapNoRed(radiusKm)}
+        </p>
       )}
       {yellow.length > 0 && (
-        <details className="rounded-2xl border-2 border-caution-edge bg-caution-bg p-4">
-          <summary className="flex cursor-pointer items-center gap-2 font-semibold text-caution-fg">
-            <svg viewBox="0 0 20 20" className="size-5 shrink-0" aria-hidden="true">
-              <path
-                d="M10 3v8M10 14.5v.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-            </svg>
+        <details className="group rounded-2xl border-2 border-caution-edge bg-caution-bg">
+          <summary className="flex cursor-pointer list-none items-center gap-2 p-4 font-semibold text-caution-fg">
+            <Icon tier="yellow" />
             {t.yellowLabel(yellow.length)}
+            <Chevron />
           </summary>
-          <ul className="mt-2 flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col gap-2 px-4 pb-4 text-sm">
             {yellow.map(({ species, reason }) => (
               <li key={species.inatId}>
                 <strong>{name(species)}</strong>: {reason}
@@ -243,22 +334,26 @@ function Results({
           </ul>
         </details>
       )}
-      <section>
+      <p className="text-sm text-pond-700">
+        {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
+      </p>
+      <section className="mt-4">
         <h2 className="text-xl font-semibold">{t.familiesHeading}</h2>
-        <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-          {families.slice(0, 40).map((family) => (
-            <li key={family.name} className="border-b border-pond-100 pb-2">
-              <span className="font-medium">
-                {familyNames[family.name]?.[lang] ?? familyNames[family.name]?.en ?? family.name}
-              </span>
-              <span className="block text-xs text-pond-700">
-                {family.species.slice(0, 3).map(name).join(" · ")}
-              </span>
-            </li>
-          ))}
+        <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
+          {families.slice(0, featuredFamilies).map(row)}
         </ul>
+        {families.length > featuredFamilies && (
+          <details className="group mt-2">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-pond-700">
+              {t.moreFamilies(families.length - featuredFamilies)}
+              <Chevron />
+            </summary>
+            <ul className="grid gap-x-6 sm:grid-cols-2">
+              {families.slice(featuredFamilies).map(row)}
+            </ul>
+          </details>
+        )}
       </section>
-      <p className="text-xs text-pond-700">{t.safetyNote}</p>
     </div>
   );
 }
