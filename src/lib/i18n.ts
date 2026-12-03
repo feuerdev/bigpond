@@ -54,8 +54,7 @@ export const ui = {
       `${species} species, from ${photos} photos people shared on iNaturalist.`,
     tier: { green: "Harmless", yellow: "Don't touch", red: "Dangerous" },
     redHeadingCount: (count: number) => `${count} dangerous ${count === 1 ? "animal" : "animals"}`,
-    redIntro:
-      "These animals are rare, but they can seriously hurt swimmers. Follow local warnings and lifeguards.",
+    redIntro: "These animals are rare, but they can seriously hurt swimmers.",
     noRed: "No dangerous animals recorded here",
     yellowLabel: (count: number) => `Don't touch · ${count} species`,
     yellowIntro:
@@ -96,6 +95,7 @@ export const ui = {
     mapNothing: "Nobody has photographed sea animals here yet.",
     mapNoRed: "No dangerous animals in these sightings",
     mapPicked: "The point you picked",
+    mapCredit: "Map: OpenFreeMap, OpenMapTiles, data from OpenStreetMap contributors",
     includesTier: { yellow: "Includes don't-touch species", red: "Includes dangerous species" },
     mapNear: (place: string) => `Near ${place}`,
     mapSummary: (species: number, km: number) =>
@@ -121,8 +121,7 @@ export const ui = {
     tier: { green: "Harmlos", yellow: "Nicht anfassen", red: "Gefährlich" },
     redHeadingCount: (count: number) =>
       `${count} ${count === 1 ? "gefährliches Tier" : "gefährliche Tiere"}`,
-    redIntro:
-      "Diese Tiere sind selten, können Schwimmende aber ernsthaft verletzen. Halte dich an Warnungen vor Ort und an die Rettungsschwimmer.",
+    redIntro: "Diese Tiere sind selten, können Schwimmende aber ernsthaft verletzen.",
     noRed: "Keine gefährlichen Tiere nachgewiesen",
     yellowLabel: (count: number) => `Nicht anfassen · ${count} ${count === 1 ? "Art" : "Arten"}`,
     yellowIntro:
@@ -164,6 +163,7 @@ export const ui = {
     mapNothing: "Hier hat noch niemand Meerestiere fotografiert.",
     mapNoRed: "Keine gefährlichen Tiere in diesen Sichtungen",
     mapPicked: "Der gewählte Punkt",
+    mapCredit: "Karte: OpenFreeMap, OpenMapTiles, Daten von OpenStreetMap-Mitwirkenden",
     includesTier: { yellow: "Mit Arten zum Nicht-Anfassen", red: "Mit gefährlichen Arten" },
     mapNear: (place: string) => `Bei ${place}`,
     mapSummary: (species: number, km: number) =>

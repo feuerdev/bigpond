@@ -168,7 +168,7 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
                       group.map((a) => commonName(a.common, lang, a.name)).join(", ")}
                   </p>
                   <p class="mt-1 text-sm">{group[0]!.entry.reason[lang]}</p>
-                  <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-pond-700">
+                  <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
                     {group.slice(0, 6).map((a) => (
                       <li>
                         {commonName(a.common, lang, a.name)}
@@ -184,13 +184,13 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
       )
     }
 
-    <p class="mt-3 text-sm text-pond-700">
+    <p class="mt-3 text-sm text-muted">
       {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
     </p>
 
     <section aria-labelledby="families-heading" class="mt-10">
       <h2 id="families-heading" class="text-2xl font-semibold">{t.familiesHeading}</h2>
-      <p class="mt-1 text-sm text-pond-700">
+      <p class="mt-1 text-sm text-muted">
         {t.spotStats(snapshot.marineSpecies, formatNumber(lang, snapshot.observations))}
       </p>
       <ul class="mt-4 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
@@ -223,7 +223,7 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
                       .map((s) => commonName(s.common, lang, s.name))
                       .join("\u00a0· ")}
                   </p>
-                  <p class="mt-1 text-sm text-pond-700">{t.speciesCount(family.species.length)}</p>
+                  <p class="mt-1 text-sm text-muted">{t.speciesCount(family.species.length)}</p>
                   {lead?.photo && <Credit photo={lead.photo} class="mt-auto pt-3" />}
                 </div>
               </li>
@@ -247,7 +247,7 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
                   <li class="flex items-center justify-between gap-2 border-b border-pond-100 py-1.5">
                     <span>
                       {commonName(family.common, lang, family.name)}
-                      <span class="text-pond-700"> · {t.speciesCount(family.species.length)}</span>
+                      <span class="text-muted"> · {t.speciesCount(family.species.length)}</span>
                     </span>
                     {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}
                   </li>

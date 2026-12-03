@@ -79,7 +79,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
       style: styleUrl,
       center: [15, 38],
       zoom: 3,
-      attributionControl: { compact: true },
+      attributionControl: false,
     });
     instance.addControl(new NavigationControl({ showCompass: false }), "top-right");
     instance.on("load", () => {
@@ -186,6 +186,11 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
         ref={container}
         className="h-[32vh] min-h-56 overflow-hidden rounded-2xl ring-1 ring-pond-100 sm:h-[45vh] sm:min-h-72"
       />
+      <p className="-mt-3 text-xs text-muted">
+        <a href="https://openfreemap.org" className="text-inherit">
+          {t.mapCredit}
+        </a>
+      </p>
       <div ref={results} className="scroll-mt-4">
         <Results result={result} lang={lang} dangerList={dangerList} familyNames={familyNames} />
       </div>
@@ -262,9 +267,14 @@ function Results({
   if (result.state === "error") return <p className="text-danger-fg">{t.mapError}</p>;
   if (result.state === "spot") {
     return (
-      <p className="rounded-2xl bg-white p-4 ring-1 ring-pond-100">
-        {t.mapInsideSpot} <a href={result.spot.path}>{result.spot.name}</a>
-      </p>
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-pond-100">
+        <h2 data-result-heading tabIndex={-1} className="text-xl font-semibold">
+          {result.spot.name}
+        </h2>
+        <p>
+          {t.mapInsideSpot} <a href={result.spot.path}>{result.spot.name}</a>
+        </p>
+      </div>
     );
   }
   if (result.species.length === 0) return <p className="text-pond-700">{t.mapNothing}</p>;
@@ -286,7 +296,7 @@ function Results({
       <li key={family.name} className="border-b border-pond-100 py-2">
         <span className="block font-medium">{familyName(family.name)}</span>
         {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}
-        <span className="block text-sm text-pond-700">
+        <span className="block text-sm text-muted">
           {family.species.slice(0, 3).map(name).join(" · ")}
         </span>
       </li>
@@ -296,10 +306,10 @@ function Results({
   return (
     <div className="flex flex-col gap-3">
       <div>
-        <h2 data-result-heading tabIndex={-1} className="text-2xl font-semibold outline-none">
+        <h2 data-result-heading tabIndex={-1} className="text-2xl font-semibold">
           {result.place ? t.mapNear(result.place) : t.mapPicked}
         </h2>
-        <p className="text-sm text-pond-700">{t.mapSummary(result.species.length, radiusKm)}</p>
+        <p className="text-sm text-muted">{t.mapSummary(result.species.length, radiusKm)}</p>
       </div>
       {red.length > 0 ? (
         <section className="rounded-2xl border-2 border-danger-edge bg-danger-bg p-4">
@@ -321,9 +331,6 @@ function Results({
           {t.mapNoRed}
         </p>
       )}
-      <p className="text-sm text-pond-700">
-        {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
-      </p>
       {yellow.length > 0 && (
         <details className="group rounded-2xl border-2 border-caution-edge bg-caution-bg">
           <summary className="flex cursor-pointer list-none items-center gap-2 p-4 font-semibold text-caution-fg">
@@ -340,6 +347,9 @@ function Results({
           </ul>
         </details>
       )}
+      <p className="text-sm text-muted">
+        {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
+      </p>
       <section className="mt-4">
         <h2 className="text-xl font-semibold">{t.familiesHeading}</h2>
         <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
