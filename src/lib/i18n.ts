@@ -53,8 +53,7 @@ export const ui = {
     spotStats: (species: number, photos: string) =>
       `${species} species, from ${photos} photos people shared on iNaturalist.`,
     tier: { green: "Harmless", yellow: "Don't touch", red: "Dangerous" },
-    redHeadingCount: (count: number) =>
-      `${count} dangerous ${count === 1 ? "animal" : "animals"} recorded here`,
+    redHeadingCount: (count: number) => `${count} dangerous ${count === 1 ? "animal" : "animals"}`,
     redIntro:
       "These animals are rare, but they can seriously hurt swimmers. Follow local warnings and lifeguards.",
     noRed: "No dangerous animals recorded here",
@@ -69,7 +68,6 @@ export const ui = {
     otherSpecies: "Also in this group",
     photoBy: "Photo",
     shortSafety: "Sightings are incomplete. Always follow beach flags and lifeguards.",
-    guideNote: "This page is a guide, not a safety service.",
     safetyNote:
       "This page is a guide, not a safety service. Sightings come from the public and are incomplete. Always follow local warnings, beach flags and lifeguards.",
     readDisclaimer: "Read the disclaimer",
@@ -87,10 +85,8 @@ export const ui = {
       `Places ${inCountry} with the sea animals people have seen there, and which ones to watch out for.`,
     redCount: (count: number) => `${count} dangerous`,
     noRedShort: "No dangerous animals recorded",
-    yellowCount: (count: number) => `${count} don't touch`,
     mapTitle: "Sea animals near any spot",
-    mapDescription:
-      "Pick any spot on the coast to see which sea animals people have photographed within 25 km, and which to watch out for.",
+    mapDescription: "Pick a spot on the coast and see what lives within 25 km.",
     searchPlace: "Search a beach or town",
     myLocation: "My location",
     mapHint: "Tap the sea near a beach, search for a place or use your location.",
@@ -98,7 +94,9 @@ export const ui = {
     mapError: "That didn't work. Please try again in a moment.",
     mapInsideSpot: "We have a full page for this area:",
     mapNothing: "Nobody has photographed sea animals here yet.",
-    mapNoRed: (km: number) => `No dangerous animals recorded within ${km} km`,
+    mapNoRed: "No dangerous animals in these sightings",
+    mapPicked: "The point you picked",
+    includesTier: { yellow: "Includes don't-touch species", red: "Includes dangerous species" },
     mapNear: (place: string) => `Near ${place}`,
     mapSummary: (species: number, km: number) =>
       `${species} species photographed within ${km} km, from iNaturalist.`,
@@ -122,7 +120,7 @@ export const ui = {
       `${species} Arten, aus ${photos} Fotos, die Menschen auf iNaturalist geteilt haben.`,
     tier: { green: "Harmlos", yellow: "Nicht anfassen", red: "Gefährlich" },
     redHeadingCount: (count: number) =>
-      `${count} ${count === 1 ? "gefährliches Tier" : "gefährliche Tiere"} hier nachgewiesen`,
+      `${count} ${count === 1 ? "gefährliches Tier" : "gefährliche Tiere"}`,
     redIntro:
       "Diese Tiere sind selten, können Schwimmende aber ernsthaft verletzen. Halte dich an Warnungen vor Ort und an die Rettungsschwimmer.",
     noRed: "Keine gefährlichen Tiere nachgewiesen",
@@ -138,7 +136,6 @@ export const ui = {
     photoBy: "Foto",
     shortSafety:
       "Die Sichtungen sind unvollständig. Halte dich immer an Strandflaggen und Rettungsschwimmer.",
-    guideNote: "Diese Seite ist eine Orientierungshilfe, kein Sicherheitsdienst.",
     safetyNote:
       "Diese Seite ist eine Orientierungshilfe, kein Sicherheitsdienst. Die Sichtungen stammen von Freiwilligen und sind unvollständig. Halte dich immer an Warnungen vor Ort, Strandflaggen und Rettungsschwimmer.",
     readDisclaimer: "Zum Haftungsausschluss",
@@ -156,10 +153,8 @@ export const ui = {
       `Orte ${inCountry} mit den Meerestieren, die dort gesehen wurden, und worauf man achten sollte.`,
     redCount: (count: number) => `${count} gefährlich`,
     noRedShort: "Keine gefährlichen Tiere nachgewiesen",
-    yellowCount: (count: number) => `${count} nicht anfassen`,
     mapTitle: "Meerestiere an jedem Ort",
-    mapDescription:
-      "Wähle einen Ort an der Küste und sieh, welche Meerestiere im Umkreis von 25 km fotografiert wurden und worauf man achten sollte.",
+    mapDescription: "Wähle einen Ort an der Küste und sieh, was im Umkreis von 25 km lebt.",
     searchPlace: "Strand oder Ort suchen",
     myLocation: "Mein Standort",
     mapHint: "Tippe ins Meer vor einem Strand, suche einen Ort oder nutze deinen Standort.",
@@ -167,7 +162,9 @@ export const ui = {
     mapError: "Das hat nicht geklappt. Bitte versuch es gleich noch einmal.",
     mapInsideSpot: "Für diese Gegend gibt es eine ausführliche Seite:",
     mapNothing: "Hier hat noch niemand Meerestiere fotografiert.",
-    mapNoRed: (km: number) => `Keine gefährlichen Tiere im Umkreis von ${km} km nachgewiesen`,
+    mapNoRed: "Keine gefährlichen Tiere in diesen Sichtungen",
+    mapPicked: "Der gewählte Punkt",
+    includesTier: { yellow: "Mit Arten zum Nicht-Anfassen", red: "Mit gefährlichen Arten" },
     mapNear: (place: string) => `Bei ${place}`,
     mapSummary: (species: number, km: number) =>
       `${species} Arten im Umkreis von ${km} km fotografiert, von iNaturalist.`,

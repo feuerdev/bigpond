@@ -64,9 +64,12 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
   };
 
   useEffect(() => {
-    if (result.state === "done" || result.state === "spot") {
-      results.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (result.state !== "done" && result.state !== "spot") return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    results.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    results.current
+      ?.querySelector<HTMLElement>("[data-result-heading]")
+      ?.focus({ preventScroll: true });
   }, [result]);
 
   useEffect(() => {
@@ -148,7 +151,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t.searchPlace}
             autoComplete="off"
-            className="min-w-0 flex-1 rounded-xl border border-pond-200 bg-white px-4 py-2.5"
+            className="min-w-0 flex-1 rounded-xl border-2 border-pond-500 bg-white px-4 py-2"
           />
           <button
             type="button"
@@ -181,7 +184,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
       </div>
       <div
         ref={container}
-        className="h-[45vh] min-h-72 overflow-hidden rounded-2xl ring-1 ring-pond-100"
+        className="h-[32vh] min-h-56 overflow-hidden rounded-2xl ring-1 ring-pond-100 sm:h-[45vh] sm:min-h-72"
       />
       <div ref={results} className="scroll-mt-4">
         <Results result={result} lang={lang} dangerList={dangerList} familyNames={familyNames} />
@@ -223,7 +226,7 @@ function Chevron() {
   );
 }
 
-function TierBadge({ tier, lang }: { tier: Tier; lang: Lang }) {
+function TierBadge({ tier, lang, label }: { tier: Tier; lang: Lang; label?: string }) {
   const style =
     tier === "red"
       ? "bg-danger-bg text-danger-fg border-danger-edge"
@@ -233,7 +236,7 @@ function TierBadge({ tier, lang }: { tier: Tier; lang: Lang }) {
       className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${style}`}
     >
       <Icon tier={tier} className="size-3.5" />
-      {ui[lang].tier[tier]}
+      {label ?? ui[lang].tier[tier]}
     </span>
   );
 }
@@ -281,10 +284,8 @@ function Results({
     const tier = familyTier(family.species);
     return (
       <li key={family.name} className="border-b border-pond-100 py-2">
-        <span className="flex items-start justify-between gap-2">
-          <span className="font-medium">{familyName(family.name)}</span>
-          {tier && <TierBadge tier={tier} lang={lang} />}
-        </span>
+        <span className="block font-medium">{familyName(family.name)}</span>
+        {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}
         <span className="block text-sm text-pond-700">
           {family.species.slice(0, 3).map(name).join(" · ")}
         </span>
@@ -294,10 +295,12 @@ function Results({
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm text-pond-700">
-        {result.place && <strong className="text-pond-900">{t.mapNear(result.place)} · </strong>}
-        {t.mapSummary(result.species.length, radiusKm)}
-      </p>
+      <div>
+        <h2 data-result-heading tabIndex={-1} className="text-2xl font-semibold outline-none">
+          {result.place ? t.mapNear(result.place) : t.mapPicked}
+        </h2>
+        <p className="text-sm text-pond-700">{t.mapSummary(result.species.length, radiusKm)}</p>
+      </div>
       {red.length > 0 ? (
         <section className="rounded-2xl border-2 border-danger-edge bg-danger-bg p-4">
           <h2 className="flex items-start gap-2 font-semibold text-danger-fg">
@@ -315,9 +318,12 @@ function Results({
       ) : (
         <p className="flex items-start gap-2 rounded-2xl border-2 border-safe-edge bg-safe-bg p-4 font-semibold text-safe-fg">
           <Icon tier="green" />
-          {t.mapNoRed(radiusKm)}
+          {t.mapNoRed}
         </p>
       )}
+      <p className="text-sm text-pond-700">
+        {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
+      </p>
       {yellow.length > 0 && (
         <details className="group rounded-2xl border-2 border-caution-edge bg-caution-bg">
           <summary className="flex cursor-pointer list-none items-center gap-2 p-4 font-semibold text-caution-fg">
@@ -334,9 +340,6 @@ function Results({
           </ul>
         </details>
       )}
-      <p className="text-sm text-pond-700">
-        {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
-      </p>
       <section className="mt-4">
         <h2 className="text-xl font-semibold">{t.familiesHeading}</h2>
         <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">

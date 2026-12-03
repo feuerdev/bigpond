@@ -11,7 +11,6 @@ const t = ui[lang];
 const snapshot = snapshotOf(spot);
 const flagged = flaggedAnimals(snapshot);
 const red = flagged.filter((a) => a.tier === "red").length;
-const yellow = flagged.filter((a) => a.tier === "yellow").length;
 ---
 
 <a
@@ -33,6 +32,5 @@ const yellow = flagged.filter((a) => a.tier === "yellow").length;
         <TierBadge tier="green" lang={lang} label={t.noRedShort} />
       )
     }
-    {yellow > 0 && <TierBadge tier="yellow" lang={lang} label={t.yellowCount(yellow)} />}
   </span>
 </a>
