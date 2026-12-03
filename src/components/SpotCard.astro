@@ -19,27 +19,40 @@ const lead = snapshot.families
 
 <a
   href={spotPath(spot, lang)}
-  class="group flex items-center gap-3 rounded-3xl bg-white p-3 pr-4 text-navy no-underline shadow-[0_2px_0_rgba(29,43,79,0.08)] transition hover:-translate-y-0.5"
+  class="group flex h-full flex-col gap-2 rounded-3xl bg-white p-3 pr-4 text-navy no-underline shadow-[0_2px_0_rgba(29,43,79,0.08)] transition hover:-translate-y-0.5"
 >
-  {
-    lead?.photo && (
-      <Photo photo={lead.photo} alt="" width={64} aspect="aspect-square" class="size-16 shrink-0 rounded-full" />
-    )
-  }
-  <span class="flex min-w-0 flex-col gap-1">
-    <span class="font-display text-xl leading-tight font-bold">{spot.name[lang]}</span>
-    <span class="text-sm font-normal text-muted">{t.speciesCount(snapshot.marineSpecies)}</span>
-    <span>
-      {
-        red > 0 ? (
-          <TierBadge tier="red" lang={lang} label={t.redCount(red)} />
-        ) : (
-          <TierBadge tier="green" lang={lang} label={t.noRedShort} />
-        )
-      }
+  <span class="flex items-center gap-3">
+    {
+      lead?.photo && (
+        <Photo
+          photo={lead.photo}
+          alt=""
+          width={64}
+          aspect="aspect-square"
+          class="size-14 shrink-0 rounded-full"
+        />
+      )
+    }
+    <span class="flex min-w-0 flex-col">
+      <span class="font-display text-xl leading-tight font-bold">{spot.name[lang]}</span>
+      <span class="text-sm font-normal text-muted">{t.speciesCount(snapshot.marineSpecies)}</span>
     </span>
+    <svg
+      viewBox="0 0 20 20"
+      class="ml-auto size-6 shrink-0 text-sea transition group-hover:translate-x-0.5"
+      aria-hidden="true"
+    >
+      <path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+      ></path>
+    </svg>
   </span>
-  <svg viewBox="0 0 20 20" class="ml-auto size-6 shrink-0 text-sea transition group-hover:translate-x-0.5" aria-hidden="true">
-    <path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-  </svg>
+  <span>
+    {
+      red > 0 ? (
+        <TierBadge tier="red" lang={lang} label={t.redCount(red)} />
+      ) : (
+        <TierBadge tier="green" lang={lang} label={t.noRedShort} />
+      )
+    }
+  </span>
 </a>

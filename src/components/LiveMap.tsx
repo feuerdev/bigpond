@@ -136,7 +136,16 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
   }, [query, chosen, lang]);
 
   function goTo(lng: number, lat: number, place?: string) {
-    map.current?.flyTo({ center: [lng, lat], zoom: 8 });
+    const ring = circle(lng, lat, radiusKm);
+    const lngs = ring.map(([x]) => x!);
+    const lats = ring.map(([, y]) => y!);
+    map.current?.fitBounds(
+      [
+        [Math.min(...lngs), Math.min(...lats)],
+        [Math.max(...lngs), Math.max(...lats)],
+      ],
+      { padding: 24 },
+    );
     pick.current(lng, lat, place);
   }
 
@@ -166,7 +175,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
           <button
             type="button"
             onClick={useMyLocation}
-            className="rounded-full bg-sea px-5 py-2.5 font-bold text-white"
+            className="shrink-0 rounded-full border-2 border-sea bg-white px-4 py-2.5 font-bold text-sea-deep"
           >
             {t.myLocation}
           </button>
@@ -194,7 +203,7 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
       </div>
       <div
         ref={container}
-        className="h-[32vh] min-h-56 overflow-hidden rounded-[1.75rem] ring-1 ring-navy/10 sm:h-[45vh] sm:min-h-72"
+        className="h-[40vh] min-h-64 overflow-hidden rounded-[1.75rem] ring-1 ring-navy/10 sm:h-[45vh] sm:min-h-72"
       />
       <p className="-mt-3 text-xs text-muted">
         <a href="https://www.openstreetmap.org/copyright" className="text-inherit">
@@ -362,6 +371,7 @@ function Results({
       </p>
       <section className="mt-4">
         <h2 className="text-2xl font-extrabold">{t.familiesHeading}</h2>
+        <p className="text-sm text-muted">{t.mapSummary(result.species.length, radiusKm)}</p>
         <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
           {families.slice(0, featuredFamilies).map(row)}
         </ul>

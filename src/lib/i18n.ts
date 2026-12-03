@@ -56,10 +56,8 @@ export const ui = {
     spotHeading: (inName: string) => `Who lives in the water ${inName}?`,
     spotSubline: (species: number) =>
       `${species} kinds of sea animals spotted by snorkelers and divers. Here's who to say hi to, and who to give some space.`,
-    watchOut: "Watch out",
     redHeadingCount: (count: number) => `${count} to keep clear of`,
     redIntro: "They're rare, but they can really hurt.",
-    goodNews: "Good news",
     noRed: "No dangerous animals recorded here",
     yellowLabel: (count: number) =>
       `${count} ${count === 1 ? "kind stings" : "kinds sting"} or ${count === 1 ? "bites" : "bite"} if you touch ${count === 1 ? "it" : "them"}`,
@@ -130,11 +128,9 @@ export const ui = {
     spotHeading: (inName: string) => `Wer lebt im Wasser ${inName}?`,
     spotSubline: (species: number) =>
       `${species} Arten von Meerestieren, entdeckt beim Schnorcheln und Tauchen. Hier siehst du, wen du begrüßen kannst und wem du lieber Platz lässt.`,
-    watchOut: "Vorsicht",
     redHeadingCount: (count: number) =>
       `${count} ${count === 1 ? "Tier" : "Tiere"}, von denen du Abstand hältst`,
     redIntro: "Sie sind selten, können aber richtig wehtun.",
-    goodNews: "Gute Nachricht",
     noRed: "Hier wurden keine gefährlichen Tiere nachgewiesen",
     yellowLabel: (count: number) =>
       count === 1
