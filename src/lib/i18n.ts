@@ -54,8 +54,6 @@ export const ui = {
       `${species} species, from ${photos} photos people shared on iNaturalist.`,
     tier: { green: "Harmless", yellow: "Don't touch", red: "Dangerous" },
     spotHeading: (inName: string) => `Who lives in the water ${inName}?`,
-    spotSubline: (species: number) =>
-      `${species} kinds of sea animals spotted by snorkelers and divers. Here's who to say hi to, and who to give some space.`,
     redHeadingCount: (count: number) => `${count} to keep clear of`,
     redIntro: "They're rare, but they can really hurt.",
     noRed: "No dangerous animals recorded here",
@@ -65,7 +63,6 @@ export const ui = {
       "These animals can sting, cut or bite when touched or stepped on. None of them go after people. Just leave them alone and watch your step.",
     mostlySeen: (months: string) => `Mostly seen ${months}`,
     recordedByScientists: "Recorded by scientists, rarely photographed",
-    sayHi: "Say hi",
     familiesHeading: "Who you might meet",
     familiesSub: (inName: string) => `The most spotted families ${inName}.`,
     speciesCount: (count: number) => `${count} species`,
@@ -126,8 +123,6 @@ export const ui = {
       `${species} Arten, aus ${photos} Fotos, die Menschen auf iNaturalist geteilt haben.`,
     tier: { green: "Harmlos", yellow: "Nicht anfassen", red: "Gefährlich" },
     spotHeading: (inName: string) => `Wer lebt im Wasser ${inName}?`,
-    spotSubline: (species: number) =>
-      `${species} Arten von Meerestieren, entdeckt beim Schnorcheln und Tauchen. Hier siehst du, wen du begrüßen kannst und wem du lieber Platz lässt.`,
     redHeadingCount: (count: number) =>
       `${count} ${count === 1 ? "Tier" : "Tiere"}, von denen du Abstand hältst`,
     redIntro: "Sie sind selten, können aber richtig wehtun.",
@@ -140,7 +135,6 @@ export const ui = {
       "Diese Tiere können stechen, schneiden oder beißen, wenn man sie berührt oder auf sie tritt. Keines greift Menschen an. Lass sie einfach in Ruhe und achte darauf, wohin du trittst.",
     mostlySeen: (months: string) => `Meist gesehen: ${months}`,
     recordedByScientists: "Von Forschenden nachgewiesen, selten fotografiert",
-    sayHi: "Sag Hallo",
     familiesHeading: "Wen du treffen kannst",
     familiesSub: (inName: string) => `Die am häufigsten gesichteten Familien ${inName}.`,
     speciesCount: (count: number) => `${count} ${count === 1 ? "Art" : "Arten"}`,

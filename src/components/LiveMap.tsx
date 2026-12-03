@@ -3,6 +3,8 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DangerEntry, Tier } from "../../pipeline/danger.ts";
+import type { Photo } from "../../pipeline/inat.ts";
+import { shortCredit } from "../lib/credit.ts";
 import { contains, type Area } from "../../pipeline/geo.ts";
 import { pages, ui, type Lang } from "../lib/i18n.ts";
 import { circle, dangerByAncestors, groupByFamily, type LiveSpecies } from "../lib/live.ts";
@@ -16,6 +18,7 @@ type Props = {
   spots: MapSpot[];
   dangerList: Danger[];
   familyNames: Record<string, { en?: string; de?: string }>;
+  familyPhotos: Record<string, Photo>;
 };
 
 type Result =
@@ -29,7 +32,7 @@ const styleUrl = "https://tiles.openfreemap.org/styles/positron";
 const featuredFamilies = 6;
 setWorkerUrl(workerUrl);
 
-export default function LiveMap({ lang, spots, dangerList, familyNames }: Props) {
+export default function LiveMap({ lang, spots, dangerList, familyNames, familyPhotos }: Props) {
   const t = ui[lang];
   const container = useRef<HTMLDivElement>(null);
   const results = useRef<HTMLDivElement>(null);
@@ -211,7 +214,13 @@ export default function LiveMap({ lang, spots, dangerList, familyNames }: Props)
         </a>
       </p>
       <div ref={results} className="scroll-mt-4">
-        <Results result={result} lang={lang} dangerList={dangerList} familyNames={familyNames} />
+        <Results
+          result={result}
+          lang={lang}
+          dangerList={dangerList}
+          familyNames={familyNames}
+          familyPhotos={familyPhotos}
+        />
       </div>
     </div>
   );
@@ -250,11 +259,26 @@ function Chevron() {
   );
 }
 
-function TierBadge({ tier, lang, label }: { tier: Tier; lang: Lang; label?: string }) {
-  const style = tier === "red" ? "bg-coral-soft text-coral-ink" : "bg-sun-soft text-sun-ink";
+function TierBadge({
+  tier,
+  lang,
+  label,
+  solid = false,
+}: {
+  tier: Tier;
+  lang: Lang;
+  label?: string;
+  solid?: boolean;
+}) {
+  const style =
+    tier === "yellow"
+      ? "bg-sun text-navy"
+      : solid
+        ? "bg-coral text-white"
+        : "bg-coral-soft text-coral-ink";
   return (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[0.8125rem] font-bold ${style}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.8125rem] font-bold ${style}`}
     >
       <Icon tier={tier} className="size-3.5" />
       {label ?? ui[lang].tier[tier]}
@@ -267,6 +291,7 @@ function Results({
   lang,
   dangerList,
   familyNames,
+  familyPhotos,
 }: { result: Result } & Omit<Props, "spots">) {
   const t = ui[lang];
   const flagged = useMemo(() => {
@@ -308,12 +333,37 @@ function Results({
     (lang === "en" ? familyNames[family]?.en : familyNames[family]?.[lang]) ?? family;
   const row = (family: ReturnType<typeof groupByFamily>[number]) => {
     const tier = familyTier(family.species);
+    const photo = family.species.find((s) => s.photo)?.photo ?? familyPhotos[family.name];
     return (
-      <li key={family.name} className="border-b-2 border-dotted border-navy/10 py-2">
-        <span className="block font-medium">{familyName(family.name)}</span>
-        {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}
-        <span className="block text-sm text-muted">
-          {family.species.slice(0, 3).map(name).join(" · ")}
+      <li
+        key={family.name}
+        className="flex items-center gap-3 rounded-3xl bg-white p-2.5 shadow-[0_2px_0_rgba(29,43,79,0.08)]"
+      >
+        {photo && (
+          <img
+            src={photo.url}
+            alt=""
+            loading="lazy"
+            className="size-16 shrink-0 rounded-full bg-sea-light/40 object-cover"
+          />
+        )}
+        <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">
+          <span className="block font-display text-lg leading-tight font-bold">
+            {familyName(family.name)}
+          </span>
+          <span className="block text-sm text-muted">
+            {family.species.slice(0, 3).map(name).join(" · ")}
+          </span>
+          {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}
+          {photo && (
+            <a
+              href={photo.source}
+              rel="nofollow"
+              className="block py-0.5 text-xs font-normal text-muted decoration-1"
+            >
+              {shortCredit(photo)}
+            </a>
+          )}
         </span>
       </li>
     );
@@ -321,18 +371,13 @@ function Results({
 
   return (
     <div className="flex flex-col gap-3">
-      <div>
-        <h2 data-result-heading tabIndex={-1} className="text-3xl font-extrabold">
-          {result.place ? t.mapNear(result.place) : t.mapPicked}
-        </h2>
-        <p className="text-sm text-muted">{t.mapSummary(result.species.length, radiusKm)}</p>
-      </div>
+      <h2 data-result-heading tabIndex={-1} className="text-3xl font-extrabold">
+        {result.place ? t.mapNear(result.place) : t.mapPicked}
+      </h2>
       {red.length > 0 ? (
         <section className="rounded-3xl bg-coral-soft p-4">
-          <h2 className="flex items-start gap-2 font-bold text-coral-ink">
-            <Icon tier="red" />
-            {t.redHeadingCount(red.length)}
-          </h2>
+          <TierBadge tier="red" lang={lang} solid />
+          <h3 className="mt-2 text-xl font-extrabold">{t.redHeadingCount(red.length)}</h3>
           <ul className="mt-2 flex flex-col gap-2 text-sm">
             {red.map(({ species, reason }) => (
               <li key={species.inatId}>
@@ -349,13 +394,13 @@ function Results({
       )}
       {yellow.length > 0 && (
         <details className="group rounded-3xl bg-sun-soft">
-          <summary className="flex cursor-pointer list-none items-center gap-2 p-4 font-bold text-navy">
+          <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 p-4 font-bold text-navy">
             <span className="flex shrink-0 items-center gap-1 rounded-full bg-sun px-3 py-1 text-sm font-extrabold">
               <Icon tier="yellow" className="size-4" />
               {t.tier.yellow}
             </span>
-            {t.yellowLabel(yellow.length)}
             <Chevron />
+            <span className="basis-full">{t.yellowLabel(yellow.length)}</span>
           </summary>
           <ul className="flex flex-col gap-2 px-4 pb-4 text-sm">
             {yellow.map(({ species, reason }) => (
@@ -372,7 +417,7 @@ function Results({
       <section className="mt-4">
         <h2 className="text-2xl font-extrabold">{t.familiesHeading}</h2>
         <p className="text-sm text-muted">{t.mapSummary(result.species.length, radiusKm)}</p>
-        <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {families.slice(0, featuredFamilies).map(row)}
         </ul>
         {families.length > featuredFamilies && (
@@ -381,7 +426,7 @@ function Results({
               {t.moreFamilies(families.length - featuredFamilies)}
               <Chevron />
             </summary>
-            <ul className="grid gap-x-6 sm:grid-cols-2">
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
               {families.slice(featuredFamilies).map(row)}
             </ul>
           </details>

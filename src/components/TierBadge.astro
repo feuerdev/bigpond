@@ -1,12 +1,18 @@
 ---
 import { ui, type Lang } from "../lib/i18n.ts";
 
-type Props = { tier: "green" | "yellow" | "red"; lang: Lang; label?: string; size?: "sm" | "md" };
-const { tier, lang, label, size = "sm" } = Astro.props;
+type Props = {
+  tier: "green" | "yellow" | "red";
+  lang: Lang;
+  label?: string;
+  size?: "sm" | "md";
+  solid?: boolean;
+};
+const { tier, lang, label, size = "sm", solid = false } = Astro.props;
 
 const styles = {
   green: "bg-leaf-soft text-leaf-ink",
-  yellow: "bg-sun-soft text-sun-ink",
+  yellow: "bg-sun text-navy",
   red: "bg-coral-soft text-coral-ink",
 };
 const icons = {
@@ -20,7 +26,7 @@ const icons = {
   class:list={[
     "inline-flex items-center gap-1 rounded-full font-bold",
     size === "sm" ? "px-2.5 py-0.5 text-[0.8125rem]" : "px-3 py-1 text-sm",
-    styles[tier],
+    solid && tier === "red" ? "bg-coral text-white" : styles[tier],
   ]}
 >
   <svg viewBox="0 0 20 20" class={size === "sm" ? "size-3.5" : "size-4"} aria-hidden="true">

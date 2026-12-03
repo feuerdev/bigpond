@@ -4,6 +4,7 @@ import dangerJson from "../../content/danger.json" with { type: "json" };
 import { familyName, snapshotOf, spots } from "../lib/data.ts";
 import { pages, ui, type Lang } from "../lib/i18n.ts";
 import { spotPath } from "../lib/paths.ts";
+import type { Photo } from "../../pipeline/inat.ts";
 import LiveMap from "./LiveMap.tsx";
 import Wave from "./Wave.astro";
 
@@ -23,9 +24,12 @@ const dangerList = dangerJson.map(({ aphiaId, inatId, tier, reason }) => ({
   reason,
 }));
 const familyNames: Record<string, { en?: string; de?: string }> = {};
+const familyPhotos: Record<string, Photo> = {};
 for (const spot of spots) {
   for (const family of snapshotOf(spot).families) {
     familyNames[family.name] ??= { en: familyName(family, "en"), de: familyName(family, "de") };
+    const photo = family.species.find((s) => s.photo)?.photo;
+    if (photo) familyPhotos[family.name] ??= photo;
   }
 }
 ---
@@ -45,6 +49,7 @@ for (const spot of spots) {
       spots={mapSpots}
       dangerList={dangerList}
       familyNames={familyNames}
+      familyPhotos={familyPhotos}
     />
   </div>
 </Layout>
