@@ -4,7 +4,7 @@ import type { GetJson } from "./http.ts";
 const api = "https://api.inaturalist.org";
 
 const animals = 1;
-const birds = 3;
+export const landGroups = { birds: 3, insects: 47158, arachnids: 47119, amphibians: 20978 };
 const taxonIdsPerRequest = 100;
 const speciesPerPage = 500;
 
@@ -20,7 +20,7 @@ export async function fetchAnimalSpecies(
       ...boxParams(box),
       quality_grade: "research",
       taxon_id: String(animals),
-      without_taxon_id: String(birds),
+      without_taxon_id: Object.values(landGroups).join(","),
       per_page: String(speciesPerPage),
       page: String(page),
     });

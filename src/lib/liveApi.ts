@@ -1,8 +1,8 @@
 import type { Lang } from "./i18n.ts";
+import { landGroups } from "../../pipeline/inat.ts";
 import { openDefaultPhoto, type LiveSpecies } from "./live.ts";
 
 export const radiusKm = 25;
-const landGroups = { birds: 3, insects: 47158, arachnids: 47119, amphibians: 20978 };
 
 type SpeciesCountsResponse = {
   results: {
