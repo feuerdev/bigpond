@@ -54,8 +54,8 @@ export async function fetchNearby(
 
 let speciesIndex: Promise<Map<number, Classified>> | undefined;
 
-export function loadSpeciesIndex(): Promise<Map<number, Classified>> {
-  speciesIndex ??= fetch("/species.json")
+export function loadSpeciesIndex(timeoutMs: number): Promise<Map<number, Classified>> {
+  speciesIndex ??= fetch("/species.json", { signal: AbortSignal.timeout(timeoutMs) })
     .then((response) => {
       if (!response.ok) throw new Error(`species.json ${response.status}`);
       return response.json() as Promise<SpeciesIndex>;

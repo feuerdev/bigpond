@@ -119,7 +119,7 @@ export async function topUp(
     list.marine[s.id] = valid.AphiaID;
     added++;
     const family = parent.find((node) => node.rank === "Family");
-    if (family && !list.familyNames[family.id] && !newFamilies.has(family.id)) {
+    if (family && !list.familyNames[family.id]?.en && !newFamilies.has(family.id)) {
       newFamilies.set(family.id, s.id);
     }
   }

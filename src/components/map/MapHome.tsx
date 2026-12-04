@@ -76,8 +76,15 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
   const lastPick = useRef<() => void>(() => {});
 
   const flagged = useMemo(
-    () => (view.kind === "live" ? flagSpecies(view.species, dangerList, lang) : []),
-    [view, dangerList, lang],
+    () =>
+      view.kind === "live" && classes
+        ? flagSpecies(
+            view.species.filter((s) => classes.has(s.inatId)),
+            dangerList,
+            lang,
+          )
+        : [],
+    [view, classes, dangerList, lang],
   );
   const familyNames = useMemo(
     () => new Map([...(classes?.values() ?? [])].map((c) => [c.name, c[lang]])),
@@ -90,7 +97,7 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
 
   function loadClasses() {
     setSlow(false);
-    loadSpeciesIndex().then(setClasses, () => setSlow(true));
+    loadSpeciesIndex(searchLimitMs).then(setClasses, () => setSlow(true));
   }
   const familyPhoto = (family: LiveFamily) =>
     family.species.find((s) => s.photo)?.photo ?? familyPhotos[family.name];
@@ -158,9 +165,6 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
     lastPick.current = () => void pick(lng, lat, place);
     const id = ++latest.current;
     if (!classes) loadClasses();
-    setTimeout(() => {
-      if (id === latest.current) setSlow(true);
-    }, searchLimitMs);
     try {
       const species = await fetchNearby(lat, lng, lang, AbortSignal.timeout(searchLimitMs));
       if (id === latest.current) setView({ kind: "live", place, species });

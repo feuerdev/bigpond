@@ -204,8 +204,27 @@ export function LiveResults({
       {place ? t.mapNear(place) : t.mapPicked}
     </h2>
   );
-  const marine = classes && classify(species, classes);
-  if (marine?.length === 0 && flagged.length === 0) {
+  if (!classes) {
+    return (
+      <div>
+        {title}
+        {slow ? (
+          <p role="status" className="mt-2 flex flex-wrap items-center gap-2 text-muted">
+            {t.notChecked}
+            <button type="button" onClick={onRetry} className="font-bold text-sea-deep underline">
+              {t.retry}
+            </button>
+          </p>
+        ) : (
+          <p role="status" className="mt-2 animate-pulse text-muted">
+            {t.findingFamilies}
+          </p>
+        )}
+      </div>
+    );
+  }
+  const marine = classify(species, classes);
+  if (marine.length === 0) {
     return (
       <div>
         {title}
@@ -213,12 +232,13 @@ export function LiveResults({
       </div>
     );
   }
-  const families = groupByFamily(marine ?? []);
+  const families = groupByFamily(marine);
   const labels = abundances(families, (f) => f.count);
   const common = families.filter((f) => labels.get(f) === "common").slice(0, shownFamilies);
   const others = families.filter((f) => !common.includes(f));
   const tierOf = (family: LiveFamily): Tier | undefined => {
-    const tiers = flagged.filter((f) => family.species.includes(f.species)).map((f) => f.tier);
+    const ids = new Set(family.species.map((s) => s.inatId));
+    const tiers = flagged.filter((f) => ids.has(f.species.inatId)).map((f) => f.tier);
     return tiers.includes("red") ? "red" : tiers.includes("yellow") ? "yellow" : undefined;
   };
   const red = flagged.filter((f) => f.tier === "red");
@@ -255,7 +275,7 @@ export function LiveResults({
   return (
     <div>
       {title}
-      {marine && <p className="mt-1 text-sm text-muted">{t.mapSummary(marine.length, radiusKm)}</p>}
+      <p className="mt-1 text-sm text-muted">{t.mapSummary(marine.length, radiusKm)}</p>
       <RedVerdict
         red={red.map((f) => ({ name: speciesName(f.species), short: f.short }))}
         lang={lang}
@@ -280,24 +300,9 @@ export function LiveResults({
         {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
       </p>
       <h3 className="mt-5 font-display text-2xl font-extrabold">{t.familiesHeading}</h3>
-      {marine && (
-        <p className="font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
-          {t.abundance.common}
-        </p>
-      )}
-      {!marine &&
-        (slow ? (
-          <p role="status" className="mt-2 flex flex-wrap items-center gap-2 text-muted">
-            {t.notChecked}
-            <button type="button" onClick={onRetry} className="font-bold text-sea-deep underline">
-              {t.retry}
-            </button>
-          </p>
-        ) : (
-          <p role="status" className="mt-2 animate-pulse text-muted">
-            {t.findingFamilies}
-          </p>
-        ))}
+      <p className="font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
+        {t.abundance.common}
+      </p>
       <ul className="mt-2 grid gap-2">{common.map(row)}</ul>
       {others.length > 0 && (
         <details className="group mt-3">
@@ -341,7 +346,7 @@ export function FamilyView({
       </h2>
       <ul className="mt-3 grid gap-2">
         {family.species.map((s) => {
-          const danger = flagged.find((f) => f.species === s);
+          const danger = flagged.find((f) => f.species.inatId === s.inatId);
           return (
             <li key={s.inatId} className="rounded-3xl bg-white p-3">
               <div className="flex items-center gap-3">

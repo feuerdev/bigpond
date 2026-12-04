@@ -100,4 +100,13 @@ describe("topUp", () => {
 
     expect(list.checked).toEqual([43128]);
   });
+  it("names a family later when its first species had no matching family name", async () => {
+    const list = emptySpeciesList();
+    list.taxa = { 125541: ["Family", "Labridae", null] };
+    list.familyNames = { 125541: {} };
+
+    await topUp(getJson, list, [{ id: 47959, name: "Coris julis", rank: "species" }]);
+
+    expect(list.familyNames[125541]).toEqual({ en: "Wrasses", de: "Lippfische" });
+  });
 });
