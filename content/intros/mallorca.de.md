@@ -1,1 +1,1 @@
-Auf Mallorca triffst du Geißbrassen, Schriftbarsche und Pfauen-Lippfische. Eine Portugiesische Galeere wurde hier nur ein einziges Mal beobachtet, Leuchtquallen sieht man dagegen viel häufiger, also halte im Wasser die Augen offen.
+Auf Mallorca triffst du Geißbrassen, Schriftbarsche und Pfauen-Lippfische.

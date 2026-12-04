@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import danger from "../../content/danger.json" with { type: "json" };
 import photos from "../../content/photos.json" with { type: "json" };
 import { languages } from "./i18n.ts";
 
@@ -20,4 +21,16 @@ describe("content/photos.json", () => {
     expect(photo.attribution.trim()).not.toBe("");
     expect(photo.source).toMatch(/^https:\/\/www\.inaturalist\.org\/photos\/\d+$/);
   });
+});
+
+describe("content/danger.json", () => {
+  it.each(danger.map((entry) => [entry.name, entry] as const))(
+    "%s has a short line that fits on a card",
+    (_, entry) => {
+      for (const lang of languages) {
+        expect(entry.short[lang].trim()).not.toBe("");
+        expect(entry.short[lang].length).toBeLessThanOrEqual(36);
+      }
+    },
+  );
 });

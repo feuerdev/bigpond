@@ -1,0 +1,30 @@
+---
+import type { Photo } from "../../pipeline/inat.ts";
+import { creditParts } from "../lib/credit.ts";
+import { ui, type Lang } from "../lib/i18n.ts";
+
+type Props = { credits: { title: string; photo: Photo }[]; lang: Lang };
+const { credits, lang } = Astro.props;
+const unique = [...new Map(credits.map((credit) => [credit.photo.url, credit])).values()];
+---
+
+{
+  unique.length > 0 && (
+    <details class="mt-6 text-sm text-muted">
+      <summary class="cursor-pointer font-bold">{ui[lang].photoCredits(unique.length)}</summary>
+      <ul class="mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+        {unique.map(({ title, photo }) => {
+          const { name, license } = creditParts(photo);
+          return (
+            <li>
+              {title}:{" "}
+              <a href={photo.source} rel="nofollow" class="font-normal text-inherit decoration-1">
+                {name} · {license}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  )
+}

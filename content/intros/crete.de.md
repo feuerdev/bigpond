@@ -1,1 +1,1 @@
-Auf Kreta begegnen dir Europäische Papageifische, flinke Rennkrabben und ab und zu eine Meeresschildkröte. Kaninchenfische gehören hier zu den meistfotografierten Fischen, bewundere sie aber ohne Anfassen, denn ihre Flossenstacheln stechen schmerzhaft.
+Auf Kreta begegnen dir Europäische Papageifische, flinke Rennkrabben und ab und zu eine Meeresschildkröte.

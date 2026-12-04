@@ -14,6 +14,8 @@ import photoJson from "../../content/photos.json" with { type: "json" };
 import excludedJson from "../../content/excluded.json" with { type: "json" };
 import { countries, type Country } from "./countries.ts";
 import type { Lang } from "./i18n.ts";
+import { monthlyEffort } from "./seasons.ts";
+import { slugify } from "./slug.ts";
 
 const spotFiles = import.meta.glob<Spot>("../../spots/*.json", { eager: true, import: "default" });
 const snapshotFiles = import.meta.glob<Snapshot>("../../data/snapshots/*.json", {
@@ -92,9 +94,8 @@ export function dangerEntry(aphiaId: number): DangerEntry {
   return entry;
 }
 
-export function introOf(spot: Spot, lang: Lang): string[] {
-  const text = introFiles[`../../content/intros/${spot.id}.${lang}.md`];
-  return text ? text.trim().split(/\n\s*\n/) : [];
+export function introOf(spot: Spot, lang: Lang): string | undefined {
+  return introFiles[`../../content/intros/${spot.id}.${lang}.md`]?.trim();
 }
 
 export function familyName(family: FamilyEntry, lang: Lang): string {
@@ -108,6 +109,7 @@ export function commonName(names: SnapshotLocalized, lang: Lang, fallback: strin
 
 export type FlaggedAnimal = {
   aphiaId: number;
+  familyId: number;
   name: string;
   common: SnapshotLocalized;
   tier: Tier;
@@ -128,13 +130,14 @@ export function flaggedAnimals(snapshot: Snapshot): FlaggedAnimal[] {
         ? [
             {
               aphiaId: species.aphiaId,
+              familyId: family.aphiaId,
               name: species.name,
               common: species.common,
               tier: species.danger.tier,
               entry: dangerEntry(species.danger.entry),
               months: species.months,
               observations: species.observations,
-              photo: chosenPhotos[species.aphiaId] ?? species.photo,
+              photo: speciesPhoto(species),
               recordedOnly: false,
               rare: species.danger.tier === "red" && isOneOff(species),
               lastSeen: species.lastSeen,
@@ -145,6 +148,7 @@ export function flaggedAnimals(snapshot: Snapshot): FlaggedAnimal[] {
   );
   const recorded = snapshot.alsoRecorded.map((r: RecordedEntry): FlaggedAnimal => ({
     aphiaId: r.aphiaId,
+    familyId: r.family.aphiaId,
     name: r.name,
     common: r.common,
     tier: r.danger.tier,
@@ -168,4 +172,44 @@ export function familyTier(family: FamilyEntry): Tier | undefined {
   if (tiers.includes("red")) return "red";
   if (tiers.includes("yellow")) return "yellow";
   return undefined;
+}
+
+const slugCache = new Map<string, Map<number, string>>();
+
+export function familySlugs(snapshot: Snapshot, lang: Lang): Map<number, string> {
+  const key = `${snapshot.spot}:${lang}`;
+  const cached = slugCache.get(key);
+  if (cached) return cached;
+  const slugs = new Map<number, string>();
+  const used = new Set<string>();
+  for (const family of snapshot.families) {
+    const base = slugify(familyName(family, lang)) || slugify(family.name);
+    const slug = used.has(base) ? `${base}-${slugify(family.name)}` : base;
+    used.add(slug);
+    slugs.set(family.aphiaId, slug);
+  }
+  slugCache.set(key, slugs);
+  return slugs;
+}
+
+export function speciesPhoto(species: SpeciesEntry): Photo | undefined {
+  return chosenPhotos[species.aphiaId] ?? species.photo;
+}
+
+export function familyPhoto(family: FamilyEntry): Photo | undefined {
+  for (const species of family.species) {
+    const photo = speciesPhoto(species);
+    if (photo) return photo;
+  }
+  return undefined;
+}
+
+const effortCache = new Map<string, number[]>();
+
+export function spotEffort(snapshot: Snapshot): number[] {
+  const cached = effortCache.get(snapshot.spot);
+  if (cached) return cached;
+  const effort = monthlyEffort(snapshot.families.flatMap((f) => f.species.map((s) => s.months)));
+  effortCache.set(snapshot.spot, effort);
+  return effort;
 }

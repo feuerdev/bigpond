@@ -1,1 +1,1 @@
-In Punta Cana entdeckst du Karibik-Landeinsiedlerkrebse, Gestreifte Sergeanten und Genetzte Kissensterne. Die Portugiesische Galeere wurde hier ein paar Mal beobachtet, also fass keine blaue, ballonartige Blase an, wenn du eine siehst.
+In Punta Cana entdeckst du Karibik-Landeinsiedlerkrebse, Gestreifte Sergeanten und Genetzte Kissensterne.

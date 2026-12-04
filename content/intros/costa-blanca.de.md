@@ -1,1 +1,1 @@
-An der Costa Blanca begegnen dir Kraken, Spiegeleiquallen und Rennkrabben. Portugiesische Galeeren tauchen nur selten auf, doch wenn du eine siehst, halte gut Abstand, denn ihre langen Tentakel nesseln heftig.
+An der Costa Blanca begegnen dir Kraken, Spiegeleiquallen und Rennkrabben.

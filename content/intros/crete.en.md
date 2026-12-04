@@ -1,1 +1,1 @@
-In Crete you might meet European parrotfish, scuttling marbled crabs and the odd sea turtle. Rabbitfish are among the most-photographed fish here, so admire them without touching, as their fin spines can give a painful sting.
+In Crete you might meet European parrotfish, scuttling marbled crabs and the odd sea turtle.

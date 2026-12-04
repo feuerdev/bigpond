@@ -1,1 +1,1 @@
-Lanzarote ist ein Traum für Schnorchler, mit Sepien, Kraken und Kurzschnäuzigen Seepferdchen als meistfotografierten Bewohnern. Auch Portugiesische Galeeren tauchen hier auf, also halte Abstand von ihren blauen Schwimmblasen und langen Tentakeln.
+Lanzarote ist ein Traum für Schnorchler, denn hier begegnen dir Sepien, Kraken und Kurzschnäuzige Seepferdchen.

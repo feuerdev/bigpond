@@ -1,1 +1,1 @@
-Bali's reefs are a sea slug paradise, with colourful nudibranchs, butterflyfish and ghost pipefish. Stonefish, blue-ringed octopuses, geography cones and, once, a great white shark are on record, so watch your step and never pick up animals or shells.
+Bali's reefs are a paradise for colourful sea slugs, and you might also meet butterflyfish and harlequin ghost pipefish there.

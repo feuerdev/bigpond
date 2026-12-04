@@ -1,1 +1,1 @@
-In Malta, look out for marbled crabs, peacock blennies and European parrotfish. A Portuguese man o' war has been recorded here just once, but mauve stingers are seen far more often, so give any jellyfish plenty of space.
+In Malta you can spot marbled crabs, peacock blennies and European parrotfish.

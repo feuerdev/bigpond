@@ -1,1 +1,1 @@
-Auf Zypern kannst du Grüne Meeresschildkröten, lange, schlanke Flötenfische und im Sand wühlende Meerbarben beobachten. Kaninchenfische solltest du allerdings nicht anfassen, denn ihre Flossenstacheln können schmerzhaft stechen.
+Auf Zypern kannst du Grüne Meeresschildkröten, lange, schlanke Flötenfische und im Sand wühlende Meerbarben beobachten.

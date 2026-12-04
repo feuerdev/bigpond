@@ -1,18 +1,17 @@
 ---
-import { Image } from "astro:assets";
 import type { Photo } from "../../pipeline/inat.ts";
+import { photoSrcset, photoUrl } from "../lib/photos.ts";
 
 type Props = { photo: Photo; alt: string; width: number; aspect?: string; class?: string };
 const { photo, alt, width, aspect = "aspect-[3/2]", class: className } = Astro.props;
 ---
 
-<Image
-  src={photo.url}
-  alt={alt}
-  inferSize
-  width={width}
-  widths={[width, width * 2]}
+<img
+  src={photoUrl(photo, "medium")}
+  srcset={photoSrcset(photo, ["small", "medium"])}
   sizes={`${width}px`}
-  class={["object-cover bg-sea-light/40", aspect, className ?? "h-auto w-full"].join(" ")}
+  alt={alt}
+  class:list={["bg-sea-light/40 object-cover", aspect, className ?? "h-auto w-full"]}
   loading="lazy"
+  decoding="async"
 />

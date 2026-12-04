@@ -1,1 +1,1 @@
-In Sardinia you'll meet white sea breams, rainbow wrasses and giant gobies in the shallows. Mauve stingers are the jellyfish to look out for, and sea urchins on the rocks are a good reason to wear water shoes.
+In Sardinia you'll meet white sea breams, rainbow wrasses and giant gobies in the shallows.

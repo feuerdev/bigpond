@@ -5,6 +5,10 @@
     "aphiaId": 105792,
     "inatId": 84996,
     "tier": "red",
+    "short": {
+      "en": "Unprovoked bites, some fatal",
+      "de": "Unprovozierte Bisse, auch tödlich"
+    },
     "reason": {
       "en": "Bull sharks have caused many recorded unprovoked bites on people, including fatal ones.",
       "de": "Bullenhaie haben viele dokumentierte unprovozierte Bisse bei Menschen verursacht, auch tödliche."
@@ -22,6 +26,10 @@
     "aphiaId": 105794,
     "inatId": 96760,
     "tier": "red",
+    "short": {
+      "en": "Unprovoked bites, some fatal",
+      "de": "Unprovozierte Bisse, einige tödlich"
+    },
     "reason": {
       "en": "Oceanic whitetip sharks have caused recorded unprovoked bites on people, some of them fatal.",
       "de": "Weißspitzen-Hochseehaie haben dokumentierte unprovozierte Bisse bei Menschen verursacht, einige davon tödlich."
@@ -39,6 +47,10 @@
     "aphiaId": 105838,
     "inatId": 50873,
     "tier": "red",
+    "short": {
+      "en": "Most recorded bites, some fatal",
+      "de": "Die meisten Bisse, einige tödlich"
+    },
     "reason": {
       "en": "White sharks account for the most recorded unprovoked bites on people, some of them fatal.",
       "de": "Auf Weiße Haie gehen die meisten dokumentierten unprovozierten Bisse bei Menschen zurück, einige davon tödlich."
@@ -56,6 +68,10 @@
     "aphiaId": 484724,
     "inatId": 632186,
     "tier": "red",
+    "short": {
+      "en": "Severe sting, needs hospital",
+      "de": "Schwerer Stich, muss in die Klinik"
+    },
     "reason": {
       "en": "Tiny, hard-to-see box jellyfish that cause Irukandji syndrome: severe whole-body pain and circulation problems that need hospital care.",
       "de": "Winzige, kaum sichtbare Würfelquallen, die das Irukandji-Syndrom auslösen: starke Schmerzen im ganzen Körper und Kreislaufprobleme, die ins Krankenhaus gehören."
@@ -77,6 +93,10 @@
     "aphiaId": 157922,
     "inatId": 321670,
     "tier": "red",
+    "short": {
+      "en": "Sting can be fatal, call help",
+      "de": "Stich kann tödlich sein, Notruf"
+    },
     "reason": {
       "en": "Box jellyfish such as Chironex. A sting causes severe pain and can be fatal within minutes. Call emergency services at once.",
       "de": "Würfelquallen wie Chironex. Ein Stich verursacht starke Schmerzen und kann innerhalb von Minuten tödlich sein. Sofort den Notruf wählen."
@@ -98,6 +118,10 @@
     "aphiaId": 215499,
     "inatId": 136427,
     "tier": "red",
+    "short": {
+      "en": "Deadly sting, never pick up",
+      "de": "Tödlicher Stich, nie aufheben"
+    },
     "reason": {
       "en": "The geography cone has caused almost all recorded human deaths from cone snail stings. Never pick up cone-shaped shells.",
       "de": "Die Landkarten-Kegelschnecke ist für fast alle dokumentierten Todesfälle durch Kegelschnecken verantwortlich. Kegelförmige Gehäuse nie aufheben."
@@ -115,6 +139,10 @@
     "aphiaId": 422566,
     "inatId": 26085,
     "tier": "red",
+    "short": {
+      "en": "Has caused fatal attacks",
+      "de": "Tödliche Angriffe bekannt"
+    },
     "reason": {
       "en": "American crocodiles live in coastal rivers, lagoons and the sea and have caused fatal attacks, for example in Mexico.",
       "de": "Spitzkrokodile leben in Küstenflüssen, Lagunen und im Meer und haben tödliche Angriffe verursacht, zum Beispiel in Mexiko."
@@ -132,6 +160,10 @@
     "aphiaId": 344030,
     "inatId": 26068,
     "tier": "red",
+    "short": {
+      "en": "Fatal attacks, heed warnings",
+      "de": "Tödliche Angriffe, Warnung beachten"
+    },
     "reason": {
       "en": "Saltwater crocodiles live in rivers, estuaries and the sea and have caused fatal attacks. Follow local crocodile warnings.",
       "de": "Leistenkrokodile leben in Flüssen, Flussmündungen und im Meer und haben tödliche Angriffe verursacht. Örtliche Krokodilwarnungen beachten."
@@ -153,6 +185,10 @@
     "aphiaId": 105799,
     "inatId": 52299,
     "tier": "red",
+    "short": {
+      "en": "Unprovoked bites, some fatal",
+      "de": "Unprovozierte Bisse, auch tödlich"
+    },
     "reason": {
       "en": "Tiger sharks have caused many recorded unprovoked bites on people, including fatal ones.",
       "de": "Tigerhaie haben viele dokumentierte unprovozierte Bisse bei Menschen verursacht, auch tödliche."
@@ -170,6 +206,10 @@
     "aphiaId": 341430,
     "inatId": 199918,
     "tier": "red",
+    "short": {
+      "en": "Paralysing bite, never pick up",
+      "de": "Lähmender Biss, nie hochheben"
+    },
     "reason": {
       "en": "Small octopus whose often painless bite can cause paralysis and stop breathing. Never pick one up.",
       "de": "Kleiner Krake, dessen oft schmerzloser Biss Lähmungen und Atemstillstand auslösen kann. Niemals hochheben."
@@ -191,6 +231,10 @@
     "aphiaId": 135382,
     "inatId": 117305,
     "tier": "red",
+    "short": {
+      "en": "Very painful stinging tentacles",
+      "de": "Sehr schmerzhafte Nesseltentakel"
+    },
     "reason": {
       "en": "Portuguese man o' war or bluebottle. Its long tentacles cause very painful stings, sometimes with breathing problems. A few deaths are recorded.",
       "de": "Portugiesische Galeere. Ihre langen Tentakel verursachen sehr schmerzhafte Stiche, manchmal mit Atemproblemen. Einige Todesfälle sind dokumentiert."
@@ -212,6 +256,10 @@
     "aphiaId": 203950,
     "inatId": 64495,
     "tier": "red",
+    "short": {
+      "en": "Extreme pain, don't step on",
+      "de": "Extreme Schmerzen, nicht drauftreten"
+    },
     "reason": {
       "en": "Stonefish look like rocks. Stepping on their spines causes extreme pain and can be life-threatening.",
       "de": "Steinfische sehen aus wie Steine. Wer auf ihre Stacheln tritt, hat extreme Schmerzen und kann in Lebensgefahr geraten."
@@ -233,6 +281,10 @@
     "aphiaId": 205212,
     "inatId": 50917,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous spines, don't touch",
+      "de": "Giftige Stacheln, nicht anfassen"
+    },
     "reason": {
       "en": "Crown-of-thorns starfish have venomous spines that can pierce a wetsuit and cause pain, nausea and vomiting.",
       "de": "Nicht anfassen: Dornenkronen haben giftige Stacheln, die sogar Neoprenanzüge durchdringen und Schmerzen, Übelkeit und Erbrechen verursachen."
@@ -250,6 +302,10 @@
     "aphiaId": 125515,
     "inatId": 47619,
     "tier": "yellow",
+    "short": {
+      "en": "Sharp tail blades",
+      "de": "Scharfe Klingen am Schwanz"
+    },
     "reason": {
       "en": "Surgeonfish have sharp blades near the tail that can cut hands when the fish is handled.",
       "de": "Nicht anfassen: Doktorfische haben scharfe Klingen an der Schwanzwurzel, die die Hände verletzen können."
@@ -267,6 +323,10 @@
     "aphiaId": 1517438,
     "inatId": 883878,
     "tier": "yellow",
+    "short": {
+      "en": "Stings if handled or cornered",
+      "de": "Sticht nur, wenn bedrängt"
+    },
     "reason": {
       "en": "Spotted eagle rays carry venomous tail spines. They only sting when handled or cornered.",
       "de": "Gefleckte Adlerrochen tragen giftige Schwanzstacheln. Sie stechen nur, wenn man sie anfasst oder bedrängt."
@@ -288,6 +348,10 @@
     "aphiaId": 266977,
     "inatId": 525649,
     "tier": "yellow",
+    "short": {
+      "en": "Painful sting, rarely serious",
+      "de": "Schmerzhafter Stich, selten ernst"
+    },
     "reason": {
       "en": "Box jellyfish with painful but rarely dangerous stings. Some can cause Irukandji-like symptoms that need medical care.",
       "de": "Würfelquallen mit schmerzhaftem, selten gefährlichem Stich. Manche können Irukandji-ähnliche Beschwerden auslösen, die ärztliche Hilfe brauchen."
@@ -305,6 +369,10 @@
     "aphiaId": 960,
     "inatId": 49522,
     "tier": "yellow",
+    "short": {
+      "en": "Burning bristles, don't touch",
+      "de": "Brennende Borsten, nicht anfassen"
+    },
     "reason": {
       "en": "Fireworms have fine venomous bristles that break off in the skin and burn when touched.",
       "de": "Nicht anfassen: Feuerwürmer haben feine giftige Borsten, die in der Haut abbrechen und brennen."
@@ -322,6 +390,10 @@
     "aphiaId": 123097,
     "inatId": 120867,
     "tier": "yellow",
+    "short": {
+      "en": "Spines break off, wear shoes",
+      "de": "Stacheln brechen ab, Badeschuhe an"
+    },
     "reason": {
       "en": "Sea urchins sit on rocks in shallow water. Their spines break off in the skin when stepped on. Wear water shoes on rocky shores.",
       "de": "Seeigel sitzen im flachen Wasser auf Felsen. Tritt man darauf, brechen die Stacheln in der Haut ab. Auf felsigem Grund Badeschuhe tragen."
@@ -343,6 +415,10 @@
     "aphiaId": 154659,
     "inatId": 69955,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous fin spines",
+      "de": "Giftige Flossenstacheln"
+    },
     "reason": {
       "en": "Sea catfish have venomous fin spines. Stings, often from handling caught fish, hurt like a bee sting or worse.",
       "de": "Meerwelse haben giftige Flossenstacheln. Stiche, oft beim Anfassen gefangener Fische, schmerzen wie ein Bienenstich oder stärker."
@@ -364,6 +440,10 @@
     "aphiaId": 219875,
     "inatId": 123392,
     "tier": "yellow",
+    "short": {
+      "en": "Guards its nest, may attack",
+      "de": "Bewacht Nest, kann angreifen"
+    },
     "reason": {
       "en": "Titan triggerfish guard their nests and may attack divers and snorkelers who come too close.",
       "de": "Riesen-Drückerfische bewachen ihr Nest und können Taucher und Schnorchler angreifen, die zu nahe kommen."
@@ -381,6 +461,10 @@
     "aphiaId": 125450,
     "inatId": 51374,
     "tier": "yellow",
+    "short": {
+      "en": "Some have venomous spines",
+      "de": "Manche mit giftigen Stacheln"
+    },
     "reason": {
       "en": "Some toadfish have venomous spines on the back and gill covers that sting when stepped on or handled.",
       "de": "Manche Froschfische haben giftige Stacheln an Rücken und Kiemendeckel, die beim Drauftreten oder Anfassen stechen."
@@ -402,6 +486,10 @@
     "aphiaId": 125451,
     "inatId": 52461,
     "tier": "yellow",
+    "short": {
+      "en": "Leaping fish with sharp beak",
+      "de": "Springender Fisch, spitzer Schnabel"
+    },
     "reason": {
       "en": "Needlefish can leap out of the water, and their sharp beaks have caused serious injuries.",
       "de": "Hornhechte können aus dem Wasser springen, und ihr spitzer Schnabel hat schon schwere Verletzungen verursacht."
@@ -419,6 +507,10 @@
     "aphiaId": 510518,
     "inatId": 85508,
     "tier": "yellow",
+    "short": {
+      "en": "Spines break off, wear shoes",
+      "de": "Stacheln brechen ab, Badeschuhe an"
+    },
     "reason": {
       "en": "Sea urchins sit on rocks in shallow water. Their spines break off in the skin when stepped on. Wear water shoes on rocky shores.",
       "de": "Seeigel sitzen im flachen Wasser auf Felsen. Tritt man darauf, brechen die Stacheln in der Haut ab. Auf felsigem Grund Badeschuhe tragen."
@@ -440,6 +532,10 @@
     "aphiaId": 105689,
     "inatId": 52301,
     "tier": "yellow",
+    "short": {
+      "en": "Bites recorded, most not fatal",
+      "de": "Bisse bekannt, meist nicht tödlich"
+    },
     "reason": {
       "en": "Requiem sharks such as blacktips and reef sharks have caused recorded bites on people. Most were not fatal.",
       "de": "Requiemhaie wie Schwarzspitzen- und Riffhaie haben dokumentierte Bisse bei Menschen verursacht. Die meisten verliefen nicht tödlich."
@@ -457,6 +553,10 @@
     "aphiaId": 135228,
     "inatId": 245629,
     "tier": "yellow",
+    "short": {
+      "en": "Very painful sting",
+      "de": "Sehr schmerzhafter Stich"
+    },
     "reason": {
       "en": "Small box jellyfish with very painful stings. Some species can cause stronger whole-body symptoms.",
       "de": "Kleine Würfelquallen mit sehr schmerzhaftem Stich. Manche Arten können stärkere Beschwerden im ganzen Körper auslösen."
@@ -478,6 +578,10 @@
     "aphiaId": 105696,
     "inatId": 60452,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous spine, don't handle",
+      "de": "Giftiger Stachel, nicht anfassen"
+    },
     "reason": {
       "en": "Chimaeras have a venomous dorsal spine that can wound when the fish is handled.",
       "de": "Nicht anfassen: Seekatzen haben einen giftigen Rückenstachel, der verletzen kann."
@@ -495,6 +599,10 @@
     "aphiaId": 135261,
     "inatId": 48483,
     "tier": "yellow",
+    "short": {
+      "en": "Stings on contact, painful welts",
+      "de": "Nesselt, schmerzhafte Quaddeln"
+    },
     "reason": {
       "en": "Compass jellyfish and sea nettles sting on contact, causing painful welts and rash.",
       "de": "Kompassquallen und Seenesseln nesseln bei Berührung und verursachen schmerzhafte Quaddeln und Ausschlag."
@@ -516,6 +624,10 @@
     "aphiaId": 14107,
     "inatId": 55743,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous sting, don't pick up",
+      "de": "Giftiger Stich, nicht aufheben"
+    },
     "reason": {
       "en": "All cone snails are venomous and can sting with a harpoon-like tooth when picked up. Leave cone-shaped shells alone.",
       "de": "Alle Kegelschnecken sind giftig und können mit einem harpunenartigen Zahn stechen, wenn man sie aufhebt. Kegelförmige Gehäuse liegen lassen."
@@ -537,6 +649,10 @@
     "aphiaId": 135259,
     "inatId": 154711,
     "tier": "yellow",
+    "short": {
+      "en": "Burning sting on contact",
+      "de": "Nesselt bei Berührung, brennt"
+    },
     "reason": {
       "en": "Lion's mane jellyfish sting on contact. Stings burn, and large stings can cause stronger symptoms.",
       "de": "Haarquallen wie die Feuerqualle nesseln bei Berührung. Stiche brennen, großflächige Stiche können stärkere Beschwerden auslösen."
@@ -558,9 +674,13 @@
     "aphiaId": 105708,
     "inatId": 47271,
     "tier": "yellow",
+    "short": {
+      "en": "Painful tail spine, shuffle feet",
+      "de": "Schmerzhafter Stachel, Füße schieben"
+    },
     "reason": {
       "en": "Stingrays rest in the sand. Stepping on one can cause a painful wound from the tail spine. Shuffle your feet in shallow water.",
-      "de": "Stechrochen liegen im Sand. Wer auf einen tritt, kann eine schmerzhafte Wunde vom Schwanzstachel bekommen. Im Flachwasser die Beim Gehen die Füße über den Sand schieben."
+      "de": "Stechrochen liegen im Sand. Wer auf einen tritt, kann eine schmerzhafte Wunde vom Schwanzstachel bekommen. Im Flachwasser beim Gehen die Füße über den Sand schieben."
     },
     "sources": [
       {
@@ -579,6 +699,10 @@
     "aphiaId": 123163,
     "inatId": 48793,
     "tier": "yellow",
+    "short": {
+      "en": "Brittle spines break in skin",
+      "de": "Spröde Stacheln brechen ab"
+    },
     "reason": {
       "en": "Long-spined sea urchins have sharp, brittle spines that break off in the skin when stepped on or touched.",
       "de": "Diademseeigel haben lange, spröde Stacheln, die beim Drauftreten oder Berühren in der Haut abbrechen."
@@ -604,6 +728,10 @@
     "aphiaId": 160734,
     "inatId": 143236,
     "tier": "yellow",
+    "short": {
+      "en": "Some have stinging spines",
+      "de": "Manche mit giftigen Stacheln"
+    },
     "reason": {
       "en": "Some leather urchins, such as fire urchins, have venomous spines that cause a painful sting.",
       "de": "Nicht anfassen: Manche Lederseeigel wie der Feuerseeigel haben giftige Stacheln, die schmerzhaft stechen."
@@ -621,6 +749,10 @@
     "aphiaId": 105705,
     "inatId": 49968,
     "tier": "yellow",
+    "short": {
+      "en": "Has bitten people, leave alone",
+      "de": "Hat schon gebissen, in Ruhe lassen"
+    },
     "reason": {
       "en": "Nurse sharks have bitten people. Leave them alone, even when they seem calm.",
       "de": "Ammenhaie haben schon Menschen gebissen. In Ruhe lassen, auch wenn sie ruhig wirken."
@@ -638,6 +770,10 @@
     "aphiaId": 105709,
     "inatId": 85801,
     "tier": "yellow",
+    "short": {
+      "en": "Tail spine, don't step on",
+      "de": "Schwanzstachel, nicht drauftreten"
+    },
     "reason": {
       "en": "Butterfly rays rest in shallow sand and can sting with their tail spine when stepped on.",
       "de": "Schmetterlingsrochen liegen im flachen Sand und können mit dem Schwanzstachel stechen, wenn man auf sie tritt."
@@ -659,6 +795,10 @@
     "aphiaId": 148802,
     "inatId": 57818,
     "tier": "yellow",
+    "short": {
+      "en": "Has bitten people, don't handle",
+      "de": "Hat schon gebissen, nicht anfassen"
+    },
     "reason": {
       "en": "Horn sharks such as the Port Jackson shark have bitten people. Don't handle them.",
       "de": "Stierkopfhaie wie der Port-Jackson-Hai haben schon Menschen gebissen. Nicht anfassen."
@@ -676,6 +816,10 @@
     "aphiaId": 105699,
     "inatId": 85823,
     "tier": "yellow",
+    "short": {
+      "en": "Few bites recorded, none fatal",
+      "de": "Einige Bisse, keiner tödlich"
+    },
     "reason": {
       "en": "Cow sharks such as the broadnose sevengill have caused a few recorded bites on people, none of them fatal.",
       "de": "Kammzähnerhaie wie der Siebenkiemerhai haben einige dokumentierte Bisse bei Menschen verursacht, keinen davon tödlich."
@@ -693,6 +837,10 @@
     "aphiaId": 413301,
     "inatId": 492346,
     "tier": "yellow",
+    "short": {
+      "en": "Rare venomous bite, don't handle",
+      "de": "Seltener Giftbiss, nie anfassen"
+    },
     "reason": {
       "en": "Sea snakes have potent venom. Bites are rare but can damage muscles and need hospital care. Never handle them.",
       "de": "Seeschlangen haben starkes Gift. Bisse sind selten, können aber die Muskeln schädigen und gehören ins Krankenhaus. Nie anfassen."
@@ -714,6 +862,10 @@
     "aphiaId": 105702,
     "inatId": 50874,
     "tier": "yellow",
+    "short": {
+      "en": "A few bites recorded",
+      "de": "Vereinzelte Bisse bekannt"
+    },
     "reason": {
       "en": "Mako and porbeagle sharks have caused a few recorded bites on people.",
       "de": "Makohaie und Heringshaie haben vereinzelt dokumentierte Bisse bei Menschen verursacht."
@@ -731,6 +883,10 @@
     "aphiaId": 343612,
     "inatId": 35236,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous, never pick up",
+      "de": "Giftig, nie hochheben"
+    },
     "reason": {
       "en": "Sea kraits are venomous, semi-aquatic snakes that also come onto land. Leave them alone and never pick one up.",
       "de": "Plattschwanz-Seeschlangen sind giftig und kommen auch an Land. In Ruhe lassen und nie hochheben."
@@ -752,6 +908,10 @@
     "aphiaId": 221098,
     "inatId": 255961,
     "tier": "yellow",
+    "short": {
+      "en": "Itchy rash under swimwear",
+      "de": "Juckender Ausschlag unterm Badezeug"
+    },
     "reason": {
       "en": "Tiny larvae of this thimble jellyfish get trapped under swimwear and cause an itchy rash called seabather's eruption.",
       "de": "Winzige Larven dieser Fingerhutqualle setzen sich unter der Badekleidung fest und lösen einen juckenden Ausschlag aus."
@@ -769,6 +929,10 @@
     "aphiaId": 206901,
     "inatId": 89821,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous bite if handled",
+      "de": "Giftbiss beim Anfassen"
+    },
     "reason": {
       "en": "Fangblennies have venomous fangs and can bite when handled.",
       "de": "Nicht anfassen: Säbelzahnschleimfische haben Giftzähne und können beißen."
@@ -786,6 +950,10 @@
     "aphiaId": 205902,
     "inatId": 89967,
     "tier": "yellow",
+    "short": {
+      "en": "Stings on contact, don't touch",
+      "de": "Nesselt, nicht anfassen"
+    },
     "reason": {
       "en": "Fire coral looks like coral but stings on contact, causing burning pain and a rash. Don't touch or kneel on it.",
       "de": "Nicht anfassen: Feuerkorallen sehen aus wie Korallen, nesseln aber bei Berührung und verursachen brennende Schmerzen und Ausschlag."
@@ -807,6 +975,10 @@
     "aphiaId": 125431,
     "inatId": 47313,
     "tier": "yellow",
+    "short": {
+      "en": "Bites if provoked, don't feed",
+      "de": "Beißt, wenn gereizt, nicht füttern"
+    },
     "reason": {
       "en": "Moray eels hide in crevices and can bite if provoked. Don't reach into holes or feed them.",
       "de": "Muränen verstecken sich in Spalten und können beißen, wenn man sie reizt. Nicht in Löcher greifen und nicht füttern."
@@ -824,6 +996,10 @@
     "aphiaId": 105710,
     "inatId": 49298,
     "tier": "yellow",
+    "short": {
+      "en": "Stings if handled or cornered",
+      "de": "Sticht nur, wenn bedrängt"
+    },
     "reason": {
       "en": "Eagle rays carry a venomous tail spine. They only sting when handled or cornered.",
       "de": "Adlerrochen tragen einen giftigen Schwanzstachel. Sie stechen nur, wenn man sie anfasst oder bedrängt."
@@ -845,6 +1021,10 @@
     "aphiaId": 105704,
     "inatId": 85938,
     "tier": "yellow",
+    "short": {
+      "en": "Bites recorded, none fatal",
+      "de": "Bisse bekannt, keiner tödlich"
+    },
     "reason": {
       "en": "Sand tiger sharks have caused recorded bites on people, none of them fatal.",
       "de": "Sandtigerhaie haben dokumentierte Bisse bei Menschen verursacht, keinen davon tödlich."
@@ -862,6 +1042,10 @@
     "aphiaId": 148806,
     "inatId": 63640,
     "tier": "yellow",
+    "short": {
+      "en": "Many recorded bites, don't touch",
+      "de": "Viele Bisse bekannt, nicht anfassen"
+    },
     "reason": {
       "en": "Wobbegongs have caused many recorded bites on people. Don't touch them.",
       "de": "Wobbegongs haben schon oft Menschen gebissen. Nicht anfassen."
@@ -879,6 +1063,10 @@
     "aphiaId": 135305,
     "inatId": 256089,
     "tier": "yellow",
+    "short": {
+      "en": "Burning sting, rash, blisters",
+      "de": "Brennender Stich mit Blasen"
+    },
     "reason": {
       "en": "Mauve stinger, common in the Mediterranean. Stings cause burning pain, rash and blisters.",
       "de": "Leuchtqualle, häufig im Mittelmeer. Ihr Stich verursacht brennende Schmerzen, Ausschlag und Blasen."
@@ -900,6 +1088,10 @@
     "aphiaId": 154425,
     "inatId": 49213,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous spines, don't touch",
+      "de": "Giftige Stacheln, nicht anfassen"
+    },
     "reason": {
       "en": "Eel catfish have venomous fin spines that sting painfully when the fish is touched or stepped on.",
       "de": "Nicht anfassen: Korallenwelse haben giftige Flossenstacheln, die bei Berührung oder Drauftreten schmerzhaft stechen."
@@ -921,6 +1113,10 @@
     "aphiaId": 219884,
     "inatId": 196870,
     "tier": "yellow",
+    "short": {
+      "en": "Guards its nest, keep away",
+      "de": "Verteidigt Nest, Abstand halten"
+    },
     "reason": {
       "en": "Nest-guarding yellowmargin triggerfish are aggressive. Keep your distance from their nests.",
       "de": "Gelbsaum-Drückerfische verteidigen ihr Nest aggressiv. Abstand zum Nest halten."
@@ -938,6 +1134,10 @@
     "aphiaId": 232032,
     "inatId": 748399,
     "tier": "yellow",
+    "short": {
+      "en": "Burning sting and rash",
+      "de": "Brennender Stich, Ausschlag"
+    },
     "reason": {
       "en": "Nomad jellyfish in the eastern Mediterranean. Stings cause burning pain, rash and sometimes fever or delayed skin reactions.",
       "de": "Nomadenqualle im östlichen Mittelmeer. Stiche verursachen brennende Schmerzen, Ausschlag und manchmal Fieber oder verzögerte Hautreaktionen."
@@ -955,6 +1155,10 @@
     "aphiaId": 151427,
     "inatId": 86057,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous spines, don't handle",
+      "de": "Giftige Stacheln, nicht anfassen"
+    },
     "reason": {
       "en": "Scats have venomous fin spines. Avoid handling them.",
       "de": "Nicht anfassen: Argusfische haben giftige Flossenstacheln."
@@ -972,6 +1176,10 @@
     "aphiaId": 125595,
     "inatId": 47285,
     "tier": "yellow",
+    "short": {
+      "en": "Painful venomous fin spines",
+      "de": "Schmerzhafte Giftstacheln"
+    },
     "reason": {
       "en": "Scorpionfish and lionfish have venomous fin spines that sting painfully when touched or stepped on.",
       "de": "Nicht anfassen: Drachenköpfe und Rotfeuerfische haben giftige Flossenstacheln, die bei Berührung oder Drauftreten schmerzhaft stechen."
@@ -993,6 +1201,10 @@
     "aphiaId": 125562,
     "inatId": 84096,
     "tier": "yellow",
+    "short": {
+      "en": "Very painful fin spines",
+      "de": "Sehr schmerzhafte Flossenstacheln"
+    },
     "reason": {
       "en": "Rabbitfish have venomous fin spines. A wound from them can be very painful.",
       "de": "Nicht anfassen: Kaninchenfische haben giftige Flossenstacheln. Eine Verletzung kann sehr schmerzhaft sein."
@@ -1010,6 +1222,10 @@
     "aphiaId": 126084,
     "inatId": 47263,
     "tier": "yellow",
+    "short": {
+      "en": "Rarely bites, avoid shiny things",
+      "de": "Schnappt selten nach Glänzendem"
+    },
     "reason": {
       "en": "Barracudas rarely attack, but may strike at shiny objects or speared fish and cause deep cuts.",
       "de": "Barrakudas greifen selten an, können aber nach glänzenden Gegenständen oder harpunierten Fischen schnappen und tiefe Schnittwunden verursachen."
@@ -1027,6 +1243,10 @@
     "aphiaId": 105694,
     "inatId": 48068,
     "tier": "yellow",
+    "short": {
+      "en": "Few bites recorded, none fatal",
+      "de": "Wenige Bisse, keiner tödlich"
+    },
     "reason": {
       "en": "Hammerhead sharks have caused a small number of recorded bites on people, none of them fatal.",
       "de": "Hammerhaie haben einige dokumentierte Bisse bei Menschen verursacht, keinen davon tödlich."
@@ -1044,6 +1264,10 @@
     "aphiaId": 105717,
     "inatId": 86077,
     "tier": "yellow",
+    "short": {
+      "en": "Has bitten people, don't touch",
+      "de": "Hat schon gebissen, nicht anfassen"
+    },
     "reason": {
       "en": "Angel sharks have bitten people. Don't touch them.",
       "de": "Engelhaie haben schon Menschen gebissen. Nicht anfassen."
@@ -1061,6 +1285,10 @@
     "aphiaId": 154251,
     "inatId": 64494,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous spines, don't step on",
+      "de": "Giftige Stacheln, nicht drauftreten"
+    },
     "reason": {
       "en": "Stonefishes and their relatives have venomous fin spines. Stepping on or handling them causes painful stings.",
       "de": "Steinfische und ihre Verwandten haben giftige Flossenstacheln. Wer drauftritt oder sie anfasst, wird schmerzhaft gestochen."
@@ -1082,6 +1310,10 @@
     "aphiaId": 154250,
     "inatId": null,
     "tier": "yellow",
+    "short": {
+      "en": "Very painful spines, don't touch",
+      "de": "Giftstacheln, nicht anfassen"
+    },
     "reason": {
       "en": "Waspfishes have venomous spines on the head and fins. Wounds are very painful. Don't touch them.",
       "de": "Nicht anfassen: Diese bodenlebenden Fische haben giftige Stacheln an Kopf und Flossen. Verletzungen sind sehr schmerzhaft."
@@ -1099,6 +1331,10 @@
     "aphiaId": 105718,
     "inatId": 51326,
     "tier": "yellow",
+    "short": {
+      "en": "Strong electric shock if touched",
+      "de": "Starker Stromschlag bei Berührung"
+    },
     "reason": {
       "en": "Torpedo rays can give a strong electric shock when touched, enough to stun a person.",
       "de": "Nicht anfassen: Zitterrochen können einen starken Stromschlag abgeben, der einen Menschen betäuben kann."
@@ -1120,6 +1356,10 @@
     "aphiaId": 123391,
     "inatId": 195832,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous pincers, don't touch",
+      "de": "Giftige Greifzangen, nicht anfassen"
+    },
     "reason": {
       "en": "Flower urchins have tiny venomous pincers that can cause severe pain and numbness when touched.",
       "de": "Nicht anfassen: Blumenseeigel haben winzige giftige Greifzangen, die starke Schmerzen und Taubheit auslösen können."
@@ -1141,6 +1381,10 @@
     "aphiaId": 125570,
     "inatId": 86107,
     "tier": "yellow",
+    "short": {
+      "en": "Hides in sand, venomous spines",
+      "de": "Im Sand vergraben, Giftstacheln"
+    },
     "reason": {
       "en": "Weevers lie buried in sand. Stepping on their venomous spines causes intense pain.",
       "de": "Petermännchen liegen im Sand vergraben. Wer auf ihre Giftstacheln tritt, hat starke Schmerzen."
@@ -1158,6 +1402,10 @@
     "aphiaId": 125573,
     "inatId": 86126,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous gill spines",
+      "de": "Giftige Stacheln am Kiemendeckel"
+    },
     "reason": {
       "en": "Stargazers have venomous spines on their gill covers that can sting when the fish is handled or stepped on.",
       "de": "Sterngucker haben giftige Stacheln am Kiemendeckel, die beim Anfassen oder Drauftreten stechen können."
@@ -1175,6 +1423,10 @@
     "aphiaId": 148830,
     "inatId": 49200,
     "tier": "yellow",
+    "short": {
+      "en": "Venomous tail spine",
+      "de": "Giftiger Schwanzstachel"
+    },
     "reason": {
       "en": "Stingarees have a venomous tail spine and sting when stepped on or handled.",
       "de": "Nicht anfassen: Diese kleinen Stechrochen haben einen giftigen Schwanzstachel und stechen, wenn man auf sie tritt oder sie berührt."
@@ -1196,6 +1448,10 @@
     "aphiaId": 397229,
     "inatId": 86128,
     "tier": "yellow",
+    "short": {
+      "en": "Tail spine, shuffle your feet",
+      "de": "Stachel, Füße durch Sand schieben"
+    },
     "reason": {
       "en": "Round stingrays rest in shallow sand and sting with their tail spine when stepped on. Shuffle your feet.",
       "de": "Diese Stechrochen liegen im flachen Sand und stechen mit dem Schwanzstachel, wenn man auf sie tritt. Beim Gehen die Füße über den Sand schieben."

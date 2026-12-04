@@ -1,1 +1,1 @@
-Auf Korfu siehst du am häufigsten Meerbrassen, bunte Lippfische und kleine dunkle Mönchsfische. Auch Kaninchenfische wie der Braune Kaninchenfisch sind oft zu sehen, also nur gucken und nicht anfassen, denn ihre Flossenstacheln können stechen.
+Auf Korfu siehst du am häufigsten Meerbrassen, bunte Lippfische und kleine dunkle Mönchsfische.

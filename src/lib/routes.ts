@@ -1,4 +1,4 @@
-import { hubCodes, spots } from "./data.ts";
+import { familySlugs, hubCodes, snapshotOf, spots } from "./data.ts";
 import { countries } from "./countries.ts";
 import type { Lang } from "./i18n.ts";
 
@@ -13,4 +13,15 @@ export function slugPaths(lang: Lang) {
       props: { spot: undefined, code },
     })),
   ];
+}
+
+export function familyRoutes(lang: Lang) {
+  return spots.flatMap((spot) => {
+    const snapshot = snapshotOf(spot);
+    const slugs = familySlugs(snapshot, lang);
+    return snapshot.families.map((family) => ({
+      params: { slug: spot.slug[lang], family: slugs.get(family.aphiaId)! },
+      props: { spot, family },
+    }));
+  });
 }

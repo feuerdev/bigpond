@@ -1,1 +1,1 @@
-Rund um Bodrum tummeln sich Meerbrassen, Meerpfauen und Europäische Papageifische. Auch Kaninchenfische leben hier, und weil ihre Flossenstacheln schmerzhaft stechen können, lässt du sie am besten einfach vorbeiziehen.
+Rund um Bodrum erlebst du ein Gewimmel aus Meerbrassen, Meerpfauen und Europäischen Papageifischen.

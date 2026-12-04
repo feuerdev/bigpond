@@ -1,1 +1,1 @@
-Off Tenerife, short-finned pilot whales are a highlight, while European parrotfish and spotted sea hares live closer to shore. Portuguese man o' wars are recorded quite often, so never touch a blue float in the water or on the sand.
+Off Tenerife you might see short-finned pilot whales, then European parrotfish and spotted sea hares closer to shore.
