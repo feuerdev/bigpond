@@ -30,6 +30,7 @@ export type MapPin = {
 export type LiveDanger = Pick<DangerEntry, "aphiaId" | "inatId" | "tier" | "short">;
 export type FamilyNames = Record<string, { en?: string; de?: string }>;
 
+const shownFamilies = 12;
 const chip = "rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-muted";
 const heading = "font-display text-[1.75rem] leading-tight font-extrabold focus:outline-none";
 
@@ -200,8 +201,8 @@ export function LiveResults({
   }
   const families = groupByFamily(species);
   const labels = abundances(families, (f) => f.count);
-  const common = families.filter((f) => labels.get(f) === "common");
-  const others = families.filter((f) => labels.get(f) !== "common");
+  const common = families.filter((f) => labels.get(f) === "common").slice(0, shownFamilies);
+  const others = families.filter((f) => !common.includes(f));
   const tierOf = (family: LiveFamily): Tier | undefined => {
     const tiers = flagged.filter((f) => family.species.includes(f.species)).map((f) => f.tier);
     return tiers.includes("red") ? "red" : tiers.includes("yellow") ? "yellow" : undefined;
