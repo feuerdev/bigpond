@@ -10,7 +10,12 @@ import {
 } from "./snapshot.ts";
 import type { WormsTaxon } from "./worms.ts";
 
-export type SpeciesObservation = { inatId: number; name: string; observedOn: string | null };
+export type SpeciesObservation = {
+  inatId: number;
+  name: string;
+  observedOn: string | null;
+  userId: number | null;
+};
 
 export type DeriveInput = {
   spot: string;
@@ -91,6 +96,8 @@ export function derive({
   dangerList,
 }: DeriveInput): Snapshot {
   const species = new Map<number, SpeciesEntry & { family: { id: number; name: string } }>();
+  const observers = new Map<number, Set<number>>();
+  const inObis = new Set(obisTaxa.map((t) => t.acceptedNameUsageID ?? t.taxonID));
 
   for (const observation of observations) {
     const taxon = worms.get(observation.name);
@@ -109,6 +116,8 @@ export function derive({
         },
         observations: 0,
         months: Array<number>(12).fill(0),
+        observers: 0,
+        inObis: inObis.has(taxon.aphiaId),
         photo: openPhoto(en?.taxon_photos),
         danger: dangerFor(
           taxon.lineage.map((node) => node.id),
@@ -121,6 +130,14 @@ export function derive({
     entry.observations++;
     const month = Number(observation.observedOn?.slice(5, 7));
     if (month >= 1 && month <= 12) entry.months[month - 1]!++;
+    const year = Number(observation.observedOn?.slice(0, 4));
+    if (year > (entry.lastSeen ?? 0)) entry.lastSeen = year;
+    if (observation.userId !== null) {
+      const seenBy = observers.get(taxon.aphiaId) ?? new Set<number>();
+      seenBy.add(observation.userId);
+      observers.set(taxon.aphiaId, seenBy);
+      entry.observers = seenBy.size;
+    }
   }
 
   const families = new Map<number, FamilyEntry>();

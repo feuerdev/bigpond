@@ -46,11 +46,12 @@ const enTaxa = new Map<number, Taxon>([
   ],
 ]);
 
-const observe = (inatId: number, name: string, observedOn: string | null = "2024-07-14") => ({
-  inatId,
-  name,
-  observedOn,
-});
+const observe = (
+  inatId: number,
+  name: string,
+  observedOn: string | null = "2024-07-14",
+  userId: number | null = 1,
+) => ({ inatId, name, observedOn, userId });
 
 const dangerList: DangerEntry[] = [
   {
@@ -140,6 +141,27 @@ describe("derive", () => {
 
   it("passes the gate only with at least 50 marine species", () => {
     expect(derive(input([observe(10, "Coris julis")])).passesGate).toBe(false);
+  });
+});
+
+describe("evidence", () => {
+  it("counts distinct observers, the last year seen and OBIS records", () => {
+    const [wrasseFamily] = derive(
+      input(
+        [
+          observe(10, "Coris julis", "2019-05-01", 7),
+          observe(10, "Coris julis", "2024-06-01", 7),
+          observe(10, "Coris julis", "2021-06-01", 8),
+          observe(11, "Thalassoma pavo", "2023-01-01", 9),
+        ],
+        [obisSpecies(126963, "Coris julis", wrasses.id)],
+      ),
+    ).families;
+
+    expect(wrasseFamily!.species.map((s) => [s.name, s.observers, s.lastSeen, s.inObis])).toEqual([
+      ["Coris julis", 2, 2024, true],
+      ["Thalassoma pavo", 1, 2023, false],
+    ]);
   });
 });
 

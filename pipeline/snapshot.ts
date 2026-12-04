@@ -10,6 +10,9 @@ export type SpeciesEntry = {
   common: Localized;
   observations: number;
   months: number[];
+  observers: number;
+  lastSeen?: number;
+  inObis: boolean;
   photo?: Photo;
   danger?: Danger;
 };
