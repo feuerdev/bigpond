@@ -64,6 +64,11 @@ export const ui = {
       "These animals can sting, cut or bite when touched or stepped on. None of them go after people. Just leave them alone and watch your step.",
     mostlySeen: (months: string) => `Mostly seen ${months}`,
     recordedByScientists: "Recorded by scientists, rarely photographed",
+    rareRecords: "Rare records",
+    rareRecord: (count: number, year?: number) =>
+      count === 1
+        ? `seen once${year ? ` in ${year}` : ""}`
+        : `seen ${count} times by one person${year ? `, last in ${year}` : ""}`,
     familiesHeading: "Who you might meet",
     familiesSub: (inName: string) => `The most spotted families ${inName}.`,
     speciesCount: (count: number) => `${count} species`,
@@ -137,6 +142,11 @@ export const ui = {
       "Diese Tiere können stechen, schneiden oder beißen, wenn man sie berührt oder auf sie tritt. Keines greift Menschen an. Lass sie einfach in Ruhe und achte darauf, wohin du trittst.",
     mostlySeen: (months: string) => `Meist gesehen: ${months}`,
     recordedByScientists: "Von Forschenden nachgewiesen, selten fotografiert",
+    rareRecords: "Seltene Funde",
+    rareRecord: (count: number, year?: number) =>
+      count === 1
+        ? `einmal gesehen${year ? `, ${year}` : ""}`
+        : `${count}-mal von einer Person gesehen${year ? `, zuletzt ${year}` : ""}`,
     familiesHeading: "Wen du treffen kannst",
     familiesSub: (inName: string) => `Die am häufigsten gesichteten Familien ${inName}.`,
     speciesCount: (count: number) => `${count} ${count === 1 ? "Art" : "Arten"}`,
