@@ -1,0 +1,19 @@
+---
+type Props = { to: string };
+const { to } = Astro.props;
+const canonical = new URL(to, Astro.site).href;
+---
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Big Pond</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <a href={to}>{to}</a>
+  </body>
+</html>

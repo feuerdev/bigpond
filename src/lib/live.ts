@@ -1,5 +1,6 @@
 import type { DangerEntry, Tier } from "../../pipeline/danger.ts";
 import type { Photo } from "../../pipeline/inat.ts";
+import type { Kind } from "../../pipeline/kinds.ts";
 
 export type LiveSpecies = {
   inatId: number;
@@ -9,9 +10,10 @@ export type LiveSpecies = {
   ancestorIds: number[];
   photo?: Photo;
   family?: string;
+  kind?: Kind;
 };
 
-export type LiveFamily = { name: string; count: number; species: LiveSpecies[] };
+export type LiveFamily = { name: string; kind: Kind; count: number; species: LiveSpecies[] };
 
 const openLicenses = new Set(["cc0", "cc-by", "cc-by-sa", "pd"]);
 
@@ -46,7 +48,12 @@ export function groupByFamily(species: LiveSpecies[]): LiveFamily[] {
   const families = new Map<string, LiveFamily>();
   for (const s of species) {
     if (!s.family) continue;
-    const family = families.get(s.family) ?? { name: s.family, count: 0, species: [] };
+    const family = families.get(s.family) ?? {
+      name: s.family,
+      kind: s.kind ?? "other",
+      count: 0,
+      species: [],
+    };
     family.count += s.count;
     family.species.push(s);
     families.set(s.family, family);

@@ -40,14 +40,14 @@ const yellowGroups = [...Map.groupBy(yellow, (a) => a.entry.aphiaId).values()].s
   (a, b) => total(b) - total(a),
 );
 
-const labels = abundances(snapshot.families);
+const labels = abundances(snapshot.families, (f) => f.observations);
 const families = snapshot.families.map((family) => ({ family, photo: familyPhoto(family) }));
 const shownFamilies = 12;
-const common = families.filter(({ family }) => labels.get(family.aphiaId) === "common");
+const common = families.filter(({ family }) => labels.get(family) === "common");
 const shown = common.slice(0, shownFamilies);
 const moreCommon = common.slice(shownFamilies);
-const sometimes = families.filter(({ family }) => labels.get(family.aphiaId) === "sometimes");
-const rarely = families.filter(({ family }) => labels.get(family.aphiaId) === "rare");
+const sometimes = families.filter(({ family }) => labels.get(family) === "sometimes");
+const rarely = families.filter(({ family }) => labels.get(family) === "rare");
 
 const kindOfFamily = new Map(snapshot.families.map((f) => [f.aphiaId, f.kind]));
 const photoOfFamily = new Map(families.map(({ family, photo }) => [family.aphiaId, photo]));

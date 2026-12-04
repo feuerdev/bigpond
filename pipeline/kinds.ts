@@ -22,10 +22,16 @@ export type Kind = (typeof kinds)[number];
 
 const kindByTaxon: Record<string, Kind> = {
   Actinopterygii: "fish",
+  Teleostei: "fish",
   Holocephali: "fish",
   Myxini: "fish",
+  Elasmobranchii: "shark",
   Selachii: "shark",
   Batoidea: "ray",
+  Myliobatiformes: "ray",
+  Rajiformes: "ray",
+  Torpediniformes: "ray",
+  Rhinopristiformes: "ray",
   Scyphozoa: "jellyfish",
   Cubozoa: "jellyfish",
   Hydrozoa: "jellyfish",

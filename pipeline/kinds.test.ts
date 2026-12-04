@@ -15,6 +15,12 @@ describe("kindOf", () => {
     expect(kindOf(lineage("Animalia", "Cnidaria", "Medusozoa", "Cubozoa"))).toBe("jellyfish");
   });
 
+  it("reads the flat phylum, class and order of a WoRMS record", () => {
+    expect(kindOf(lineage("Chordata", "Teleostei", "Spariformes"))).toBe("fish");
+    expect(kindOf(lineage("Chordata", "Elasmobranchii", "Myliobatiformes"))).toBe("ray");
+    expect(kindOf(lineage("Chordata", "Elasmobranchii", "Carcharhiniformes"))).toBe("shark");
+  });
+
   it("falls back to other", () => {
     expect(kindOf(lineage("Animalia", "Porifera", "Demospongiae"))).toBe("other");
   });

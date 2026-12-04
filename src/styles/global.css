@@ -47,3 +47,52 @@
     @apply outline-3 outline-offset-2 outline-sea-deep;
   }
 }
+
+@keyframes fish-swim {
+  0% {
+    transform: translateX(5.5rem) scaleX(1);
+  }
+  48% {
+    transform: translateX(0.5rem) scaleX(1);
+  }
+  50% {
+    transform: translateX(0.5rem) scaleX(-1);
+  }
+  98% {
+    transform: translateX(5.5rem) scaleX(-1);
+  }
+  100% {
+    transform: translateX(5.5rem) scaleX(1);
+  }
+}
+
+@utility fish-swim {
+  animation: fish-swim 2.4s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    transform: translateX(3rem);
+  }
+}
+
+@layer components {
+  .map-pin {
+    @apply size-11 cursor-pointer rounded-full border-3 border-white bg-sea-light bg-cover bg-center shadow-[0_2px_6px_rgba(29,43,79,0.35)];
+  }
+
+  .map-pin[data-red]::after {
+    @apply absolute -top-1 -right-1 size-4 rounded-full border-2 border-white bg-coral content-[''];
+  }
+
+  .map-pin[data-selected] {
+    @apply size-14 border-sun;
+  }
+
+  .maplibregl-ctrl-top-right {
+    @apply max-lg:top-16;
+  }
+
+  .maplibregl-ctrl-bottom-right {
+    @apply max-lg:hidden;
+  }
+}

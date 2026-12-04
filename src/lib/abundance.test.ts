@@ -13,8 +13,9 @@ const family = (aphiaId: number, observations: number): FamilyEntry => ({
 
 describe("abundances", () => {
   it("labels families by their cumulative share of photos", () => {
-    const result = abundances([family(4, 3), family(1, 70), family(3, 12), family(2, 15)]);
-    expect(Object.fromEntries(result)).toEqual({
+    const families = [family(4, 3), family(1, 70), family(3, 12), family(2, 15)];
+    const result = abundances(families, (f) => f.observations);
+    expect(Object.fromEntries([...result].map(([f, label]) => [f.aphiaId, label]))).toEqual({
       1: "common",
       2: "common",
       3: "sometimes",

@@ -1,5 +1,6 @@
 ---
-import MapPage from "../../components/MapPage.astro";
+import Redirect from "../../components/Redirect.astro";
+import { pages } from "../../lib/i18n.ts";
 ---
 
-<MapPage lang="en" />
+<Redirect to={pages.home.en} />
