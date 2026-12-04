@@ -8,6 +8,7 @@ Shows beachgoers which sea animals live at a coast and which ones to watch out f
 - `pipeline/`: the refresh script and its parts. It lists the animal species iNaturalist has around each spot (birds, insects, arachnids and amphibians left out), keeps the ones WoRMS marks as marine, fetches their sightings inside the spot's area, groups them by WoRMS family and adds common names and openly licensed photos.
 - `content/danger.json`: the curated danger list. Each entry rates a WoRMS taxon yellow ("look, don't touch") or red (can kill or seriously injure a swimmer) and covers every species below it. The most specific entry wins. Every entry needs a short line for cards (at most 36 characters) and a full reason, both in English and German, and at least one source that supports it. Red is only for animals that can kill or seriously injure a swimmer.
 - `data/snapshots/`: one generated JSON file per spot. Never edit these by hand.
+- `data/species.json`: the generated list of sea animals: every iNaturalist species checked against WoRMS, with the WoRMS tree of the marine ones and iNaturalist's English and German family names. The place refresh and the live map both use it to decide what counts as a sea animal. The site serves a slim version at `/species.json`. Never edit it by hand.
 - `content/intros/<spot>.<lang>.md`: the one-sentence intro under each spot title.
 - `content/photos.json`: hand-picked photos for dangerous species, keyed by WoRMS id, in the snapshot photo format. Only CC0, CC BY, CC BY-SA or public domain.
 - `content/excluded.json`: reviewed wrong records, each with the spot, the WoRMS id, a reason and a link. The site removes them from that spot's data.
@@ -17,11 +18,12 @@ Shows beachgoers which sea animals live at a coast and which ones to watch out f
 ## Data refresh
 
 ```sh
+pnpm species            # rebuild the sea animal list worldwide (once a year, takes hours)
 pnpm refresh            # all spots
 pnpm refresh crete      # one spot
 ```
 
-The refresh applies the danger list, so run it again after changing `content/danger.json`. OBIS only contributes species that are on the danger list and that nobody photographed on iNaturalist.
+The refresh checks species missing from `data/species.json` against WoRMS and adds them, so the list and the spots stay in step. It applies the danger list, so run it again after changing `content/danger.json`. OBIS only contributes species that are on the danger list and that nobody photographed on iNaturalist.
 
 A refresh is manual and takes a few minutes per spot, because iNaturalist allows about one request per second. Taxonomy lookups are cached in `.cache/`. Species lists, sightings and the OBIS checklist are fetched fresh every time. Review the snapshot diff before committing it.
 

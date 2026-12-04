@@ -6,7 +6,6 @@ import {
   commonName,
   countryCodes,
   countryOf,
-  familyName,
   familyPhoto,
   flaggedAnimals,
   hubCodes,
@@ -65,11 +64,9 @@ const dangerList = dangerJson.map(({ aphiaId, inatId, tier, short }) => ({
   tier: tier as "yellow" | "red",
   short,
 }));
-const familyNames: Record<string, { en?: string; de?: string }> = {};
 const familyPhotos: Record<string, Photo> = {};
 for (const spot of spots) {
   for (const family of snapshotOf(spot).families) {
-    familyNames[family.name] ??= { en: familyName(family, "en"), de: familyName(family, "de") };
     const photo = familyPhoto(family);
     if (photo) familyPhotos[family.name] ??= photo;
   }
@@ -92,7 +89,6 @@ const byCountry = countryCodes
       lang={lang}
       pins={pins}
       dangerList={dangerList}
-      familyNames={familyNames}
       familyPhotos={familyPhotos}
     />
   </section>

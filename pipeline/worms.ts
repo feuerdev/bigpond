@@ -8,6 +8,7 @@ export type AphiaRecord = {
   status: string;
   rank: string;
   valid_AphiaID: number | null;
+  parentNameUsageID: number | null;
   kingdom: string | null;
   isMarine: number | null;
   match_type?: string;
@@ -61,17 +62,4 @@ export async function fetchLineage(getJson: GetJson, aphiaId: number): Promise<L
     node = node.child;
   }
   return lineage;
-}
-
-export async function resolveTaxon(getJson: GetJson, record: AphiaRecord): Promise<WormsTaxon> {
-  const valid =
-    record.valid_AphiaID && record.valid_AphiaID !== record.AphiaID
-      ? await fetchRecord(getJson, record.valid_AphiaID)
-      : record;
-  return {
-    aphiaId: valid.AphiaID,
-    name: valid.scientificname,
-    isMarine: valid.isMarine === 1,
-    lineage: await fetchLineage(getJson, valid.AphiaID),
-  };
 }

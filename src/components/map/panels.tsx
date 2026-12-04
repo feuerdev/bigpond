@@ -11,6 +11,7 @@ import {
   type LiveSpecies,
 } from "../../lib/live.ts";
 import { radiusKm } from "../../lib/liveApi.ts";
+import type { Classified } from "../../lib/speciesIndex.ts";
 import { Chevron, Thumb, TierBadge, TierIcon } from "./ui.tsx";
 
 export type MapPin = {
@@ -28,7 +29,6 @@ export type MapPin = {
   sightings: number;
 };
 export type LiveDanger = Pick<DangerEntry, "aphiaId" | "inatId" | "tier" | "short">;
-export type FamilyNames = Record<string, { en?: string; de?: string }>;
 
 const shownFamilies = 12;
 const chip = "rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-muted";
@@ -168,11 +168,21 @@ export function flagSpecies(
 
 const speciesName = (s: LiveSpecies) => s.common ?? s.name;
 
+function classify(species: LiveSpecies[], classes: Map<number, Classified>): LiveSpecies[] {
+  return species.flatMap((s) => {
+    const family = classes.get(s.inatId);
+    return family ? [{ ...s, family: family.name, kind: family.kind }] : [];
+  });
+}
+
 export function LiveResults({
   place,
   species,
   flagged,
   lang,
+  classes,
+  slow,
+  onRetry,
   familyName,
   familyPhoto,
   onFamily,
@@ -181,6 +191,9 @@ export function LiveResults({
   species: LiveSpecies[];
   flagged: Flagged[];
   lang: Lang;
+  classes?: Map<number, Classified>;
+  slow: boolean;
+  onRetry: () => void;
   familyName: (family: string) => string;
   familyPhoto: (family: LiveFamily) => Photo | undefined;
   onFamily: (family: LiveFamily) => void;
@@ -191,7 +204,8 @@ export function LiveResults({
       {place ? t.mapNear(place) : t.mapPicked}
     </h2>
   );
-  if (species.length === 0) {
+  const marine = classes && classify(species, classes);
+  if (marine?.length === 0 && flagged.length === 0) {
     return (
       <div>
         {title}
@@ -199,7 +213,7 @@ export function LiveResults({
       </div>
     );
   }
-  const families = groupByFamily(species);
+  const families = groupByFamily(marine ?? []);
   const labels = abundances(families, (f) => f.count);
   const common = families.filter((f) => labels.get(f) === "common").slice(0, shownFamilies);
   const others = families.filter((f) => !common.includes(f));
@@ -241,7 +255,7 @@ export function LiveResults({
   return (
     <div>
       {title}
-      <p className="mt-1 text-sm text-muted">{t.mapSummary(species.length, radiusKm)}</p>
+      {marine && <p className="mt-1 text-sm text-muted">{t.mapSummary(marine.length, radiusKm)}</p>}
       <RedVerdict
         red={red.map((f) => ({ name: speciesName(f.species), short: f.short }))}
         lang={lang}
@@ -266,9 +280,24 @@ export function LiveResults({
         {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
       </p>
       <h3 className="mt-5 font-display text-2xl font-extrabold">{t.familiesHeading}</h3>
-      <p className="font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
-        {t.abundance.common}
-      </p>
+      {marine && (
+        <p className="font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
+          {t.abundance.common}
+        </p>
+      )}
+      {!marine &&
+        (slow ? (
+          <p role="status" className="mt-2 flex flex-wrap items-center gap-2 text-muted">
+            {t.notChecked}
+            <button type="button" onClick={onRetry} className="font-bold text-sea-deep underline">
+              {t.retry}
+            </button>
+          </p>
+        ) : (
+          <p role="status" className="mt-2 animate-pulse text-muted">
+            {t.findingFamilies}
+          </p>
+        ))}
       <ul className="mt-2 grid gap-2">{common.map(row)}</ul>
       {others.length > 0 && (
         <details className="group mt-3">

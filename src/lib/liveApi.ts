@@ -1,7 +1,7 @@
 import type { Lang } from "./i18n.ts";
 import { landGroups } from "../../pipeline/inat.ts";
-import { kindOf, type Kind } from "../../pipeline/kinds.ts";
 import { openDefaultPhoto, type LiveSpecies } from "./live.ts";
+import { classifier, type Classified, type SpeciesIndex } from "./speciesIndex.ts";
 
 export const radiusKm = 25;
 
@@ -19,18 +19,12 @@ type SpeciesCountsResponse = {
   }[];
 };
 
-type AphiaRecord = {
-  scientificname: string;
-  isMarine: number | null;
-  phylum: string | null;
-  class: string | null;
-  order: string | null;
-  family: string | null;
-  kingdom: string | null;
-  match_type: string;
-};
-
-export async function fetchNearby(lat: number, lng: number, lang: Lang): Promise<LiveSpecies[]> {
+export async function fetchNearby(
+  lat: number,
+  lng: number,
+  lang: Lang,
+  signal: AbortSignal,
+): Promise<LiveSpecies[]> {
   const params = new URLSearchParams({
     lat: String(lat),
     lng: String(lng),
@@ -44,10 +38,11 @@ export async function fetchNearby(lat: number, lng: number, lang: Lang): Promise
   });
   const response = await fetch(
     `https://api.inaturalist.org/v1/observations/species_counts?${params}`,
+    { signal },
   );
   if (!response.ok) throw new Error(`iNaturalist ${response.status}`);
   const body = (await response.json()) as SpeciesCountsResponse;
-  const species = body.results.map(({ count, taxon }) => ({
+  return body.results.map(({ count, taxon }) => ({
     inatId: taxon.id,
     name: taxon.name,
     common: taxon.preferred_common_name,
@@ -55,45 +50,22 @@ export async function fetchNearby(lat: number, lng: number, lang: Lang): Promise
     ancestorIds: taxon.ancestor_ids,
     photo: openDefaultPhoto(taxon.default_photo),
   }));
-  const marine = await marineFamilies(species.map((s) => s.name));
-  return species.flatMap((s) => {
-    const match = marine.get(s.name);
-    return match ? [{ ...s, ...match }] : [];
-  });
 }
 
-async function marineFamilies(
-  names: string[],
-): Promise<Map<string, { family: string; kind: Kind }>> {
-  const batches = Array.from({ length: Math.ceil(names.length / 50) }, (_, i) =>
-    names.slice(i * 50, i * 50 + 50),
-  );
-  const results = await Promise.all(
-    batches.map(async (batch) => {
-      const params = new URLSearchParams(batch.map((name) => ["scientificnames[]", name]));
-      params.set("marine_only", "true");
-      const response = await fetch(
-        `https://www.marinespecies.org/rest/AphiaRecordsByMatchNames?${params}`,
-      );
-      if (response.status === 204) return batch.map(() => [] as AphiaRecord[]);
-      if (!response.ok) throw new Error(`WoRMS ${response.status}`);
-      return (await response.json()) as AphiaRecord[][];
-    }),
-  );
-  const families = new Map<string, { family: string; kind: Kind }>();
-  results.flat().forEach((matches, index) => {
-    const record = matches.find(
-      (m) => m.kingdom === "Animalia" && m.match_type === "exact" && m.isMarine === 1 && m.family,
-    );
-    if (!record) return;
-    const lineage = [record.phylum, record.class, record.order].map((name) => ({
-      id: 0,
-      rank: "",
-      name: name ?? "",
-    }));
-    families.set(names[index]!, { family: record.family!, kind: kindOf(lineage) });
-  });
-  return families;
+let speciesIndex: Promise<Map<number, Classified>> | undefined;
+
+export function loadSpeciesIndex(): Promise<Map<number, Classified>> {
+  speciesIndex ??= fetch("/species.json")
+    .then((response) => {
+      if (!response.ok) throw new Error(`species.json ${response.status}`);
+      return response.json() as Promise<SpeciesIndex>;
+    })
+    .then(classifier)
+    .catch((error: unknown) => {
+      speciesIndex = undefined;
+      throw error;
+    });
+  return speciesIndex;
 }
 
 export type Place = { name: string; detail: string; lat: number; lng: number };
