@@ -10,7 +10,10 @@ export function abundances<T>(items: T[], count: (item: T) => number): Map<T, Ab
   let before = 0;
   for (const item of sorted) {
     const share = before / total;
-    result.set(item, share < commonShare ? "common" : share < sometimesShare ? "sometimes" : "rare");
+    result.set(
+      item,
+      share < commonShare ? "common" : share < sometimesShare ? "sometimes" : "rare",
+    );
     before += count(item);
   }
   return result;

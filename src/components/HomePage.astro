@@ -1,15 +1,80 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { countryCodes, hubCodes, spots } from "../lib/data.ts";
+import dangerJson from "../../content/danger.json" with { type: "json" };
+import type { Photo } from "../../pipeline/inat.ts";
+import {
+  commonName,
+  countryCodes,
+  countryOf,
+  familyName,
+  familyPhoto,
+  flaggedAnimals,
+  hubCodes,
+  snapshotOf,
+  speciesPhoto,
+  spots,
+} from "../lib/data.ts";
 import { countries } from "../lib/countries.ts";
 import { pages, ui, type Lang } from "../lib/i18n.ts";
-import { countryPath } from "../lib/paths.ts";
+import { countryPath, spotPath } from "../lib/paths.ts";
+import MapHome from "./map/MapHome.tsx";
+import type { MapPin } from "./map/panels.tsx";
 import SpotCard from "./SpotCard.astro";
-import Wave from "./Wave.astro";
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
 const t = ui[lang];
+
+const usedPhotos = new Set<string>();
+const pins: MapPin[] = spots.map((spot) => {
+  const snapshot = snapshotOf(spot);
+  const flagged = flaggedAnimals(snapshot);
+  const photo = snapshot.families
+    .flatMap((family) => family.species)
+    .toSorted((a, b) => b.observations - a.observations)
+    .map(speciesPhoto)
+    .find((candidate) => candidate && !usedPhotos.has(candidate.url));
+  if (photo) usedPhotos.add(photo.url);
+  const coords = (spot.area.type === "Polygon" ? [spot.area.coordinates] : spot.area.coordinates).flat(
+    2,
+  ) as number[][];
+  const lngs = coords.map(([x]) => x!);
+  const lats = coords.map(([, y]) => y!);
+  return {
+    id: spot.id,
+    name: spot.name[lang],
+    country: countryOf(spot).name[lang],
+    path: spotPath(spot, lang),
+    lng: (Math.min(...lngs) + Math.max(...lngs)) / 2,
+    lat: (Math.min(...lats) + Math.max(...lats)) / 2,
+    area: spot.area,
+    photo,
+    red: flagged
+      .filter((a) => a.tier === "red" && !a.rare)
+      .map((a) => ({ name: commonName(a.common, lang, a.name), short: a.entry.short[lang] })),
+    yellow: flagged.filter((a) => a.tier === "yellow").length,
+    species: snapshot.marineSpecies,
+    sightings: snapshot.observations,
+  };
+});
+pins.sort((a, b) => a.country.localeCompare(b.country, lang) || a.name.localeCompare(b.name, lang));
+
+const dangerList = dangerJson.map(({ aphiaId, inatId, tier, short }) => ({
+  aphiaId,
+  inatId,
+  tier: tier as "yellow" | "red",
+  short,
+}));
+const familyNames: Record<string, { en?: string; de?: string }> = {};
+const familyPhotos: Record<string, Photo> = {};
+for (const spot of spots) {
+  for (const family of snapshotOf(spot).families) {
+    familyNames[family.name] ??= { en: familyName(family, "en"), de: familyName(family, "de") };
+    const photo = familyPhoto(family);
+    if (photo) familyPhotos[family.name] ??= photo;
+  }
+}
+
 const byCountry = countryCodes
   .map((code) => ({
     code,
@@ -20,24 +85,24 @@ const byCountry = countryCodes
 ---
 
 <Layout lang={lang} title={t.homeTitle} description={t.homeDescription} paths={pages.home}>
-  <div class="bg-sea text-white">
-    <div class="mx-auto max-w-5xl px-4 pt-6 pb-6">
-      <h1 class="max-w-3xl text-4xl leading-[1.02] font-extrabold sm:text-6xl">{t.homeHeading}</h1>
-      <p class="mt-3 max-w-2xl text-lg">{t.homeIntro}</p>
-      <a
-        href={pages.map[lang]}
-        class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sea-deep no-underline hover:bg-cream focus-visible:outline-white"
-        >{t.openMap}</a
-      >
-    </div>
-    <Wave class="text-cream" />
-  </div>
-  <div class="mx-auto max-w-5xl px-4 py-6">
-    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+  <h1 class="sr-only">{t.homeHeading}</h1>
+  <section class="relative h-[calc(100dvh-3.5rem)] min-h-[32rem] bg-sea-light/60" aria-label={t.map}>
+    <MapHome
+      client:only="react"
+      lang={lang}
+      pins={pins}
+      dangerList={dangerList}
+      familyNames={familyNames}
+      familyPhotos={familyPhotos}
+    />
+  </section>
+  <div class="mx-auto max-w-5xl px-4 py-8">
+    <h2 class="text-3xl font-extrabold">{t.spots}</h2>
+    <div class="mt-4 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {
         byCountry.map(({ code, country, spots }) => (
           <section>
-            <h2 class="text-2xl font-extrabold">
+            <h3 class="text-2xl font-extrabold">
               {hubCodes.includes(code) ? (
                 <a href={countryPath(code, lang)} class="text-navy no-underline hover:underline">
                   {country.name[lang]}
@@ -45,7 +110,7 @@ const byCountry = countryCodes
               ) : (
                 country.name[lang]
               )}
-            </h2>
+            </h3>
             <ul class="mt-3 flex flex-col gap-3">
               {spots.map((spot) => (
                 <li>
