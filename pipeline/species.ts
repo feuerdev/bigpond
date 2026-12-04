@@ -138,3 +138,32 @@ async function nameFamilies(getJson: GetJson, list: SpeciesList, families: Map<n
     list.familyNames[familyId] = { en: common(en.get(inatId)), de: common(de.get(inatId)) };
   }
 }
+
+export async function nameMissingFamilies(getJson: GetJson, list: SpeciesList): Promise<number> {
+  const speciesByFamily = new Map<number, number[]>();
+  for (const [inatId, aphiaId] of Object.entries(list.marine)) {
+    const family = lineageOf(list, aphiaId).find((node) => node.rank === "Family");
+    if (!family || list.familyNames[family.id]?.en) continue;
+    const species = speciesByFamily.get(family.id) ?? [];
+    if (species.length < 3) species.push(Number(inatId));
+    speciesByFamily.set(family.id, species);
+  }
+  const ids = [...speciesByFamily.values()].flat();
+  const en = await fetchTaxa(getJson, ids, "en");
+  const de = await fetchTaxa(getJson, ids, "de");
+  let named = 0;
+  for (const [familyId, species] of speciesByFamily) {
+    const name = list.taxa[familyId]![1];
+    const common = (taxa: Map<number, Taxon>) =>
+      species
+        .map(
+          (id) =>
+            taxa.get(id)?.ancestors?.find((a) => a.rank === "family" && a.name === name)
+              ?.preferred_common_name,
+        )
+        .find(Boolean);
+    list.familyNames[familyId] = { en: common(en), de: common(de) };
+    if (list.familyNames[familyId].en) named++;
+  }
+  return named;
+}

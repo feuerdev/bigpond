@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { createGetJson, type GetJson } from "./http.ts";
 import type { SpeciesCount } from "./inat.ts";
-import { loadSpeciesList, saveSpeciesList, topUp } from "./species.ts";
+import { loadSpeciesList, nameMissingFamilies, saveSpeciesList, topUp } from "./species.ts";
 
 const root = join(import.meta.dirname, "..");
 const listFile = join(root, "data", "species.json");
@@ -108,4 +108,6 @@ for (let i = 0; i < all.length; i += chunk) {
     `checked ${Math.min(i + chunk, all.length)} of ${all.length}, ${added} new marine species`,
   );
 }
+console.log(`${await nameMissingFamilies(getJson, list)} more families named`);
+await saveSpeciesList(listFile, list);
 console.log(`${Object.keys(list.marine).length} marine species in the list`);

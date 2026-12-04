@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GetJson } from "./http.ts";
-import { emptySpeciesList, topUp, wormsTaxon } from "./species.ts";
+import { emptySpeciesList, nameMissingFamilies, topUp, wormsTaxon } from "./species.ts";
 
 const record = (id: number, name: string, isMarine: number, parent: number, valid = id) => ({
   AphiaID: id,
@@ -107,6 +107,19 @@ describe("topUp", () => {
 
     await topUp(getJson, list, [{ id: 47959, name: "Coris julis", rank: "species" }]);
 
+    expect(list.familyNames[125541]).toEqual({ en: "Wrasses", de: "Lippfische" });
+  });
+
+  it("names families that are still unnamed from their stored species", async () => {
+    const list = emptySpeciesList();
+    list.taxa = {
+      125541: ["Family", "Labridae", null],
+      126024: ["Species", "Coris julis", 125541],
+    };
+    list.marine = { 47959: 126024 };
+    list.familyNames = { 125541: {} };
+
+    expect(await nameMissingFamilies(getJson, list)).toBe(1);
     expect(list.familyNames[125541]).toEqual({ en: "Wrasses", de: "Lippfische" });
   });
 });
