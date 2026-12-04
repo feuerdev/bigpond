@@ -109,10 +109,10 @@ export function Chevron({ className = "size-5" }: { className?: string }) {
 export function FishLoader({ label }: { label: string }) {
   return (
     <div role="status" className="flex flex-col items-center gap-3 py-6 text-center">
-      <div className="relative h-14 w-48 overflow-hidden rounded-full bg-sea-light/50">
+      <div className="relative h-16 w-40 overflow-hidden rounded-full bg-sea-light/50">
         <svg
           viewBox="0 0 30 20"
-          className="fish-swim absolute top-3 h-8 w-12 text-sea-deep"
+          className="fish-swim absolute top-3 h-10 w-16 text-sea-deep"
           aria-hidden="true"
         >
           <path d="M2 10c5-8 16-8 20 0-4 8-15 8-20 0z" fill="currentColor" />

@@ -50,19 +50,19 @@
 
 @keyframes fish-swim {
   0% {
-    transform: translateX(13rem) scaleX(1);
+    transform: translateX(10rem) scaleX(1);
   }
   48% {
-    transform: translateX(-3.5rem) scaleX(1);
+    transform: translateX(-4rem) scaleX(1);
   }
   50% {
-    transform: translateX(-3.5rem) scaleX(-1);
+    transform: translateX(-4rem) scaleX(-1);
   }
   98% {
-    transform: translateX(13rem) scaleX(-1);
+    transform: translateX(10rem) scaleX(-1);
   }
   100% {
-    transform: translateX(13rem) scaleX(1);
+    transform: translateX(10rem) scaleX(1);
   }
 }
 
@@ -71,7 +71,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
-    transform: translateX(8rem);
+    transform: translateX(3rem);
   }
 }
 

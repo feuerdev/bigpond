@@ -156,7 +156,7 @@ export default function MapHome({ lang, pins, dangerList, familyNames, familyPho
       if (cancelled || !container.current) return;
       instance = new MapLibre({
         container: container.current,
-        style: playfulStyle(style),
+        style: playfulStyle(style, lang),
         center: [15, 36],
         zoom: 2.6,
         attributionControl: false,
@@ -173,7 +173,7 @@ export default function MapHome({ lang, pins, dangerList, familyNames, familyPho
           type: "fill",
           source: "pick",
           filter: ["==", "$type", "Polygon"],
-          paint: { "fill-color": "#ffc23d", "fill-opacity": 0.18 },
+          paint: { "fill-color": "#ffffff", "fill-opacity": 0.25 },
         });
         instance!.addLayer({
           id: "pick-line",
@@ -190,7 +190,7 @@ export default function MapHome({ lang, pins, dangerList, familyNames, familyPho
           filter: ["==", "$type", "Point"],
           paint: {
             "circle-radius": 9,
-            "circle-color": "#c63d2c",
+            "circle-color": "#0b6f7a",
             "circle-stroke-color": "#ffffff",
             "circle-stroke-width": 3,
           },
@@ -373,7 +373,13 @@ export default function MapHome({ lang, pins, dangerList, familyNames, familyPho
           </p>
         )}
       </form>
-      <Sheet expanded={expanded} onExpand={setExpanded} lang={lang} bodyRef={sheetBody}>
+      <Sheet
+        expanded={expanded}
+        onExpand={setExpanded}
+        lang={lang}
+        bodyRef={sheetBody}
+        hug={view.kind !== "intro" && view.kind !== "live"}
+      >
         {content}
       </Sheet>
     </div>
@@ -385,8 +391,10 @@ function Sheet({
   onExpand,
   lang,
   bodyRef,
+  hug,
   children,
 }: {
+  hug: boolean;
   expanded: boolean;
   onExpand: (expanded: boolean) => void;
   lang: Lang;
@@ -398,7 +406,7 @@ function Sheet({
   const dragged = useRef(false);
   return (
     <section
-      className={`absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[1.75rem] bg-cream shadow-[0_-4px_20px_rgba(29,43,79,0.18)] transition-[height] duration-300 motion-reduce:transition-none ${expanded ? "h-[85%]" : "h-60"} lg:top-20 lg:right-auto lg:bottom-4 lg:left-4 lg:h-auto lg:w-[24rem] lg:rounded-[1.75rem]`}
+      className={`absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[1.75rem] bg-cream shadow-[0_-4px_20px_rgba(29,43,79,0.18)] transition-[height] duration-300 motion-reduce:transition-none ${expanded ? "h-[85%]" : "h-60"} lg:top-20 lg:right-auto lg:left-4 lg:h-auto lg:w-[24rem] lg:rounded-[1.75rem] ${hug ? "lg:bottom-auto lg:max-h-[calc(100%-6rem)]" : "lg:bottom-4"}`}
     >
       <button
         type="button"

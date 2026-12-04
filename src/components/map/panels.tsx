@@ -87,12 +87,7 @@ export function SpotSummary({ pin, lang }: { pin: MapPin; lang: Lang }) {
       <h2 data-result-heading tabIndex={-1} className={heading}>
         {pin.name}
       </h2>
-      <div className="mt-1 flex flex-wrap gap-1.5">
-        <span className={chip}>{t.speciesCount(pin.species)}</span>
-        <span className={chip}>{t.sightingsCount(formatNumber(lang, pin.sightings))}</span>
-      </div>
-      <RedVerdict red={pin.red} lang={lang} />
-      {pin.yellow > 0 && <YellowLine count={pin.yellow} lang={lang} />}
+      <RedVerdict red={pin.red} lang={lang} compact />
       <a
         href={pin.path}
         className="mt-3 flex items-center justify-center gap-2 rounded-full bg-sea px-5 py-3 text-white no-underline hover:bg-sea-deep"
@@ -100,11 +95,24 @@ export function SpotSummary({ pin, lang }: { pin: MapPin; lang: Lang }) {
         {t.openSpot(pin.name)}
         <Chevron />
       </a>
+      {pin.yellow > 0 && <YellowLine count={pin.yellow} lang={lang} />}
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        <span className={chip}>{t.speciesCount(pin.species)}</span>
+        <span className={chip}>{t.sightingsCount(formatNumber(lang, pin.sightings))}</span>
+      </div>
     </div>
   );
 }
 
-function RedVerdict({ red, lang }: { red: { name: string; short: string }[]; lang: Lang }) {
+function RedVerdict({
+  red,
+  lang,
+  compact = false,
+}: {
+  red: { name: string; short: string }[];
+  lang: Lang;
+  compact?: boolean;
+}) {
   const t = ui[lang];
   if (red.length === 0) {
     return (
@@ -118,13 +126,17 @@ function RedVerdict({ red, lang }: { red: { name: string; short: string }[]; lan
     <section className="mt-3 rounded-3xl bg-coral-soft p-3">
       <TierBadge tier="red" lang={lang} solid />
       <p className="mt-1 font-display text-xl font-extrabold">{t.redHeadingCount(red.length)}</p>
-      <ul className="mt-1 flex flex-col gap-1">
-        {red.map((animal) => (
-          <li key={animal.name}>
-            <strong>{animal.name}</strong> <span className="text-coral-ink">{animal.short}</span>
-          </li>
-        ))}
-      </ul>
+      {compact ? (
+        <p className="mt-1 font-bold">{red.map((animal) => animal.name).join(", ")}</p>
+      ) : (
+        <ul className="mt-1 flex flex-col gap-1">
+          {red.map((animal) => (
+            <li key={animal.name}>
+              <strong>{animal.name}</strong> <span className="text-coral-ink">{animal.short}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

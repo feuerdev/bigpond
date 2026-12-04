@@ -1,4 +1,4 @@
-import type { StyleSpecification } from "maplibre-gl";
+import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
 
 export const mapStyleUrl = "https://tiles.openfreemap.org/styles/positron";
 
@@ -15,13 +15,26 @@ const paint: Record<string, Record<string, string>> = {
   water_name_line_label: { "text-color": "#0b6f7a" },
 };
 
-export function playfulStyle(style: StyleSpecification): StyleSpecification {
+const minZoom: Record<string, number> = { label_town: 8, label_state: 7, label_city: 5 };
+
+export function playfulStyle(style: StyleSpecification, lang: string): StyleSpecification {
+  const name: ExpressionSpecification = [
+    "coalesce",
+    ["get", `name:${lang}`],
+    ["get", "name:latin"],
+    ["get", "name"],
+  ];
   return {
     ...style,
-    layers: style.layers.map((layer) =>
-      paint[layer.id] && "paint" in layer
-        ? ({ ...layer, paint: { ...layer.paint, ...paint[layer.id] } } as typeof layer)
-        : layer,
-    ),
+    layers: style.layers.map((layer) => {
+      const changed = { ...layer } as typeof layer & Record<string, unknown>;
+      if (paint[layer.id] && "paint" in layer)
+        changed.paint = { ...layer.paint, ...paint[layer.id] };
+      if (minZoom[layer.id]) changed.minzoom = minZoom[layer.id];
+      if (layer.type === "symbol" && /^(label|water_name)_/.test(layer.id)) {
+        changed.layout = { ...layer.layout, "text-field": name };
+      }
+      return changed;
+    }) as StyleSpecification["layers"],
   };
 }
