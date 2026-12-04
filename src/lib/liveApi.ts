@@ -1,5 +1,6 @@
 import type { Lang } from "./i18n.ts";
 import { landGroups } from "../../pipeline/inat.ts";
+import { kindOf, type Kind } from "../../pipeline/kinds.ts";
 import { openDefaultPhoto, type LiveSpecies } from "./live.ts";
 
 export const radiusKm = 25;
@@ -21,6 +22,9 @@ type SpeciesCountsResponse = {
 type AphiaRecord = {
   scientificname: string;
   isMarine: number | null;
+  phylum: string | null;
+  class: string | null;
+  order: string | null;
   family: string | null;
   kingdom: string | null;
   match_type: string;
@@ -53,12 +57,14 @@ export async function fetchNearby(lat: number, lng: number, lang: Lang): Promise
   }));
   const marine = await marineFamilies(species.map((s) => s.name));
   return species.flatMap((s) => {
-    const family = marine.get(s.name);
-    return family ? [{ ...s, family }] : [];
+    const match = marine.get(s.name);
+    return match ? [{ ...s, ...match }] : [];
   });
 }
 
-async function marineFamilies(names: string[]): Promise<Map<string, string>> {
+async function marineFamilies(
+  names: string[],
+): Promise<Map<string, { family: string; kind: Kind }>> {
   const batches = Array.from({ length: Math.ceil(names.length / 50) }, (_, i) =>
     names.slice(i * 50, i * 50 + 50),
   );
@@ -74,12 +80,18 @@ async function marineFamilies(names: string[]): Promise<Map<string, string>> {
       return (await response.json()) as AphiaRecord[][];
     }),
   );
-  const families = new Map<string, string>();
+  const families = new Map<string, { family: string; kind: Kind }>();
   results.flat().forEach((matches, index) => {
     const record = matches.find(
       (m) => m.kingdom === "Animalia" && m.match_type === "exact" && m.isMarine === 1 && m.family,
     );
-    if (record) families.set(names[index]!, record.family!);
+    if (!record) return;
+    const lineage = [record.phylum, record.class, record.order].map((name) => ({
+      id: 0,
+      rank: "",
+      name: name ?? "",
+    }));
+    families.set(names[index]!, { family: record.family!, kind: kindOf(lineage) });
   });
   return families;
 }

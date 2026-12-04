@@ -26,7 +26,7 @@ const t = ui[lang];
 const snapshot = snapshotOf(spot);
 const name = familyName(family, lang);
 const inName = spot.inName[lang];
-const abundance = abundances(snapshot.families).get(family.aphiaId)!;
+const abundance = abundances(snapshot.families, (f) => f.observations).get(family)!;
 const effort = spotEffort(snapshot);
 const flagged = new Map(flaggedAnimals(snapshot).map((animal) => [animal.aphiaId, animal]));
 
