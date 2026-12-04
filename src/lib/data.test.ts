@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Snapshot, SpeciesEntry } from "../../pipeline/snapshot.ts";
-import { exclusions, flaggedAnimals, snapshotOf, spots } from "./data.ts";
+import { exclusions, familyTier, flaggedAnimals, snapshotOf, spots } from "./data.ts";
 
 const root = join(import.meta.dirname, "..", "..");
 const greatWhite = 105838;
@@ -53,6 +53,11 @@ describe("flaggedAnimals", () => {
     expect([byTwo?.rare, inObis?.rare]).toEqual([false, false]);
   });
 
+  it("leaves a family with only a one-off red animal without the red tier", () => {
+    expect(familyTier(snapshotWith(species({})).families[0]!)).toBeUndefined();
+    expect(familyTier(snapshotWith(species({ observers: 2 })).families[0]!)).toBe("red");
+  });
+
   it("never marks yellow animals as rare", () => {
     const yellow = species({ danger: { tier: "yellow", entry: crownOfThorns } });
     expect(flaggedAnimals(snapshotWith(yellow))[0]?.rare).toBe(false);
@@ -60,15 +65,19 @@ describe("flaggedAnimals", () => {
 });
 
 describe("content/excluded.json", () => {
-  it.each(exclusions)("removes $name from $spot, where the raw data has it", (exclusion) => {
+  it.each(exclusions)("removes $name from $spot as reviewed", (exclusion) => {
     const raw = JSON.parse(
       readFileSync(join(root, "data", "snapshots", `${exclusion.spot}.json`), "utf8"),
     ) as Snapshot;
     const ids = (snapshot: Snapshot) =>
       snapshot.families.flatMap((f) => f.species.map((s) => s.aphiaId));
-    expect(ids(raw)).toContain(exclusion.aphiaId);
+    const species = raw.families
+      .flatMap((f) => f.species)
+      .find((s) => s.aphiaId === exclusion.aphiaId);
+    expect(species?.observations, "new sightings since the review").toBe(exclusion.observations);
     const spot = spots.find((s) => s.id === exclusion.spot)!;
     expect(ids(snapshotOf(spot))).not.toContain(exclusion.aphiaId);
+    expect(snapshotOf(spot).observations).toBe(raw.observations - exclusion.observations);
     expect(exclusion.reason.trim()).not.toBe("");
     expect(exclusion.link).toMatch(/^https:\/\//);
   });

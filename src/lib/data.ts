@@ -33,6 +33,7 @@ export type Exclusion = {
   spot: string;
   aphiaId: number;
   name: string;
+  observations: number;
   reason: string;
   link: string;
 };
@@ -54,7 +55,16 @@ function withoutExclusions(snapshot: Snapshot): Snapshot {
     return [{ ...family, species, observations }];
   });
   const alsoRecorded = snapshot.alsoRecorded.filter((r) => !excluded.has(r.aphiaId));
-  return { ...snapshot, families, alsoRecorded };
+  const species = families.flatMap((family) => family.species);
+  return {
+    ...snapshot,
+    families,
+    alsoRecorded,
+    marineSpecies:
+      snapshot.marineSpecies -
+      (snapshot.families.flatMap((f) => f.species).length - species.length),
+    observations: families.reduce((sum, family) => sum + family.observations, 0),
+  };
 }
 
 export const spots: Spot[] = Object.values(spotFiles)
@@ -152,7 +162,9 @@ function isOneOff(species: SpeciesEntry): boolean {
 }
 
 export function familyTier(family: FamilyEntry): Tier | undefined {
-  const tiers = family.species.map((s) => s.danger?.tier);
+  const tiers = family.species.map((s) =>
+    s.danger?.tier === "red" && isOneOff(s) ? undefined : s.danger?.tier,
+  );
   if (tiers.includes("red")) return "red";
   if (tiers.includes("yellow")) return "yellow";
   return undefined;
