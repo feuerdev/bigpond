@@ -50,18 +50,13 @@ export const ui = {
     spotTitle: (inName: string) => `Sea animals ${inName}`,
     spotDescription: (inName: string, species: number) =>
       `${species} species of sea animals have been seen ${inName}. Which are harmless, which to look at but not touch, and which are dangerous.`,
-    spotStats: (species: number, photos: string) =>
-      `${species} species, from ${photos} photos people shared on iNaturalist.`,
     tier: { green: "Harmless", yellow: "Don't touch", red: "Dangerous" },
     spotHeading: (inName: string) => `Who lives in the water ${inName}?`,
     redHeadingCount: (count: number) => `${count} to keep clear of`,
-    redIntro: "They're rare, but they can really hurt.",
     noRed: "No dangerous animals in these sightings",
     sightingsIncomplete: "Sightings are never complete, so stay alert.",
     yellowLabel: (count: number) =>
       `${count} ${count === 1 ? "kind stings" : "kinds sting"} or ${count === 1 ? "bites" : "bite"} if you touch ${count === 1 ? "it" : "them"}`,
-    yellowIntro:
-      "These animals can sting, cut or bite when touched or stepped on. None of them go after people. Just leave them alone and watch your step.",
     mostlySeen: (months: string) => `Mostly seen ${months}`,
     recordedByScientists: "Recorded by scientists, rarely photographed",
     rareRecords: "Rare records",
@@ -70,9 +65,20 @@ export const ui = {
         ? `seen once${year ? ` in ${year}` : ""}`
         : `seen ${count} times by one person${year ? `, last in ${year}` : ""}`,
     familiesHeading: "Who you might meet",
-    familiesSub: (inName: string) => `The most spotted families ${inName}.`,
     speciesCount: (count: number) => `${count} species`,
     moreFamilies: (count: number) => `Show ${count} more groups`,
+    abundance: { common: "Common", sometimes: "Sometimes", rare: "Rare" },
+    photosCount: (count: string) => `${count} photos`,
+    familyHeading: (name: string, inName: string) => `${name} ${inName}`,
+    familyDescription: (name: string, inName: string, species: number) =>
+      `${name} ${inName}: ${species} species people have photographed, and which ones to leave alone.`,
+    familySpecies: "Species in this group",
+    backToSpot: (inName: string) => `All sea animals ${inName}`,
+    enlarge: "Show photo bigger",
+    close: "Close",
+    previous: "Previous photo",
+    next: "Next photo",
+    photoCredits: (count: number) => `Photo credits (${count})`,
     otherSpecies: "Also in this group",
     photoBy: "Photo",
     shortSafety: "Always listen to beach flags and lifeguards.",
@@ -125,21 +131,16 @@ export const ui = {
     spotTitle: (inName: string) => `Meerestiere ${inName}`,
     spotDescription: (inName: string, species: number) =>
       `${species} Arten von Meerestieren wurden ${inName} gesehen. Welche harmlos sind, welche man nicht anfassen sollte und welche gefährlich sind.`,
-    spotStats: (species: number, photos: string) =>
-      `${species} Arten, aus ${photos} Fotos, die Menschen auf iNaturalist geteilt haben.`,
     tier: { green: "Harmlos", yellow: "Nicht anfassen", red: "Gefährlich" },
     spotHeading: (inName: string) => `Wer lebt im Wasser ${inName}?`,
     redHeadingCount: (count: number) =>
       `${count} ${count === 1 ? "Tier" : "Tiere"}, von denen du Abstand hältst`,
-    redIntro: "Sie sind selten, können aber richtig wehtun.",
     noRed: "Keine gefährlichen Tiere in diesen Sichtungen",
     sightingsIncomplete: "Sichtungen sind nie vollständig, bleib also aufmerksam.",
     yellowLabel: (count: number) =>
       count === 1
         ? "1 Art sticht oder beißt, wenn man sie anfasst"
         : `${count} Arten stechen oder beißen, wenn man sie anfasst`,
-    yellowIntro:
-      "Diese Tiere können stechen, schneiden oder beißen, wenn man sie berührt oder auf sie tritt. Keines greift Menschen an. Lass sie einfach in Ruhe und achte darauf, wohin du trittst.",
     mostlySeen: (months: string) => `Meist gesehen: ${months}`,
     recordedByScientists: "Von Forschenden nachgewiesen, selten fotografiert",
     rareRecords: "Seltene Funde",
@@ -148,9 +149,20 @@ export const ui = {
         ? `einmal gesehen${year ? `, ${year}` : ""}`
         : `${count}-mal von einer Person gesehen${year ? `, zuletzt ${year}` : ""}`,
     familiesHeading: "Wen du treffen kannst",
-    familiesSub: (inName: string) => `Die am häufigsten gesichteten Familien ${inName}.`,
     speciesCount: (count: number) => `${count} ${count === 1 ? "Art" : "Arten"}`,
     moreFamilies: (count: number) => `${count} weitere Gruppen anzeigen`,
+    abundance: { common: "Häufig", sometimes: "Manchmal", rare: "Selten" },
+    photosCount: (count: string) => `${count} Fotos`,
+    familyHeading: (name: string, inName: string) => `${name} ${inName}`,
+    familyDescription: (name: string, inName: string, species: number) =>
+      `${name} ${inName}: ${species} Arten, die Menschen fotografiert haben, und welche du besser in Ruhe lässt.`,
+    familySpecies: "Arten in dieser Gruppe",
+    backToSpot: (inName: string) => `Alle Meerestiere ${inName}`,
+    enlarge: "Foto groß zeigen",
+    close: "Schließen",
+    previous: "Vorheriges Foto",
+    next: "Nächstes Foto",
+    photoCredits: (count: number) => `Fotonachweise (${count})`,
     otherSpecies: "Außerdem in dieser Gruppe",
     photoBy: "Foto",
     shortSafety: "Hör immer auf Strandflaggen und Rettungsschwimmer.",

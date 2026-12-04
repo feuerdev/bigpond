@@ -1,3 +1,5 @@
+import { monthNames, type Lang } from "./i18n.ts";
+
 const minimumSightings = 30;
 const longestSeason = 6;
 const minimumShareInSeason = 0.6;
@@ -27,4 +29,11 @@ export function monthlyEffort(speciesMonths: number[][]): number[] {
   return Array.from({ length: 12 }, (_, i) =>
     speciesMonths.reduce((sum, months) => sum + (months[i] ?? 0), 0),
   );
+}
+
+export function seasonLabel(months: number[], effort: number[], lang: Lang): string | undefined {
+  const peak = peakMonths(months, effort);
+  if (peak.length === 0) return undefined;
+  const names = monthNames[lang];
+  return peak.length === 1 ? names[peak[0]!] : `${names[peak[0]!]}–${names[peak.at(-1)!]}`;
 }

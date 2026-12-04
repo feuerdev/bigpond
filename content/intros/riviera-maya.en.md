@@ -1,1 +1,1 @@
-Around Cancún and the Riviera Maya you'll snorkel with blue tangs, parrotfish, grunts and green sea turtles. American crocodiles and bull sharks are recorded here too, so follow local signs and lifeguards and stay out of murky lagoon water.
+Around Cancún and the Riviera Maya you'll snorkel with blue tangs, parrotfish, grunts and green sea turtles.

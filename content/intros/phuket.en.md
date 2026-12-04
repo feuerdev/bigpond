@@ -1,1 +1,1 @@
-Phuket's shores are lively with hermit crabs, Moorish idols and spotted porcupinefish. Stonefish and bluebottles have also been recorded, so watch your step and don't touch anything blue floating in the water.
+On Phuket, hermit crabs scurry along the shore while Moorish idols and spotted porcupinefish wait for you in the water.

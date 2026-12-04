@@ -1,1 +1,1 @@
-Rund um Rhodos gehören Glatte Flötenfische, Kugelfische und große Persische Flügelschnecken zu den meistfotografierten Entdeckungen. Kaninchenfische sind hier häufig, schau sie dir gern an, aber fass sie nicht an, denn ihre Flossenstacheln stechen schmerzhaft.
+Rund um Rhodos kannst du Glatte Flötenfische, Kugelfische und große Persische Flügelschnecken entdecken.

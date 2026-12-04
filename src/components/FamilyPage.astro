@@ -1,0 +1,135 @@
+---
+import type { FamilyEntry } from "../../pipeline/snapshot.ts";
+import type { Spot } from "../../pipeline/spots.ts";
+import Layout from "../layouts/Layout.astro";
+import { abundances } from "../lib/abundance.ts";
+import {
+  commonName,
+  familyName,
+  familyTier,
+  flaggedAnimals,
+  snapshotOf,
+  speciesPhoto,
+  spotEffort,
+} from "../lib/data.ts";
+import { formatNumber, pages, ui, type Lang } from "../lib/i18n.ts";
+import { familyPaths, spotPath } from "../lib/paths.ts";
+import { seasonLabel } from "../lib/seasons.ts";
+import Lightbox from "./Lightbox.astro";
+import PhotoCredits from "./PhotoCredits.astro";
+import Thumb from "./Thumb.astro";
+import TierBadge from "./TierBadge.astro";
+import Wave from "./Wave.astro";
+
+type Props = { spot: Spot; family: FamilyEntry; lang: Lang };
+const { spot, family, lang } = Astro.props;
+const t = ui[lang];
+const snapshot = snapshotOf(spot);
+const name = familyName(family, lang);
+const inName = spot.inName[lang];
+const tier = familyTier(family);
+const abundance = abundances(snapshot.families).get(family.aphiaId)!;
+const effort = spotEffort(snapshot);
+const flagged = new Map(flaggedAnimals(snapshot).map((animal) => [animal.aphiaId, animal]));
+
+const species = family.species.map((entry) => ({
+  entry,
+  title: commonName(entry.common, lang, entry.name),
+  photo: speciesPhoto(entry),
+  danger: flagged.get(entry.aphiaId),
+  season: seasonLabel(entry.months, effort, lang),
+}));
+const slides = species.flatMap(({ photo, title }) => (photo ? [{ photo, title }] : []));
+const chip = "rounded-full px-3 py-1 text-sm font-bold";
+---
+
+<Layout
+  lang={lang}
+  title={`${t.familyHeading(name, inName)} | Big Pond`}
+  description={t.familyDescription(name, inName, family.species.length)}
+  paths={familyPaths(spot, family)}
+>
+  <div class="bg-sea text-white">
+    <div class="mx-auto max-w-5xl px-4 pt-3 pb-4">
+      <nav class="text-sm" aria-label="Breadcrumb">
+        <a href={pages.home[lang]} class="text-white decoration-white/40 focus-visible:outline-white">{t.home}</a>
+        <span aria-hidden="true" class="mx-1 opacity-70">/</span>
+        <a href={spotPath(spot, lang)} class="text-white decoration-white/40 focus-visible:outline-white"
+          >{spot.name[lang]}</a
+        >
+      </nav>
+      <h1 class="mt-3 max-w-3xl text-[2.125rem] leading-[1.02] font-extrabold sm:mt-4 sm:text-6xl">
+        {t.familyHeading(name, inName)}
+      </h1>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        <li class:list={[chip, "bg-white text-sea-deep"]}>{t.abundance[abundance]}</li>
+        <li class:list={[chip, "bg-white/15"]}>{t.speciesCount(family.species.length)}</li>
+        <li class:list={[chip, "bg-white/15"]}>
+          {t.photosCount(formatNumber(lang, family.observations))}
+        </li>
+        {
+          tier && (
+            <li>
+              <TierBadge tier={tier} lang={lang} size="md" solid label={t.includesTier[tier]} />
+            </li>
+          )
+        }
+      </ul>
+    </div>
+    <Wave class="text-cream" />
+  </div>
+
+  <article class="mx-auto max-w-5xl px-4 pb-6">
+    <h2 class="sr-only">{t.familySpecies}</h2>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {
+        species.map(({ entry, title, photo, danger, season }) => (
+          <li class="flex gap-3 rounded-3xl bg-white p-3 shadow-[0_2px_0_rgba(29,43,79,0.08)]">
+            <Thumb
+              photo={photo}
+              kind={family.kind}
+              alt={title}
+              width={96}
+              class="size-20 sm:size-24"
+              slide={photo ? slides.findIndex((slide) => slide.photo === photo) : undefined}
+              enlargeLabel={t.enlarge}
+            />
+            <div class="min-w-0 flex-1">
+              <h3 class="text-lg leading-tight font-bold">{title}</h3>
+              {title !== entry.name && <p class="text-sm text-muted italic">{entry.name}</p>}
+              <ul class="mt-1.5 flex flex-wrap gap-1.5 text-sm">
+                <li class="rounded-full bg-cream px-2.5 py-0.5">
+                  {t.photosCount(formatNumber(lang, entry.observations))}
+                </li>
+                {season && <li class="rounded-full bg-cream px-2.5 py-0.5">{t.mostlySeen(season)}</li>}
+              </ul>
+              {danger && (
+                <div
+                  class:list={[
+                    "mt-2 rounded-2xl p-2.5",
+                    danger.tier === "red" ? "bg-coral-soft" : "bg-sun-soft",
+                  ]}
+                >
+                  <TierBadge tier={danger.tier} lang={lang} solid />
+                  <p class="mt-1 font-bold">{danger.entry.short[lang]}</p>
+                  <p class="text-[0.9375rem]">{danger.entry.reason[lang]}</p>
+                  {danger.rare && (
+                    <p class="mt-1 text-sm font-bold text-coral-ink">
+                      {t.rareRecords}: {t.rareRecord(entry.observations, entry.lastSeen)}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-6">
+      <a href={spotPath(spot, lang)}>← {t.backToSpot(inName)}</a>
+    </p>
+    <PhotoCredits credits={slides} lang={lang} />
+  </article>
+  <Lightbox slides={slides} lang={lang} />
+</Layout>

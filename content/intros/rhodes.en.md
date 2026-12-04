@@ -1,1 +1,1 @@
-Around Rhodes, blue-spotted cornetfish, pufferfish and big Persian conchs are among the most-photographed finds. Rabbitfish are common here, so enjoy watching them but don't touch, as their fin spines sting painfully.
+Around Rhodes you might spot blue-spotted cornetfish, pufferfish and big Persian conchs.

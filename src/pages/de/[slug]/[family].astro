@@ -1,0 +1,13 @@
+---
+import type { FamilyEntry } from "../../../../pipeline/snapshot.ts";
+import type { Spot } from "../../../../pipeline/spots.ts";
+import FamilyPage from "../../../components/FamilyPage.astro";
+import { familyRoutes } from "../../../lib/routes.ts";
+
+export const getStaticPaths = () => familyRoutes("de");
+
+type Props = { spot: Spot; family: FamilyEntry };
+const { spot, family } = Astro.props;
+---
+
+<FamilyPage spot={spot} family={family} lang="de" />

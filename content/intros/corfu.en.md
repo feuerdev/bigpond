@@ -1,1 +1,1 @@
-In Corfu you'll most often spot sea breams, colourful wrasses and little dark damselfish. Rabbitfish such as the dusky spinefoot are common too, so look but don't touch, as their spiny fins can sting.
+In Corfu you'll most often spot sea breams, colourful wrasses and little dark damselfish.

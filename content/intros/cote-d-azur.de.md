@@ -1,1 +1,1 @@
-An der Côte d'Azur kannst du Eidechsenfische auf dem Grund, neugierige Kraken und knallbunte Meeresnacktschnecken entdecken. Drachenköpfe sind perfekt getarnt, also pass auf, wohin du trittst oder greifst, denn ihre Stacheln stechen schmerzhaft.
+An der Côte d’Azur kannst du Eidechsenfische auf dem Grund, neugierige Kraken und knallbunte Meeresnacktschnecken entdecken.

@@ -1,1 +1,1 @@
-In the Maldives, look for hawksbill turtles, powder blue tangs and blacktip reef sharks. Tiger, bull and oceanic whitetip sharks, stonefish, geography cones and bluebottles are also on record, so watch your step and leave shells alone.
+In the Maldives you might meet hawksbill turtles, powder blue tangs and blacktip reef sharks.

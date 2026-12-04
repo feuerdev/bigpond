@@ -1,23 +1,27 @@
 ---
 import type { Spot } from "../../pipeline/spots.ts";
 import Layout from "../layouts/Layout.astro";
+import { abundances } from "../lib/abundance.ts";
 import {
-  hubCodes,
   commonName,
-  familyName,
-  introOf,
   countryOf,
-  familyTier,
+  familyName,
+  familyPhoto,
   flaggedAnimals,
+  hubCodes,
+  introOf,
   snapshotOf,
+  spotEffort,
   type FlaggedAnimal,
 } from "../lib/data.ts";
-import { formatNumber, monthNames, pages, reportAddress, ui, type Lang } from "../lib/i18n.ts";
-import { countryPath, spotPaths } from "../lib/paths.ts";
-import { monthlyEffort, peakMonths } from "../lib/seasons.ts";
-import Credit from "./Credit.astro";
-import Photo from "./Photo.astro";
+import { formatNumber, pages, reportAddress, ui, type Lang } from "../lib/i18n.ts";
+import { countryPath, familyPath, spotPaths } from "../lib/paths.ts";
+import { seasonLabel } from "../lib/seasons.ts";
+import FamilyRow from "./FamilyRow.astro";
+import Lightbox from "./Lightbox.astro";
+import PhotoCredits from "./PhotoCredits.astro";
 import RareRecords from "./RareRecords.astro";
+import Thumb from "./Thumb.astro";
 import TierBadge from "./TierBadge.astro";
 import Wave from "./Wave.astro";
 
@@ -26,42 +30,52 @@ const { spot, lang } = Astro.props;
 const t = ui[lang];
 const snapshot = snapshotOf(spot);
 const country = countryOf(spot);
+const inName = spot.inName[lang];
+const effort = spotEffort(snapshot);
 const flagged = flaggedAnimals(snapshot);
 const red = flagged.filter((a) => a.tier === "red" && !a.rare);
 const rare = flagged.filter((a) => a.rare);
 const yellow = flagged.filter((a) => a.tier === "yellow");
-const featuredFamilies = 6;
-const featured = snapshot.families
-  .filter((family) => family.species.some((s) => s.photo))
-  .slice(0, featuredFamilies);
-const others = snapshot.families.filter((family) => !featured.includes(family));
-const effort = monthlyEffort(snapshot.families.flatMap((f) => f.species.map((s) => s.months)));
-
 const yellowGroups = [...Map.groupBy(yellow, (a) => a.entry.aphiaId).values()].sort(
   (a, b) => total(b) - total(a),
 );
+
+const labels = abundances(snapshot.families);
+const families = snapshot.families.map((family) => ({ family, photo: familyPhoto(family) }));
+const common = families.filter(({ family }) => labels.get(family.aphiaId) === "common");
+const sometimes = families.filter(({ family }) => labels.get(family.aphiaId) === "sometimes");
+const rarely = families.filter(({ family }) => labels.get(family.aphiaId) === "rare");
+
+const kindOfFamily = new Map(snapshot.families.map((f) => [f.aphiaId, f.kind]));
+const nameOf = (animal: FlaggedAnimal) => commonName(animal.common, lang, animal.name);
+const slides = red.flatMap((a) => (a.photo ? [{ photo: a.photo, title: nameOf(a) }] : []));
+const credits = [
+  ...slides,
+  ...yellowGroups.flatMap((group) =>
+    group[0]!.photo ? [{ photo: group[0]!.photo, title: nameOf(group[0]!) }] : [],
+  ),
+  ...families.flatMap(({ family, photo }) =>
+    photo ? [{ photo, title: familyName(family, lang) }] : [],
+  ),
+];
 
 function total(animals: FlaggedAnimal[]) {
   return animals.reduce((sum, a) => sum + (a.observations ?? 0), 0);
 }
 
-function familyNameFor(entryId: number): string | undefined {
-  const family = snapshot.families.find((f) => f.aphiaId === entryId);
-  return family && familyName(family, lang);
+function familyLink(familyId: number): string | undefined {
+  const family = snapshot.families.find((f) => f.aphiaId === familyId);
+  return family && familyPath(spot, family, lang);
 }
 
 function season(animal: FlaggedAnimal): string | undefined {
-  const months = animal.months ? peakMonths(animal.months, effort) : [];
-  if (months.length === 0) return undefined;
-  const names = monthNames[lang];
-  return months.length === 1
-    ? names[months[0]!]
-    : `${names[months[0]!]}–${names[months.at(-1)!]}`;
+  return animal.months && seasonLabel(animal.months, effort, lang);
 }
 
-const title = `${t.spotTitle(spot.inName[lang])} | Big Pond`;
-const description = t.spotDescription(spot.inName[lang], snapshot.marineSpecies);
+const title = `${t.spotTitle(inName)} | Big Pond`;
+const description = t.spotDescription(inName, snapshot.marineSpecies);
 const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: ${spot.name.en}`)}`;
+const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
 ---
 
 <Layout lang={lang} title={title} description={description} paths={spotPaths(spot)}>
@@ -86,8 +100,13 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
         }
       </nav>
       <h1 class="mt-3 max-w-3xl text-[2.125rem] leading-[1.02] font-extrabold sm:mt-4 sm:text-6xl">
-        {t.spotHeading(spot.inName[lang])}
+        {t.spotHeading(inName)}
       </h1>
+      <p class="mt-2 max-w-2xl text-lg">{introOf(spot, lang)}</p>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        <li class={chip}>{t.speciesCount(snapshot.marineSpecies)}</li>
+        <li class={chip}>{t.photosCount(formatNumber(lang, snapshot.observations))}</li>
+      </ul>
     </div>
     <Wave class="text-cream" />
   </div>
@@ -101,34 +120,41 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
             <h2 id="red-heading" class="mt-2 text-[1.75rem] leading-tight font-extrabold sm:text-3xl">
               {t.redHeadingCount(red.length)}
             </h2>
-            <p class="text-coral-ink">{t.redIntro}</p>
           </div>
           <ul class="mt-3 grid gap-3 lg:grid-cols-3">
-            {red.map((animal) => (
-              <li class="flex gap-3 rounded-3xl bg-white p-3 shadow-[0_2px_0_rgba(198,61,44,0.25)] sm:p-4 lg:flex-col lg:items-center lg:text-center">
-                {animal.photo && (
-                  <Photo
+            {red.map((animal) => {
+              const link = familyLink(animal.familyId);
+              return (
+                <li class="flex items-center gap-3 rounded-3xl bg-white p-3 shadow-[0_2px_0_rgba(198,61,44,0.25)] sm:p-4 lg:flex-col lg:text-center">
+                  <Thumb
                     photo={animal.photo}
-                    alt={commonName(animal.common, lang, animal.name)}
+                    kind={kindOfFamily.get(animal.familyId) ?? "other"}
+                    alt={nameOf(animal)}
                     width={112}
-                    aspect="aspect-square"
-                    class="size-24 shrink-0 rounded-full sm:size-28"
+                    class="size-24 sm:size-28"
+                    slide={animal.photo ? slides.findIndex((s) => s.photo === animal.photo) : undefined}
+                    enlargeLabel={t.enlarge}
                   />
-                )}
-                <div class="flex min-w-0 flex-1 flex-col lg:items-center">
-                  <h3 class="text-xl leading-tight font-bold">
-                    {commonName(animal.common, lang, animal.name)}
-                  </h3>
-                  <p class="mt-1 text-[0.9375rem]">{animal.entry.reason[lang]}</p>
-                  {(animal.recordedOnly || season(animal)) && (
-                    <p class="mt-1 text-sm font-bold text-coral-ink">
-                      {animal.recordedOnly ? t.recordedByScientists : t.mostlySeen(season(animal)!)}
-                    </p>
-                  )}
-                  {animal.photo && <Credit photo={animal.photo} class="mt-auto pt-1.5" />}
-                </div>
-              </li>
-            ))}
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-xl leading-tight font-bold">
+                      {link ? (
+                        <a href={link} class="text-navy">
+                          {nameOf(animal)}
+                        </a>
+                      ) : (
+                        nameOf(animal)
+                      )}
+                    </h3>
+                    <p class="mt-1 font-bold text-coral-ink">{animal.entry.short[lang]}</p>
+                    {(animal.recordedOnly || season(animal)) && (
+                      <p class="mt-1.5 inline-block rounded-full bg-coral-soft px-2.5 py-0.5 text-sm">
+                        {animal.recordedOnly ? t.recordedByScientists : t.mostlySeen(season(animal)!)}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
           <RareRecords animals={rare} lang={lang} class="mt-3 px-1 text-coral-ink" />
         </section>
@@ -163,28 +189,47 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
               {t.yellowLabel(yellow.length)}
             </h2>
           </summary>
-          <div class="px-4 pb-4">
-            <p class="text-sun-ink">{t.yellowIntro}</p>
-            <ul class="mt-3 grid gap-3 sm:grid-cols-2">
-              {yellowGroups.map((group) => (
-                <li class="rounded-2xl bg-white p-4">
-                  <h3 class="text-lg leading-tight font-bold">
-                    {familyNameFor(group[0]!.entry.aphiaId) ??
-                      group.map((a) => commonName(a.common, lang, a.name)).join(", ")}
-                  </h3>
-                  <p class="mt-1 text-[0.9375rem]">{group[0]!.entry.reason[lang]}</p>
-                  <ul class="mt-2 flex flex-wrap gap-1.5 text-sm">
-                    {group.slice(0, 6).map((a) => (
-                      <li class="rounded-full bg-cream px-2.5 py-0.5">
-                        {commonName(a.common, lang, a.name)}
-                        {season(a) && <span class="text-sun-ink"> · {season(a)}</span>}
-                      </li>
-                    ))}
-                  </ul>
+          <ul class="grid gap-3 px-4 pb-4 sm:grid-cols-2">
+            {yellowGroups.map((group) => {
+              const lead = group[0]!;
+              const link = familyLink(lead.entry.aphiaId);
+              const family = snapshot.families.find((f) => f.aphiaId === lead.entry.aphiaId);
+              const chips = (family ? group : group.slice(1)).slice(0, 6);
+              return (
+                <li class="flex gap-3 rounded-2xl bg-white p-3">
+                  <Thumb
+                    photo={lead.photo}
+                    kind={kindOfFamily.get(lead.familyId) ?? "other"}
+                    alt=""
+                    width={64}
+                    class="size-14"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-lg leading-tight font-bold">
+                      {link && family ? (
+                        <a href={link} class="text-navy">
+                          {familyName(family, lang)}
+                        </a>
+                      ) : (
+                        nameOf(lead)
+                      )}
+                    </h3>
+                    <p class="font-bold text-sun-ink">{lead.entry.short[lang]}</p>
+                    {chips.length > 0 && (
+                      <ul class="mt-2 flex flex-wrap gap-1.5 text-sm">
+                        {chips.map((a) => (
+                          <li class="rounded-full bg-cream px-2.5 py-0.5">
+                            {nameOf(a)}
+                            {season(a) && <span class="text-sun-ink"> · {season(a)}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ul>
         </details>
       )
     }
@@ -196,77 +241,47 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
       <h2 id="families-heading" class="text-[1.75rem] leading-tight font-extrabold sm:text-3xl">
         {t.familiesHeading}
       </h2>
-      {
-        introOf(spot, lang).length > 0 && (
-          <div class="mt-2 max-w-3xl space-y-3 text-lg">
-            {introOf(spot, lang).map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
-          </div>
-        )
-      }
-      <p class="mt-1 text-muted">
-        {t.familiesSub(spot.inName[lang])} {t.spotStats(snapshot.marineSpecies, formatNumber(lang, snapshot.observations))}
-      </p>
-      <ul class="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        {
-          featured.map((family) => {
-            const lead = family.species.find((s) => s.photo)!;
-            const tier = familyTier(family);
-            return (
-              <li class="flex items-center gap-3 rounded-3xl bg-white p-2.5 shadow-[0_2px_0_rgba(29,43,79,0.08)] sm:flex-col sm:items-stretch sm:p-3 sm:text-center">
-                <Photo
-                  photo={lead.photo!}
-                  alt={commonName(lead.common, lang, lead.name)}
-                  width={300}
-                  aspect="aspect-square"
-                  class="size-20 shrink-0 rounded-full sm:h-auto sm:w-full sm:rounded-2xl"
-                />
-                <div class="flex min-w-0 flex-1 flex-col items-start hyphens-auto [overflow-wrap:anywhere] sm:items-center">
-                  <h3 class="text-lg leading-tight font-bold sm:mt-1 sm:text-xl">{familyName(family, lang)}</h3>
-                  <p class="text-sm text-muted">{t.speciesCount(family.species.length)}</p>
-                  {tier && (
-                    <span class="mt-1 inline-block">
-                      <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />
-                    </span>
-                  )}
-                  <Credit photo={lead.photo!} class="pt-1 sm:mt-auto" />
-                </div>
-              </li>
-            );
-          })
-        }
+      <h3 class="mt-1 font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
+        {t.abundance.common}
+      </h3>
+      <ul class="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {common.map(({ family, photo }) => <FamilyRow spot={spot} family={family} photo={photo} lang={lang} />)}
       </ul>
       {
-        others.length > 0 && (
+        sometimes.length + rarely.length > 0 && (
           <details class="group mt-6">
-            <summary class="mx-auto flex w-fit max-w-full cursor-pointer text-center list-none items-center gap-2 rounded-full bg-navy px-5 py-3 font-bold text-white">
-              {t.moreFamilies(others.length)}
+            <summary class="mx-auto flex w-fit max-w-full cursor-pointer list-none items-center gap-2 rounded-full bg-navy px-5 py-3 text-center font-bold text-white">
+              {t.moreFamilies(sometimes.length + rarely.length)}
               <svg viewBox="0 0 20 20" class="size-5 transition group-open:rotate-180" aria-hidden="true">
                 <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
               </svg>
             </summary>
-            <ul class="mt-5 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
-              {others.map((family) => {
-                const tier = familyTier(family);
-                return (
-                  <li class="flex items-center justify-between gap-2 border-b-2 border-dotted border-navy/10 py-2">
-                    <span>
-                      <span class="font-bold">{familyName(family, lang)}</span>
-                      <span class="text-muted"> · {t.speciesCount(family.species.length)}</span>
-                    </span>
-                    {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}
-                  </li>
-                );
-              })}
-            </ul>
+            {[
+              { label: t.abundance.sometimes, list: sometimes },
+              { label: t.abundance.rare, list: rarely },
+            ]
+              .filter(({ list }) => list.length > 0)
+              .map(({ label, list }) => (
+                <>
+                  <h3 class="mt-6 font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
+                    {label}
+                  </h3>
+                  <ul class="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                    {list.map(({ family, photo }) => (
+                      <FamilyRow spot={spot} family={family} photo={photo} lang={lang} />
+                    ))}
+                  </ul>
+                </>
+              ))}
           </details>
         )
       }
     </section>
 
-    <p class="mt-10 text-center text-[0.9375rem] text-muted">
+    <PhotoCredits credits={credits} lang={lang} />
+    <p class="mt-6 text-center text-[0.9375rem] text-muted">
       {t.reportError} <a href={mailto}>{t.reportErrorLink}</a>
     </p>
   </article>
+  <Lightbox slides={slides} lang={lang} />
 </Layout>

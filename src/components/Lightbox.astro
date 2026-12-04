@@ -1,0 +1,100 @@
+---
+import type { Photo } from "../../pipeline/inat.ts";
+import { creditParts } from "../lib/credit.ts";
+import { ui, type Lang } from "../lib/i18n.ts";
+import { photoUrl } from "../lib/photos.ts";
+
+export type Slide = { photo: Photo; title: string };
+type Props = { slides: Slide[]; lang: Lang };
+const { slides, lang } = Astro.props;
+const t = ui[lang];
+const arrow = "grid size-12 place-items-center rounded-full bg-white/15 hover:bg-white/25";
+---
+
+{
+  slides.length > 0 && (
+    <dialog
+      id="lightbox"
+      aria-label={t.enlarge}
+      class="m-0 size-full max-h-none max-w-none bg-navy/95 p-0 text-white backdrop:bg-navy/80"
+    >
+      <div class="flex h-full flex-col">
+        <div class="flex justify-end p-3">
+          <button type="button" data-close class={arrow} aria-label={t.close}>
+            <svg viewBox="0 0 20 20" class="size-6" aria-hidden="true">
+              <path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <ul data-track class="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
+          {slides.map((slide) => {
+            const { name, license } = creditParts(slide.photo);
+            return (
+              <li class="flex w-full shrink-0 snap-center flex-col items-center justify-center gap-3 px-4">
+                <img
+                  src={photoUrl(slide.photo, "large")}
+                  alt={slide.title}
+                  loading="lazy"
+                  decoding="async"
+                  class="min-h-0 max-w-full flex-1 object-contain"
+                />
+                <p class="text-center">
+                  <span class="block font-display text-xl font-bold">{slide.title}</span>
+                  <a href={slide.photo.source} rel="nofollow" class="text-sm font-normal text-white decoration-white/40">
+                    {name} · {license}
+                  </a>
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+        <div class:list={["flex items-center justify-between p-3", slides.length === 1 && "invisible"]}>
+          <button type="button" data-step="-1" class={arrow} aria-label={t.previous}>
+            <svg viewBox="0 0 20 20" class="size-6" aria-hidden="true">
+              <path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </button>
+          <span data-counter class="font-bold tabular-nums" aria-live="polite" />
+          <button type="button" data-step="1" class={arrow} aria-label={t.next}>
+            <svg viewBox="0 0 20 20" class="size-6" aria-hidden="true">
+              <path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+  )
+}
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#lightbox");
+  const track = dialog?.querySelector<HTMLElement>("[data-track]");
+  const counter = dialog?.querySelector<HTMLElement>("[data-counter]");
+
+  if (dialog && track && counter) {
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const showCounter = () => {
+      counter.textContent = `${current() + 1} / ${track.children.length}`;
+    };
+    const go = (index: number) => {
+      track.scrollTo({ left: index * track.clientWidth, behavior: "instant" });
+      showCounter();
+    };
+
+    document.addEventListener("click", (event) => {
+      const opener = (event.target as Element).closest<HTMLElement>("[data-slide]");
+      if (!opener) return;
+      dialog.showModal();
+      go(Number(opener.dataset.slide));
+    });
+    dialog.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
+    for (const button of dialog.querySelectorAll<HTMLElement>("[data-step]")) {
+      button.addEventListener("click", () => go(current() + Number(button.dataset.step)));
+    }
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") go(current() - 1);
+      if (event.key === "ArrowRight") go(current() + 1);
+    });
+    track.addEventListener("scrollend", showCounter);
+  }
+</script>

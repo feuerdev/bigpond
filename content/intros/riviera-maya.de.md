@@ -1,1 +1,1 @@
-Rund um Cancún und an der Riviera Maya schnorchelst du mit Blauen Doktorfischen, Papageifischen, Grunzern und Grünen Meeresschildkröten. Auch Spitzkrokodile und Bullenhaie wurden hier beobachtet, also halte dich an Schilder und Rettungsschwimmer und meide trübes Lagunenwasser.
+Rund um Cancún und an der Riviera Maya schnorchelst du mit Blauen Doktorfischen, Papageifischen, Grunzern und Grünen Meeresschildkröten.

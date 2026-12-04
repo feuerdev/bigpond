@@ -8,6 +8,7 @@ export type DangerEntry = {
   aphiaId: number;
   inatId: number | null;
   tier: Tier;
+  short: { en: string; de: string };
   reason: { en: string; de: string };
   sources: { title: string; url: string }[];
 };

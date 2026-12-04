@@ -1,1 +1,1 @@
-Vor Teneriffa sind Kurzflossen-Grindwale ein Highlight, näher am Ufer leben Europäische Papageifische und Geringelte Seehasen. Portugiesische Galeeren werden hier recht oft beobachtet, also fass niemals eine blaue Blase im Wasser oder am Strand an.
+Vor Teneriffa siehst du Kurzflossen-Grindwale, näher am Ufer dann Europäische Papageifische und Geringelte Seehasen.

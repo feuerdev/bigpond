@@ -1,1 +1,1 @@
-In Fuerteventura you can spot short-snouted seahorses, Madeira gobies and lively Sally Lightfoot crabs on the shore. Portuguese man o' wars do turn up here, so never touch a blue, balloon-like float in the water or on the beach.
+In Fuerteventura you can spot short-snouted seahorses, Madeira gobies and nimble Sally Lightfoot crabs on the shore.

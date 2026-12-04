@@ -1,1 +1,1 @@
-In Mallorca you'll meet white sea breams, painted combers and peacock wrasses. A Portuguese man o' war has been recorded here only once, while mauve stingers are a much more common sight, so keep an eye out for jellyfish.
+In Mallorca you'll meet white sea breams, painted combers and peacock wrasses.

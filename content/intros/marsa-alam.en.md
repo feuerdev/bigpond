@@ -1,1 +1,1 @@
-In Marsa Alam, sohal surgeonfish, masked pufferfish and bluespotted fantail rays are reef favourites. Oceanic whitetip sharks have been seen here, plus rare stonefish, geography cones and a tiger shark, so keep your distance and leave shells alone.
+In Marsa Alam you might meet reef favourites like sohal surgeonfish, masked pufferfish and bluespotted fantail rays.

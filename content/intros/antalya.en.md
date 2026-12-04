@@ -1,1 +1,1 @@
-Swimmers in Antalya often meet ornate wrasses, pufferfish and, with a bit of luck, green or loggerhead sea turtles. Rabbitfish are common here too, so enjoy them from a distance, as their fin spines can give a painful sting.
+In Antalya you'll often meet ornate wrasses, pufferfish and, with a bit of luck, even sea turtles.

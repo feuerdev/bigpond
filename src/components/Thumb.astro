@@ -1,0 +1,37 @@
+---
+import type { Photo as PhotoData } from "../../pipeline/inat.ts";
+import type { Kind } from "../../pipeline/kinds.ts";
+import KindIcon from "./KindIcon.astro";
+import Photo from "./Photo.astro";
+
+type Props = {
+  photo?: PhotoData;
+  kind: Kind;
+  alt: string;
+  width: number;
+  class: string;
+  slide?: number;
+  enlargeLabel?: string;
+};
+const { photo, kind, alt, width, class: className, slide, enlargeLabel } = Astro.props;
+const shape = ["shrink-0 overflow-hidden rounded-full", className];
+---
+
+{
+  photo && slide !== undefined ? (
+    <button
+      type="button"
+      data-slide={slide}
+      aria-label={`${enlargeLabel}: ${alt}`}
+      class:list={[shape, "relative z-10 cursor-zoom-in"]}
+    >
+      <Photo photo={photo} alt={alt} width={width} aspect="aspect-square" class="size-full" />
+    </button>
+  ) : photo ? (
+    <Photo photo={photo} alt={alt} width={width} aspect="aspect-square" class:list={shape} />
+  ) : (
+    <span class:list={[shape, "grid place-items-center bg-sea-light/50 text-sea-deep"]}>
+      <KindIcon kind={kind} class="size-3/5" />
+    </span>
+  )
+}
