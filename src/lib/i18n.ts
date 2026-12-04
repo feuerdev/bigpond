@@ -68,7 +68,7 @@ export const ui = {
     speciesCount: (count: number) => `${count} species`,
     moreFamilies: (count: number) => `Show ${count} more groups`,
     abundance: { common: "Common", sometimes: "Sometimes", rare: "Rare" },
-    photosCount: (count: string) => `${count} photos`,
+    sightingsCount: (count: string) => `${count} sightings`,
     familyHeading: (name: string, inName: string) => `${name} ${inName}`,
     familyDescription: (name: string, inName: string, species: number) =>
       `${name} ${inName}: ${species} species people have photographed, and which ones to leave alone.`,
@@ -152,7 +152,7 @@ export const ui = {
     speciesCount: (count: number) => `${count} ${count === 1 ? "Art" : "Arten"}`,
     moreFamilies: (count: number) => `${count} weitere Gruppen anzeigen`,
     abundance: { common: "Häufig", sometimes: "Manchmal", rare: "Selten" },
-    photosCount: (count: string) => `${count} Fotos`,
+    sightingsCount: (count: string) => `${count} Sichtungen`,
     familyHeading: (name: string, inName: string) => `${name} ${inName}`,
     familyDescription: (name: string, inName: string, species: number) =>
       `${name} ${inName}: ${species} Arten, die Menschen fotografiert haben, und welche du besser in Ruhe lässt.`,

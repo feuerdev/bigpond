@@ -15,6 +15,7 @@ type Props = {
 };
 const { photo, kind, alt, width, class: className, slide, enlargeLabel } = Astro.props;
 const shape = ["shrink-0 overflow-hidden rounded-full", className];
+const round = ["shrink-0 rounded-full", className];
 ---
 
 {
@@ -23,9 +24,20 @@ const shape = ["shrink-0 overflow-hidden rounded-full", className];
       type="button"
       data-slide={slide}
       aria-label={`${enlargeLabel}: ${alt}`}
-      class:list={[shape, "relative z-10 cursor-zoom-in"]}
+      class:list={[round, "relative z-10 cursor-zoom-in"]}
     >
-      <Photo photo={photo} alt={alt} width={width} aspect="aspect-square" class="size-full" />
+      <Photo photo={photo} alt={alt} width={width} aspect="aspect-square" class="size-full rounded-full" />
+      <span class="absolute right-1 bottom-1 grid size-7 place-items-center rounded-full bg-white/90 text-sea-deep shadow">
+        <svg viewBox="0 0 20 20" class="size-4" aria-hidden="true">
+          <path
+            d="M8.5 3.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12.5 12.5l4 4M8.5 6.5v4M6.5 8.5h4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
     </button>
   ) : photo ? (
     <Photo photo={photo} alt={alt} width={width} aspect="aspect-square" class:list={shape} />

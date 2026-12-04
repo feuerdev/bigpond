@@ -105,7 +105,7 @@ const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
       <p class="mt-2 max-w-2xl text-lg">{introOf(spot, lang)}</p>
       <ul class="mt-3 flex flex-wrap gap-2">
         <li class={chip}>{t.speciesCount(snapshot.marineSpecies)}</li>
-        <li class={chip}>{t.photosCount(formatNumber(lang, snapshot.observations))}</li>
+        <li class={chip}>{t.sightingsCount(formatNumber(lang, snapshot.observations))}</li>
       </ul>
     </div>
     <Wave class="text-cream" />
@@ -121,11 +121,11 @@ const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
               {t.redHeadingCount(red.length)}
             </h2>
           </div>
-          <ul class="mt-3 grid gap-3 lg:grid-cols-3">
+          <ul class="mt-3 grid gap-3 md:grid-cols-2">
             {red.map((animal) => {
               const link = familyLink(animal.familyId);
               return (
-                <li class="flex items-center gap-3 rounded-3xl bg-white p-3 shadow-[0_2px_0_rgba(198,61,44,0.25)] sm:p-4 lg:flex-col lg:text-center">
+                <li class="flex items-center gap-3 rounded-3xl bg-white p-3 shadow-[0_2px_0_rgba(198,61,44,0.25)] sm:p-4">
                   <Thumb
                     photo={animal.photo}
                     kind={kindOfFamily.get(animal.familyId) ?? "other"}
@@ -194,7 +194,6 @@ const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
               const lead = group[0]!;
               const link = familyLink(lead.entry.aphiaId);
               const family = snapshot.families.find((f) => f.aphiaId === lead.entry.aphiaId);
-              const chips = (family ? group : group.slice(1)).slice(0, 6);
               return (
                 <li class="flex gap-3 rounded-2xl bg-white p-3">
                   <Thumb
@@ -215,16 +214,6 @@ const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
                       )}
                     </h3>
                     <p class="font-bold text-sun-ink">{lead.entry.short[lang]}</p>
-                    {chips.length > 0 && (
-                      <ul class="mt-2 flex flex-wrap gap-1.5 text-sm">
-                        {chips.map((a) => (
-                          <li class="rounded-full bg-cream px-2.5 py-0.5">
-                            {nameOf(a)}
-                            {season(a) && <span class="text-sun-ink"> · {season(a)}</span>}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
                   </div>
                 </li>
               );
