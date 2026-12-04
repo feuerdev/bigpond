@@ -11,6 +11,7 @@ import type { Spot } from "../../pipeline/spots.ts";
 import dangerJson from "../../content/danger.json" with { type: "json" };
 import familyJson from "../../content/families.json" with { type: "json" };
 import photoJson from "../../content/photos.json" with { type: "json" };
+import excludedJson from "../../content/excluded.json" with { type: "json" };
 import { countries, type Country } from "./countries.ts";
 import type { Lang } from "./i18n.ts";
 
@@ -28,7 +29,43 @@ const introFiles = import.meta.glob<string>("../../content/intros/*.md", {
   query: "?raw",
   import: "default",
 });
-const snapshots = new Map(Object.values(snapshotFiles).map((s) => [s.spot, s]));
+export type Exclusion = {
+  spot: string;
+  aphiaId: number;
+  name: string;
+  observations: number;
+  reason: string;
+  link: string;
+};
+export const exclusions = excludedJson as Exclusion[];
+
+const snapshots = new Map(
+  Object.values(snapshotFiles).map((s) => [s.spot, withoutExclusions(s)] as const),
+);
+
+function withoutExclusions(snapshot: Snapshot): Snapshot {
+  const excluded = new Set(
+    exclusions.filter((e) => e.spot === snapshot.spot).map((e) => e.aphiaId),
+  );
+  const families = snapshot.families.flatMap((family) => {
+    const species = family.species.filter((s) => !excluded.has(s.aphiaId));
+    if (species.length === family.species.length) return [family];
+    if (species.length === 0) return [];
+    const observations = species.reduce((sum, s) => sum + s.observations, 0);
+    return [{ ...family, species, observations }];
+  });
+  const alsoRecorded = snapshot.alsoRecorded.filter((r) => !excluded.has(r.aphiaId));
+  const species = families.flatMap((family) => family.species);
+  return {
+    ...snapshot,
+    families,
+    alsoRecorded,
+    marineSpecies:
+      snapshot.marineSpecies -
+      (snapshot.families.flatMap((f) => f.species).length - species.length),
+    observations: families.reduce((sum, family) => sum + family.observations, 0),
+  };
+}
 
 export const spots: Spot[] = Object.values(spotFiles)
   .filter((spot) => snapshots.get(spot.id)?.passesGate)
@@ -80,6 +117,8 @@ export type FlaggedAnimal = {
   records?: number;
   photo?: SpeciesEntry["photo"];
   recordedOnly: boolean;
+  rare: boolean;
+  lastSeen?: number;
 };
 
 export function flaggedAnimals(snapshot: Snapshot): FlaggedAnimal[] {
@@ -97,6 +136,8 @@ export function flaggedAnimals(snapshot: Snapshot): FlaggedAnimal[] {
               observations: species.observations,
               photo: chosenPhotos[species.aphiaId] ?? species.photo,
               recordedOnly: false,
+              rare: species.danger.tier === "red" && isOneOff(species),
+              lastSeen: species.lastSeen,
             },
           ]
         : [],
@@ -111,12 +152,19 @@ export function flaggedAnimals(snapshot: Snapshot): FlaggedAnimal[] {
     records: r.records,
     photo: chosenPhotos[r.aphiaId] ?? r.photo,
     recordedOnly: true,
+    rare: false,
   }));
   return [...seen, ...recorded];
 }
 
+function isOneOff(species: SpeciesEntry): boolean {
+  return species.observers < 2 && !species.inObis;
+}
+
 export function familyTier(family: FamilyEntry): Tier | undefined {
-  const tiers = family.species.map((s) => s.danger?.tier);
+  const tiers = family.species.map((s) =>
+    s.danger?.tier === "red" && isOneOff(s) ? undefined : s.danger?.tier,
+  );
   if (tiers.includes("red")) return "red";
   if (tiers.includes("yellow")) return "yellow";
   return undefined;

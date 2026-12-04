@@ -17,6 +17,7 @@ import { countryPath, spotPaths } from "../lib/paths.ts";
 import { monthlyEffort, peakMonths } from "../lib/seasons.ts";
 import Credit from "./Credit.astro";
 import Photo from "./Photo.astro";
+import RareRecords from "./RareRecords.astro";
 import TierBadge from "./TierBadge.astro";
 import Wave from "./Wave.astro";
 
@@ -26,7 +27,8 @@ const t = ui[lang];
 const snapshot = snapshotOf(spot);
 const country = countryOf(spot);
 const flagged = flaggedAnimals(snapshot);
-const red = flagged.filter((a) => a.tier === "red");
+const red = flagged.filter((a) => a.tier === "red" && !a.rare);
+const rare = flagged.filter((a) => a.rare);
 const yellow = flagged.filter((a) => a.tier === "yellow");
 const featuredFamilies = 6;
 const featured = snapshot.families
@@ -128,6 +130,7 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
               </li>
             ))}
           </ul>
+          <RareRecords animals={rare} lang={lang} class="mt-3 px-1 text-coral-ink" />
         </section>
       ) : (
         <div class="flex items-start gap-2 rounded-3xl bg-leaf-soft p-4 text-leaf-ink">
@@ -137,6 +140,7 @@ const mailto = `mailto:${reportAddress}?subject=${encodeURIComponent(`Big Pond: 
           <div>
             <h2 class="font-sans text-lg font-extrabold">{t.noRed}</h2>
             <p class="text-[0.9375rem]">{t.sightingsIncomplete}</p>
+            <RareRecords animals={rare} lang={lang} class="mt-2" />
           </div>
         </div>
       )

@@ -52,6 +52,7 @@ export type Observation = {
   taxonId: number;
   taxonName: string;
   taxonRank: string;
+  userId: number | null;
 };
 
 type ObservationPage = {
@@ -61,6 +62,7 @@ type ObservationPage = {
     observed_on: string | null;
     location: string | null;
     taxon: { id: number; name: string; rank: string } | null;
+    user?: { id: number } | null;
   }[];
 };
 
@@ -94,7 +96,7 @@ async function fetchObservationBatch(
       order_by: "id",
       order: "asc",
       id_above: String(idAbove),
-      fields: "id,observed_on,location,taxon.id,taxon.name,taxon.rank",
+      fields: "id,observed_on,location,taxon.id,taxon.name,taxon.rank,user.id",
     });
     const page = (await getJson(`${api}/v2/observations?${params}`)) as ObservationPage;
     for (const result of page.results) {
@@ -108,6 +110,7 @@ async function fetchObservationBatch(
         taxonId: result.taxon.id,
         taxonName: result.taxon.name,
         taxonRank: result.taxon.rank,
+        userId: result.user?.id ?? null,
       });
     }
     const last = page.results.at(-1);

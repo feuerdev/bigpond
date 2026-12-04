@@ -34,11 +34,13 @@ async function toSpeciesObservations(
   const parents = await fetchTaxa(getJson, belowSpecies, "en");
   return observations.flatMap((o) => {
     if (o.taxonRank === "species") {
-      return [{ inatId: o.taxonId, name: o.taxonName, observedOn: o.observedOn }];
+      return [{ inatId: o.taxonId, name: o.taxonName, observedOn: o.observedOn, userId: o.userId }];
     }
     const name = speciesName(o.taxonName, o.taxonRank);
     const parent = parents.get(o.taxonId)?.ancestors?.find((a) => a.rank === "species");
-    return name && parent ? [{ inatId: parent.id, name, observedOn: o.observedOn }] : [];
+    return name && parent
+      ? [{ inatId: parent.id, name, observedOn: o.observedOn, userId: o.userId }]
+      : [];
   });
 }
 

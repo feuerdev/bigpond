@@ -10,6 +10,7 @@ Shows beachgoers which sea animals live at a coast and which ones to watch out f
 - `data/snapshots/`: one generated JSON file per spot. Never edit these by hand.
 - `content/intros/<spot>.<lang>.md`: the short intro under each spot title, one paragraph per blank line.
 - `content/photos.json`: hand-picked photos for dangerous species, keyed by WoRMS id, in the snapshot photo format. Only CC0, CC BY, CC BY-SA or public domain.
+- `content/excluded.json`: reviewed wrong records, each with the spot, the WoRMS id, a reason and a link. The site removes them from that spot's data.
 - `content/families.json`: common names for WoRMS families, in English and German, that replace iNaturalist's names where those are missing or awkward.
 - `src/`: the Astro site. Country pages only exist for countries with at least two spots.
 

@@ -11,7 +11,7 @@ type Props = { spot: Spot; lang: Lang };
 const { spot, lang } = Astro.props;
 const t = ui[lang];
 const snapshot = snapshotOf(spot);
-const red = flaggedAnimals(snapshot).filter((a) => a.tier === "red").length;
+const red = flaggedAnimals(snapshot).filter((a) => a.tier === "red" && !a.rare).length;
 const lead = snapshot.families
   .flatMap((f) => f.species)
   .filter((s) => s.photo)
