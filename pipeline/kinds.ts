@@ -22,6 +22,7 @@ export type Kind = (typeof kinds)[number];
 
 const kindByTaxon: Record<string, Kind> = {
   Actinopterygii: "fish",
+  Teleostei: "fish",
   Holocephali: "fish",
   Myxini: "fish",
   Elasmobranchii: "shark",

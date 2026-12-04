@@ -91,4 +91,8 @@
   .maplibregl-ctrl-top-right {
     @apply max-lg:top-16;
   }
+
+  .maplibregl-ctrl-bottom-right {
+    @apply max-lg:hidden;
+  }
 }

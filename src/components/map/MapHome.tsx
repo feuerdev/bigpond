@@ -252,9 +252,13 @@ export default function MapHome({ lang, pins, dangerList, familyNames, familyPho
   async function search(event: FormEvent) {
     event.preventDefault();
     if (!query.trim()) return;
-    const found = places.length > 0 ? places : await searchPlaces(query, lang);
-    if (found[0]) choose(found[0]);
-    else setNotice(t.noPlace);
+    try {
+      const found = places.length > 0 ? places : await searchPlaces(query, lang);
+      if (found[0]) choose(found[0]);
+      else setNotice(t.noPlace);
+    } catch {
+      setNotice(t.mapError);
+    }
   }
 
   function useMyLocation() {
