@@ -157,11 +157,11 @@
   },
   "Eubranchidae": {
     "en": "Balloon sea slugs",
-    "de": "Fadenschnecken"
+    "de": "Eubranchus-Fadenschnecken"
   },
   "Facelinidae": {
     "en": "Facelinid sea slugs",
-    "de": "Fadenschnecken"
+    "de": "Facelina-Fadenschnecken"
   },
   "Faviidae": {
     "en": "Brain corals",
@@ -169,7 +169,7 @@
   },
   "Flabellinidae": {
     "en": "Flabellinid sea slugs",
-    "de": "Fadenschnecken"
+    "de": "Flabellina-Fadenschnecken"
   },
   "Goniodorididae": {
     "en": "Goniodorid sea slugs",
@@ -236,7 +236,7 @@
     "de": "Hirn- und Sternkorallen"
   },
   "Moronidae": {
-    "en": "Sea basses",
+    "en": "Temperate basses",
     "de": "Wolfsbarsche"
   },
   "Octopodidae": {
@@ -325,7 +325,7 @@
   },
   "Samlidae": {
     "en": "Aeolid sea slugs",
-    "de": "Fadenschnecken"
+    "de": "Samla-Fadenschnecken"
   },
   "Sciaenidae": {
     "en": "Drums and croakers",
@@ -353,7 +353,7 @@
   },
   "Tegulidae": {
     "en": "Top shells",
-    "de": "Kreiselschnecken"
+    "de": "Tegula-Kreiselschnecken"
   },
   "Tylodinidae": {
     "en": "Umbrella slugs",

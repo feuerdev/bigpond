@@ -95,6 +95,10 @@ const arrow = "grid size-12 place-items-center rounded-full bg-white/15 hover:bg
       if (event.key === "ArrowLeft") go(current() - 1);
       if (event.key === "ArrowRight") go(current() + 1);
     });
-    track.addEventListener("scrollend", showCounter);
+    let frame = 0;
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(showCounter);
+    });
   }
 </script>

@@ -42,18 +42,24 @@ const yellowGroups = [...Map.groupBy(yellow, (a) => a.entry.aphiaId).values()].s
 
 const labels = abundances(snapshot.families);
 const families = snapshot.families.map((family) => ({ family, photo: familyPhoto(family) }));
+const shownFamilies = 12;
 const common = families.filter(({ family }) => labels.get(family.aphiaId) === "common");
+const shown = common.slice(0, shownFamilies);
+const moreCommon = common.slice(shownFamilies);
 const sometimes = families.filter(({ family }) => labels.get(family.aphiaId) === "sometimes");
 const rarely = families.filter(({ family }) => labels.get(family.aphiaId) === "rare");
 
 const kindOfFamily = new Map(snapshot.families.map((f) => [f.aphiaId, f.kind]));
+const photoOfFamily = new Map(families.map(({ family, photo }) => [family.aphiaId, photo]));
+const thumbOf = (animal: FlaggedAnimal) => animal.photo ?? photoOfFamily.get(animal.familyId);
 const nameOf = (animal: FlaggedAnimal) => commonName(animal.common, lang, animal.name);
-const slides = red.flatMap((a) => (a.photo ? [{ photo: a.photo, title: nameOf(a) }] : []));
+const slides = [...red, ...yellowGroups.map((group) => group[0]!)].flatMap((a) =>
+  a.photo ? [{ photo: a.photo, title: nameOf(a) }] : [],
+);
+const slideOf = (animal: FlaggedAnimal) =>
+  animal.photo ? slides.findIndex((s) => s.photo === animal.photo) : undefined;
 const credits = [
   ...slides,
-  ...yellowGroups.flatMap((group) =>
-    group[0]!.photo ? [{ photo: group[0]!.photo, title: nameOf(group[0]!) }] : [],
-  ),
   ...families.flatMap(({ family, photo }) =>
     photo ? [{ photo, title: familyName(family, lang) }] : [],
   ),
@@ -127,12 +133,12 @@ const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
               return (
                 <li class="flex items-center gap-3 rounded-3xl bg-white p-3 shadow-[0_2px_0_rgba(198,61,44,0.25)] sm:p-4">
                   <Thumb
-                    photo={animal.photo}
+                    photo={thumbOf(animal)}
                     kind={kindOfFamily.get(animal.familyId) ?? "other"}
                     alt={nameOf(animal)}
                     width={112}
                     class="size-24 sm:size-28"
-                    slide={animal.photo ? slides.findIndex((s) => s.photo === animal.photo) : undefined}
+                    slide={slideOf(animal)}
                     enlargeLabel={t.enlarge}
                   />
                   <div class="min-w-0 flex-1">
@@ -197,11 +203,13 @@ const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
               return (
                 <li class="flex gap-3 rounded-2xl bg-white p-3">
                   <Thumb
-                    photo={lead.photo}
+                    photo={thumbOf(lead)}
                     kind={kindOfFamily.get(lead.familyId) ?? "other"}
-                    alt=""
+                    alt={nameOf(lead)}
                     width={64}
                     class="size-14"
+                    slide={slideOf(lead)}
+                    enlargeLabel={t.enlarge}
                   />
                   <div class="min-w-0 flex-1">
                     <h3 class="text-lg leading-tight font-bold">
@@ -210,7 +218,18 @@ const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
                           {familyName(family, lang)}
                         </a>
                       ) : (
-                        nameOf(lead)
+                        group.map((animal, i) => (
+                          <>
+                            {i > 0 && ", "}
+                            {familyLink(animal.familyId) ? (
+                              <a href={familyLink(animal.familyId)} class="text-navy">
+                                {nameOf(animal)}
+                              </a>
+                            ) : (
+                              nameOf(animal)
+                            )}
+                          </>
+                        ))
                       )}
                     </h3>
                     <p class="font-bold text-sun-ink">{lead.entry.short[lang]}</p>
@@ -234,27 +253,30 @@ const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
         {t.abundance.common}
       </h3>
       <ul class="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-        {common.map(({ family, photo }) => <FamilyRow spot={spot} family={family} photo={photo} lang={lang} />)}
+        {shown.map(({ family, photo }) => <FamilyRow spot={spot} family={family} photo={photo} lang={lang} />)}
       </ul>
       {
-        sometimes.length + rarely.length > 0 && (
+        moreCommon.length + sometimes.length + rarely.length > 0 && (
           <details class="group mt-6">
             <summary class="mx-auto flex w-fit max-w-full cursor-pointer list-none items-center gap-2 rounded-full bg-navy px-5 py-3 text-center font-bold text-white">
-              {t.moreFamilies(sometimes.length + rarely.length)}
+              {t.moreFamilies(moreCommon.length + sometimes.length + rarely.length)}
               <svg viewBox="0 0 20 20" class="size-5 transition group-open:rotate-180" aria-hidden="true">
                 <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
               </svg>
             </summary>
             {[
+              { label: undefined, list: moreCommon },
               { label: t.abundance.sometimes, list: sometimes },
               { label: t.abundance.rare, list: rarely },
             ]
               .filter(({ list }) => list.length > 0)
               .map(({ label, list }) => (
                 <>
-                  <h3 class="mt-6 font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
-                    {label}
-                  </h3>
+                  {label && (
+                    <h3 class="mt-6 font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
+                      {label}
+                    </h3>
+                  )}
                   <ul class="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                     {list.map(({ family, photo }) => (
                       <FamilyRow spot={spot} family={family} photo={photo} lang={lang} />
