@@ -1,6 +1,6 @@
 {
   "spot": "ibiza",
-  "observations": 1496,
+  "observations": 1498,
   "marineSpecies": 263,
   "passesGate": true,
   "families": [
@@ -11,6 +11,7 @@
         "en": "Seabreams and Porgies",
         "de": "Meerbrassen"
       },
+      "kind": "fish",
       "observations": 242,
       "species": [
         {
@@ -36,12 +37,15 @@
             2,
             0
           ],
+          "observers": 17,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/359029699/medium.jpeg",
             "attribution": "(c) \nRoberto Pillon, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/359029699"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 1577363,
@@ -65,7 +69,10 @@
             3,
             0,
             0
-          ]
+          ],
+          "observers": 17,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127064,
@@ -90,12 +97,15 @@
             1,
             0
           ],
+          "observers": 14,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/424954652/medium.jpg",
             "attribution": "(c) Guido and Carrara family, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/424954652"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127054,
@@ -120,12 +130,15 @@
             1,
             0
           ],
+          "observers": 17,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/429699/medium.jpg",
             "attribution": "(c) Philippe Guillaume, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/429699"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127052,
@@ -150,12 +163,15 @@
             0,
             0
           ],
+          "observers": 7,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/87357945/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/87357945"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127049,
@@ -179,7 +195,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 3,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127055,
@@ -203,7 +222,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 5,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 151523,
@@ -228,12 +250,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/167478208/medium.jpeg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/167478208"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127066,
@@ -258,12 +283,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42541170/medium.jpeg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/42541170"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127047,
@@ -288,12 +316,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/27718429/medium.jpeg",
             "attribution": "(c) Emanuele Santarelli, some rights reserved (CC BY-SA), uploaded by Emanuele Santarelli",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/27718429"
-          }
+          },
+          "lastSeen": 2022
         },
         {
           "aphiaId": 127063,
@@ -318,12 +349,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/389417130/medium.jpg",
             "attribution": "(c) Michael Bommerer, some rights reserved (CC BY), uploaded by Michael Bommerer",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/389417130"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126828,
@@ -348,12 +382,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/23623883/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/23623883"
-          }
+          },
+          "lastSeen": 2022
         },
         {
           "aphiaId": 126830,
@@ -376,7 +413,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2023
         }
       ]
     },
@@ -387,6 +427,7 @@
         "en": "Wrasses and Parrotfishes",
         "de": "Lippfische"
       },
+      "kind": "fish",
       "observations": 181,
       "species": [
         {
@@ -412,12 +453,15 @@
             1,
             0
           ],
+          "observers": 20,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/223313/medium.jpeg",
             "attribution": "(c) Matthieu Sontag, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/223313"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 273575,
@@ -441,7 +485,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 5,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126963,
@@ -466,12 +513,15 @@
             1,
             0
           ],
+          "observers": 12,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/387911791/medium.jpeg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/387911791"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 273573,
@@ -496,12 +546,15 @@
             0,
             0
           ],
+          "observers": 9,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/139374071/medium.jpg",
             "attribution": "(c) Donald Davesne, some rights reserved (CC BY), uploaded by Donald Davesne",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/139374071"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126967,
@@ -525,7 +578,10 @@
             1,
             2,
             1
-          ]
+          ],
+          "observers": 5,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126971,
@@ -550,12 +606,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/160906095/medium.jpg",
             "attribution": "(c) Pauline Walsh Jacobson, some rights reserved (CC BY), uploaded by Pauline Walsh Jacobson",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/160906095"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 231441,
@@ -579,7 +638,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 273569,
@@ -603,7 +665,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 3,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 273572,
@@ -627,7 +692,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 3,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 1022907,
@@ -652,12 +720,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42349584/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/42349584"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126968,
@@ -682,12 +753,15 @@
             0,
             1
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/66894622/medium.jpg",
             "attribution": "Etrusko25, no known copyright restrictions (public domain)",
             "license": "pd",
             "source": "https://www.inaturalist.org/photos/66894622"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 273567,
@@ -711,7 +785,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 273574,
@@ -736,12 +813,15 @@
             1,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4644158/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/4644158"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -751,7 +831,8 @@
       "common": {
         "en": "Pelagiid Jellies"
       },
-      "observations": 89,
+      "kind": "jellyfish",
+      "observations": 91,
       "species": [
         {
           "aphiaId": 135305,
@@ -761,10 +842,10 @@
             "en": "Mauve Stinger",
             "de": "Leuchtqualle"
           },
-          "observations": 89,
+          "observations": 91,
           "months": [
             3,
-            0,
+            2,
             1,
             11,
             14,
@@ -776,10 +857,13 @@
             0,
             0
           ],
+          "observers": 53,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 135305
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -790,6 +874,7 @@
         "en": "Combtooth Blennies",
         "de": "Schleimfische"
       },
+      "kind": "fish",
       "observations": 58,
       "species": [
         {
@@ -815,12 +900,15 @@
             0,
             0
           ],
+          "observers": 4,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/299457449/medium.jpg",
             "attribution": "Etrusko25, no known copyright restrictions (public domain)",
             "license": "pd",
             "source": "https://www.inaturalist.org/photos/299457449"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126760,
@@ -845,12 +933,15 @@
             0,
             0
           ],
+          "observers": 4,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/48204248/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/48204248"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126781,
@@ -874,7 +965,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 6,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126778,
@@ -899,12 +993,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/40462607/medium.jpeg",
             "attribution": "(c) Chris Taklis, some rights reserved (CC BY), uploaded by Chris Taklis",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/40462607"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126771,
@@ -929,12 +1026,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/477096/medium.jpeg",
             "attribution": "(c) Roberto Pillon, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/477096"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 302165,
@@ -958,12 +1058,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4852277/medium.jpeg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/4852277"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 1011877,
@@ -988,12 +1091,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/3570669/medium.jpg",
             "attribution": "Etrusko25, no known copyright restrictions (public domain)",
             "license": "pd",
             "source": "https://www.inaturalist.org/photos/3570669"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126773,
@@ -1018,12 +1124,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/223985097/medium.jpg",
             "attribution": "(c) Donald Davesne, some rights reserved (CC BY), uploaded by Donald Davesne",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/223985097"
-          }
+          },
+          "lastSeen": 2022
         },
         {
           "aphiaId": 126762,
@@ -1047,7 +1156,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 712841,
@@ -1071,7 +1183,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 712842,
@@ -1095,7 +1210,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126770,
@@ -1120,12 +1238,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12241630/medium.jpg",
             "attribution": "(c) Bernard Picton, some rights reserved (CC BY), uploaded by Bernard Picton",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/12241630"
-          }
+          },
+          "lastSeen": 2022
         },
         {
           "aphiaId": 273134,
@@ -1149,7 +1270,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2021
         }
       ]
     },
@@ -1159,6 +1283,7 @@
       "common": {
         "en": "Actiniid Sea Anemones"
       },
+      "kind": "anemone",
       "observations": 51,
       "species": [
         {
@@ -1183,7 +1308,10 @@
             2,
             1,
             1
-          ]
+          ],
+          "observers": 15,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 854459,
@@ -1208,12 +1336,15 @@
             0,
             0
           ],
+          "observers": 17,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/219461090/medium.jpeg",
             "attribution": "(c) Eric Tittley, some rights reserved (CC BY), uploaded by Eric Tittley",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/219461090"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 413962,
@@ -1234,7 +1365,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -1245,6 +1379,7 @@
         "en": "Shore Crabs",
         "de": "Quadratkrabben"
       },
+      "kind": "crab",
       "observations": 44,
       "species": [
         {
@@ -1269,7 +1404,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 22,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 107457,
@@ -1292,7 +1430,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 3,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 107462,
@@ -1316,12 +1457,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/393223476/medium.jpg",
             "attribution": "(c) Nicola Faulks, some rights reserved (CC BY), uploaded by Nicola Faulks",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/393223476"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -1332,6 +1476,7 @@
         "en": "Sea Basses",
         "de": "Sägebarsche"
       },
+      "kind": "fish",
       "observations": 44,
       "species": [
         {
@@ -1356,7 +1501,10 @@
             3,
             1,
             0
-          ]
+          ],
+          "observers": 13,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127041,
@@ -1380,7 +1528,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 2,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127042,
@@ -1405,12 +1556,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/535137/medium.jpg",
             "attribution": "(c) Roberto Pillon, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/535137"
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -1421,6 +1575,7 @@
         "en": "Damselfishes",
         "de": "Riffbarsche"
       },
+      "kind": "fish",
       "observations": 43,
       "species": [
         {
@@ -1445,7 +1600,10 @@
             6,
             2,
             0
-          ]
+          ],
+          "observers": 16,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -1456,6 +1614,7 @@
         "en": "Jacks",
         "de": "Stachelmakrelen"
       },
+      "kind": "fish",
       "observations": 34,
       "species": [
         {
@@ -1480,7 +1639,10 @@
             1,
             2,
             0
-          ]
+          ],
+          "observers": 5,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126819,
@@ -1504,7 +1666,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 7,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126802,
@@ -1529,12 +1694,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/137450/medium.jpg",
             "attribution": "(c) NOAA Photo Library, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/137450"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126822,
@@ -1559,12 +1727,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/79973035/medium.jpeg",
             "attribution": "(c) Donald Davesne, some rights reserved (CC BY), uploaded by Donald Davesne",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/79973035"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -1574,6 +1745,7 @@
       "common": {
         "en": "Crowned Jellies"
       },
+      "kind": "jellyfish",
       "observations": 29,
       "species": [
         {
@@ -1598,7 +1770,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 11,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -1609,6 +1784,7 @@
         "en": "Gobies",
         "de": "Grundeln"
       },
+      "kind": "fish",
       "observations": 28,
       "species": [
         {
@@ -1634,12 +1810,15 @@
             1,
             0
           ],
+          "observers": 6,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/105606530/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/105606530"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126886,
@@ -1664,12 +1843,15 @@
             0,
             0
           ],
+          "observers": 4,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/231249283/medium.jpg",
             "attribution": "(c) Donald Davesne, some rights reserved (CC BY), uploaded by Donald Davesne",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/231249283"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126889,
@@ -1693,7 +1875,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2025
         },
         {
           "aphiaId": 126891,
@@ -1717,7 +1902,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2024
         },
         {
           "aphiaId": 126894,
@@ -1741,7 +1929,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126926,
@@ -1765,7 +1956,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2023
         },
         {
           "aphiaId": 126893,
@@ -1790,12 +1984,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/87357692/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/87357692"
-          }
+          },
+          "lastSeen": 2022
         },
         {
           "aphiaId": 126897,
@@ -1819,7 +2016,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2025
         }
       ]
     },
@@ -1830,6 +2030,7 @@
         "en": "Triplefins",
         "de": "Spitzkopf-Schleimfische"
       },
+      "kind": "fish",
       "observations": 26,
       "species": [
         {
@@ -1855,12 +2056,15 @@
             0,
             0
           ],
+          "observers": 4,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/135732395/medium.jpg",
             "attribution": "(c) jeyre, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/135732395"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 274027,
@@ -1884,12 +2088,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/690330380/medium.jpg",
             "attribution": "(c) Xavier Mas, some rights reserved (CC BY), uploaded by Xavier Mas",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/690330380"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127091,
@@ -1914,12 +2121,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4086624/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/4086624"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -1930,6 +2140,7 @@
         "en": "Top Snails",
         "de": "Kreiselschnecken"
       },
+      "kind": "snail",
       "observations": 26,
       "species": [
         {
@@ -1955,12 +2166,15 @@
             0,
             0
           ],
+          "observers": 12,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/295285339/medium.jpg",
             "attribution": "(c) Holger Krisp, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/295285339"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 689174,
@@ -1984,12 +2198,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17603384/medium.jpeg",
             "attribution": "(c) H. Zell, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/17603384"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 1039840,
@@ -2011,12 +2228,15 @@
             1,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/409798238/medium.png",
             "attribution": "(c) Mathijs Zonneveld, some rights reserved (CC BY), uploaded by Mathijs Zonneveld",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/409798238"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 141773,
@@ -2038,12 +2258,15 @@
             1,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/118714288/medium.jpeg",
             "attribution": "(c) anasacuta, some rights reserved (CC BY), uploaded by anasacuta",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/118714288"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 141831,
@@ -2064,7 +2287,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 576618,
@@ -2088,12 +2314,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/468654110/medium.png",
             "attribution": "(c) Mathijs Zonneveld, some rights reserved (CC BY), uploaded by Mathijs Zonneveld",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/468654110"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -2104,6 +2333,7 @@
         "en": "Groupers",
         "de": "Zackenbarsche"
       },
+      "kind": "fish",
       "observations": 24,
       "species": [
         {
@@ -2129,12 +2359,15 @@
             0,
             0
           ],
+          "observers": 5,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/429735/medium.jpg",
             "attribution": "(c) Philippe Guillaume, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/429735"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127034,
@@ -2158,7 +2391,10 @@
             2,
             0,
             0
-          ]
+          ],
+          "observers": 4,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127039,
@@ -2182,7 +2418,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127032,
@@ -2206,12 +2445,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/87946437/medium.png",
             "attribution": "(c) \nRoberto Pillon, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/87946437"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -2219,6 +2461,7 @@
       "aphiaId": 131625,
       "name": "Irciniidae",
       "common": {},
+      "kind": "other",
       "observations": 24,
       "species": [
         {
@@ -2243,7 +2486,10 @@
             1,
             1,
             0
-          ]
+          ],
+          "observers": 9,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 165081,
@@ -2267,7 +2513,10 @@
             3,
             0,
             0
-          ]
+          ],
+          "observers": 3,
+          "inObis": true,
+          "lastSeen": 2023
         }
       ]
     },
@@ -2278,6 +2527,7 @@
         "en": "Murex Snails",
         "de": "Stachelschnecken"
       },
+      "kind": "snail",
       "observations": 24,
       "species": [
         {
@@ -2303,12 +2553,15 @@
             0,
             0
           ],
+          "observers": 8,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/53397219/medium.jpeg",
             "attribution": "(c) H. Zell, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/53397219"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 140396,
@@ -2333,12 +2586,15 @@
             0,
             0
           ],
+          "observers": 6,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/220439015/medium.jpeg",
             "attribution": "(c) H. Zell, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/220439015"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -2346,6 +2602,7 @@
       "aphiaId": 123137,
       "name": "Ophidiasteridae",
       "common": {},
+      "kind": "star",
       "observations": 21,
       "species": [
         {
@@ -2369,7 +2626,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 9,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 124094,
@@ -2393,7 +2653,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 3,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -2403,6 +2666,7 @@
       "common": {
         "en": "Flat Crabs"
       },
+      "kind": "crab",
       "observations": 18,
       "species": [
         {
@@ -2428,12 +2692,15 @@
             0,
             0
           ],
+          "observers": 8,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/15595/medium.jpg",
             "attribution": "(c) Silke Baron, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/15595"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -2443,6 +2710,7 @@
       "common": {
         "en": "Cuttlefishes"
       },
+      "kind": "octopus",
       "observations": 17,
       "species": [
         {
@@ -2467,7 +2735,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 13,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -2478,6 +2749,7 @@
         "en": "Left-handed Hermit Crabs",
         "de": "Linkshändige Einsiedlerkrebse"
       },
+      "kind": "crab",
       "observations": 16,
       "species": [
         {
@@ -2502,7 +2774,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 8,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 107198,
@@ -2526,7 +2801,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 3,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 107194,
@@ -2549,7 +2827,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -2560,6 +2841,7 @@
         "en": "Goatfishes",
         "de": "Meerbarben"
       },
+      "kind": "fish",
       "observations": 16,
       "species": [
         {
@@ -2584,7 +2866,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 6,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126985,
@@ -2609,12 +2894,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/80055542/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/80055542"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -2625,6 +2913,7 @@
         "en": "Mullets",
         "de": "Meeräschen"
       },
+      "kind": "fish",
       "observations": 15,
       "species": [
         {
@@ -2650,12 +2939,15 @@
             1,
             0
           ],
+          "observers": 5,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/601058268/medium.jpg",
             "attribution": "(c) nbasargin, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/601058268"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126977,
@@ -2679,7 +2971,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 4,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126983,
@@ -2704,12 +2999,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175260223/medium.jpeg",
             "attribution": "no rights reserved, uploaded by Henggang Cui",
             "license": "cc0",
             "source": "https://www.inaturalist.org/photos/175260223"
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -2719,6 +3017,7 @@
       "common": {
         "en": "Ark Clams"
       },
+      "kind": "shell",
       "observations": 14,
       "species": [
         {
@@ -2744,12 +3043,15 @@
             1,
             0
           ],
+          "observers": 7,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/503710900/medium.jpg",
             "attribution": "(c) Ryan Hodnett, some rights reserved (CC BY-SA), uploaded by Ryan Hodnett",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/503710900"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 138793,
@@ -2774,12 +3076,15 @@
             1,
             0
           ],
+          "observers": 5,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/230363583/medium.jpeg",
             "attribution": "(c) Attila Oláh, some rights reserved (CC BY), uploaded by Attila Oláh",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/230363583"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -2790,6 +3095,7 @@
         "en": "palaemonid shrimps",
         "de": "Felsen- und Partnergarnelen"
       },
+      "kind": "crab",
       "observations": 13,
       "species": [
         {
@@ -2814,7 +3120,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 4,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 107616,
@@ -2838,7 +3147,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 107611,
@@ -2861,7 +3173,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2025
         },
         {
           "aphiaId": 107608,
@@ -2884,7 +3199,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 107617,
@@ -2907,7 +3225,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2024
         },
         {
           "aphiaId": 107626,
@@ -2928,7 +3249,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2022
         },
         {
           "aphiaId": 107633,
@@ -2952,7 +3276,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -2960,6 +3287,7 @@
       "aphiaId": 510797,
       "name": "Parechinidae",
       "common": {},
+      "kind": "urchin",
       "observations": 12,
       "species": [
         {
@@ -2985,6 +3313,8 @@
             0,
             0
           ],
+          "observers": 5,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44141813/medium.jpg",
             "attribution": "(c) Emanuele Santarelli, some rights reserved (CC BY-SA), uploaded by Emanuele Santarelli",
@@ -2994,7 +3324,8 @@
           "danger": {
             "tier": "yellow",
             "entry": 510518
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3005,6 +3336,7 @@
         "en": "Patellid Limpets",
         "de": "Napfschnecken"
       },
+      "kind": "snail",
       "observations": 12,
       "species": [
         {
@@ -3030,12 +3362,15 @@
             0,
             0
           ],
+          "observers": 9,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/49913269/medium.jpeg",
             "attribution": "(c) Chris Taklis, some rights reserved (CC BY), uploaded by Chris Taklis",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/49913269"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 140683,
@@ -3059,12 +3394,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/16255757/medium.jpeg",
             "attribution": "(c) H. Zell, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/16255757"
-          }
+          },
+          "lastSeen": 2023
         }
       ]
     },
@@ -3072,6 +3410,7 @@
       "aphiaId": 20790,
       "name": "Porpitidae",
       "common": {},
+      "kind": "jellyfish",
       "observations": 12,
       "species": [
         {
@@ -3097,12 +3436,15 @@
             0,
             0
           ],
+          "observers": 8,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/94738913/medium.jpg",
             "attribution": "(c) Niki Hubbard, some rights reserved (CC BY), uploaded by Niki Hubbard",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/94738913"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3113,6 +3455,7 @@
         "en": "Scorpionfishes",
         "de": "Skorpionfische"
       },
+      "kind": "fish",
       "observations": 12,
       "species": [
         {
@@ -3138,10 +3481,13 @@
             0,
             0
           ],
+          "observers": 4,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 125595
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127247,
@@ -3166,6 +3512,8 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/20070519/medium.jpeg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
@@ -3175,7 +3523,8 @@
           "danger": {
             "tier": "yellow",
             "entry": 125595
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 274721,
@@ -3200,10 +3549,13 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 125595
-          }
+          },
+          "lastSeen": 2022
         }
       ]
     },
@@ -3214,6 +3566,7 @@
         "en": "Morays",
         "de": "Muränen"
       },
+      "kind": "fish",
       "observations": 11,
       "species": [
         {
@@ -3239,10 +3592,13 @@
             0,
             0
           ],
+          "observers": 4,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 125431
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3250,6 +3606,7 @@
       "aphiaId": 106764,
       "name": "Eriphiidae",
       "common": {},
+      "kind": "crab",
       "observations": 10,
       "species": [
         {
@@ -3275,12 +3632,15 @@
             0,
             0
           ],
+          "observers": 8,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/16018849/medium.jpeg",
             "attribution": "(c) Nicola Simoncini, some rights reserved (CC BY), uploaded by Nicola Simoncini",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/16018849"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3288,6 +3648,7 @@
       "aphiaId": 264862,
       "name": "Leucotheidae",
       "common": {},
+      "kind": "jellyfish",
       "observations": 10,
       "species": [
         {
@@ -3313,12 +3674,15 @@
             0,
             0
           ],
+          "observers": 5,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17541634/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/17541634"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3329,6 +3693,7 @@
         "en": "Lefteye Flounders",
         "de": "Butte"
       },
+      "kind": "fish",
       "observations": 9,
       "species": [
         {
@@ -3354,12 +3719,15 @@
             1,
             0
           ],
+          "observers": 4,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/47856362/medium.jpg",
             "attribution": "(c) Bart, some rights reserved (CC BY), uploaded by Bart",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/47856362"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3370,6 +3738,7 @@
         "en": "Cerith Snails",
         "de": "Nadelschnecken"
       },
+      "kind": "snail",
       "observations": 9,
       "species": [
         {
@@ -3395,12 +3764,15 @@
             0,
             0
           ],
+          "observers": 4,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/487042900/medium.jpg",
             "attribution": "(c) \nChris Taklis, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/487042900"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 139052,
@@ -3422,12 +3794,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/180938147/medium.jpeg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/180938147"
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -3437,6 +3812,7 @@
       "common": {
         "en": "Echinasterid Sea Stars"
       },
+      "kind": "star",
       "observations": 9,
       "species": [
         {
@@ -3462,12 +3838,15 @@
             0,
             1
           ],
+          "observers": 5,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4086344/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/4086344"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3475,6 +3854,7 @@
       "aphiaId": 123156,
       "name": "Arbaciidae",
       "common": {},
+      "kind": "urchin",
       "observations": 8,
       "species": [
         {
@@ -3500,6 +3880,8 @@
             0,
             0
           ],
+          "observers": 8,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/53183622/medium.jpeg",
             "attribution": "(c) Chris Taklis, some rights reserved (CC BY), uploaded by Chris Taklis",
@@ -3509,7 +3891,8 @@
           "danger": {
             "tier": "yellow",
             "entry": 123097
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3517,6 +3900,7 @@
       "aphiaId": 1579839,
       "name": "Cladocoridae",
       "common": {},
+      "kind": "anemone",
       "observations": 8,
       "species": [
         {
@@ -3542,12 +3926,15 @@
             0,
             0
           ],
+          "observers": 4,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/762460969/medium.jpg",
             "attribution": "(c) Filippo Fratini, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/762460969"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3555,6 +3942,7 @@
       "aphiaId": 135078,
       "name": "Oculinidae",
       "common": {},
+      "kind": "anemone",
       "observations": 8,
       "species": [
         {
@@ -3577,12 +3965,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2069440/medium.jpg",
             "attribution": "(c) Rafael Medina, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/2069440"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3592,6 +3983,7 @@
       "common": {
         "en": "Pen Shells"
       },
+      "kind": "shell",
       "observations": 8,
       "species": [
         {
@@ -3615,7 +4007,10 @@
             0,
             4,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 140780,
@@ -3640,12 +4035,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4562321/medium.jpeg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/4562321"
-          }
+          },
+          "lastSeen": 2018
         }
       ]
     },
@@ -3656,6 +4054,7 @@
         "en": "Pipefishes, Seahorses, and Seadragons",
         "de": "Seenadeln"
       },
+      "kind": "fish",
       "observations": 8,
       "species": [
         {
@@ -3681,12 +4080,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/94321723/medium.jpeg",
             "attribution": "(c) Petr Kouba, some rights reserved (CC BY), uploaded by Petr Kouba",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/94321723"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127380,
@@ -3710,7 +4112,10 @@
             0,
             0,
             1
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127387,
@@ -3734,7 +4139,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2025
         }
       ]
     },
@@ -3744,6 +4152,7 @@
       "common": {
         "en": "Typical Octopuses"
       },
+      "kind": "octopus",
       "observations": 7,
       "species": [
         {
@@ -3768,7 +4177,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 6,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 1805270,
@@ -3792,7 +4204,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2025
         }
       ]
     },
@@ -3803,6 +4218,7 @@
         "en": "Barracudas",
         "de": "Barrakudas"
       },
+      "kind": "fish",
       "observations": 7,
       "species": [
         {
@@ -3828,10 +4244,13 @@
             0,
             0
           ],
+          "observers": 5,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 126084
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3839,6 +4258,7 @@
       "aphiaId": 110765,
       "name": "Myriaporidae",
       "common": {},
+      "kind": "other",
       "observations": 6,
       "species": [
         {
@@ -3863,12 +4283,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/267910073/medium.jpg",
             "attribution": "(c) Donald Davesne, some rights reserved (CC BY), uploaded by Donald Davesne",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/267910073"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3878,6 +4301,7 @@
       "common": {
         "en": "Drums"
       },
+      "kind": "fish",
       "observations": 6,
       "species": [
         {
@@ -3902,7 +4326,10 @@
             2,
             0,
             0
-          ]
+          ],
+          "observers": 5,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127012,
@@ -3926,12 +4353,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/122246672/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/122246672"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -3942,6 +4372,7 @@
         "en": "Whiptail Stingrays",
         "de": "Stachelschwanzrochen"
       },
+      "kind": "ray",
       "observations": 5,
       "species": [
         {
@@ -3967,10 +4398,13 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 105708
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 158540,
@@ -3995,10 +4429,13 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 105708
-          }
+          },
+          "lastSeen": 2022
         }
       ]
     },
@@ -4008,6 +4445,7 @@
       "common": {
         "en": "Rock Lice, Sea Slaters, and Allies"
       },
+      "kind": "crab",
       "observations": 5,
       "species": [
         {
@@ -4032,7 +4470,10 @@
             0,
             0,
             1
-          ]
+          ],
+          "observers": 4,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -4042,6 +4483,7 @@
       "common": {
         "en": "Pearl Oysters"
       },
+      "kind": "shell",
       "observations": 5,
       "species": [
         {
@@ -4067,12 +4509,15 @@
             1,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/87290690/medium.jpeg",
             "attribution": "(c) Katerina Kalogerini, some rights reserved (CC BY), uploaded by Katerina Kalogerini",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/87290690"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -4083,6 +4528,7 @@
         "en": "Needlefishes",
         "de": "Hornhechte"
       },
+      "kind": "fish",
       "observations": 4,
       "species": [
         {
@@ -4108,6 +4554,8 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/301493143/medium.jpeg",
             "attribution": "(c) euparkeria, some rights reserved (CC BY-SA)",
@@ -4117,7 +4565,8 @@
           "danger": {
             "tier": "yellow",
             "entry": 125451
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -4128,6 +4577,7 @@
         "en": "true cockles",
         "de": "Herzmuscheln"
       },
+      "kind": "shell",
       "observations": 4,
       "species": [
         {
@@ -4152,7 +4602,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 4,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -4160,6 +4613,7 @@
       "aphiaId": 64,
       "name": "Chitonidae",
       "common": {},
+      "kind": "snail",
       "observations": 4,
       "species": [
         {
@@ -4184,12 +4638,15 @@
             3,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/41857258/medium.jpg",
             "attribution": "(c) Julien Renoult, bazı hakları saklıdır (CC BY), yükleyen: Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/41857258"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -4200,6 +4657,7 @@
         "en": "Chromodorids",
         "de": "Prachtsternschnecken"
       },
+      "kind": "snail",
       "observations": 4,
       "species": [
         {
@@ -4223,7 +4681,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 2,
+          "inObis": true,
+          "lastSeen": 2023
         },
         {
           "aphiaId": 597530,
@@ -4246,7 +4707,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2022
         }
       ]
     },
@@ -4256,6 +4720,7 @@
       "common": {
         "en": "Boring Sponges"
       },
+      "kind": "other",
       "observations": 4,
       "species": [
         {
@@ -4281,12 +4746,15 @@
             3,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/98525597/medium.jpg",
             "attribution": "(c) Bernard Picton, some rights reserved (CC BY), uploaded by Bernard Picton",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/98525597"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -4294,6 +4762,7 @@
       "aphiaId": 135074,
       "name": "Dendrophylliidae",
       "common": {},
+      "kind": "anemone",
       "observations": 4,
       "species": [
         {
@@ -4318,7 +4787,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -4326,6 +4798,7 @@
       "aphiaId": 191,
       "name": "Facelinidae",
       "common": {},
+      "kind": "snail",
       "observations": 4,
       "species": [
         {
@@ -4347,7 +4820,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2024
         },
         {
           "aphiaId": 146862,
@@ -4371,7 +4847,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -4379,6 +4858,7 @@
       "aphiaId": 190,
       "name": "Flabellinidae",
       "common": {},
+      "kind": "snail",
       "observations": 4,
       "species": [
         {
@@ -4404,12 +4884,15 @@
             1,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/10553928/medium.jpeg",
             "attribution": "(c) Tine Kinn Kvamme, some rights reserved (CC BY), uploaded by Tine Kinn Kvamme",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/10553928"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 139988,
@@ -4433,7 +4916,10 @@
             1,
             1,
             0
-          ]
+          ],
+          "observers": 2,
+          "inObis": true,
+          "lastSeen": 2021
         }
       ]
     },
@@ -4444,6 +4930,7 @@
         "en": "Nerite Snails",
         "de": "Kahnschnecken"
       },
+      "kind": "snail",
       "observations": 4,
       "species": [
         {
@@ -4467,7 +4954,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 3,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -4478,6 +4968,7 @@
         "en": "Serpulid Tubeworms",
         "de": "Kalkröhrenwürmer"
       },
+      "kind": "worm",
       "observations": 4,
       "species": [
         {
@@ -4502,7 +4993,10 @@
             1,
             1,
             0
-          ]
+          ],
+          "observers": 3,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 131051,
@@ -4526,7 +5020,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -4537,6 +5034,7 @@
         "en": "Weeverfishes",
         "de": "Petermännchen"
       },
+      "kind": "fish",
       "observations": 4,
       "species": [
         {
@@ -4562,10 +5060,13 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 125570
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127082,
@@ -4590,10 +5091,13 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 125570
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -4604,6 +5108,7 @@
         "en": "Venus Clams",
         "de": "Venusmuscheln"
       },
+      "kind": "shell",
       "observations": 4,
       "species": [
         {
@@ -4629,12 +5134,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/499258617/medium.jpg",
             "attribution": "(c) Katrin Simon, some rights reserved (CC BY), uploaded by Katrin Simon",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/499258617"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 141906,
@@ -4658,7 +5166,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2024
         },
         {
           "aphiaId": 141936,
@@ -4682,7 +5193,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2025
         }
       ]
     },
@@ -4693,6 +5207,7 @@
         "en": "Cardinalfishes",
         "de": "Kardinalbarsche"
       },
+      "kind": "fish",
       "observations": 3,
       "species": [
         {
@@ -4717,7 +5232,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 3,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -4727,6 +5245,7 @@
       "common": {
         "en": "Comb Stars"
       },
+      "kind": "star",
       "observations": 3,
       "species": [
         {
@@ -4748,7 +5267,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 123856,
@@ -4772,7 +5294,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2023
         }
       ]
     },
@@ -4782,6 +5307,7 @@
       "common": {
         "en": "Nutmeg Snails"
       },
+      "kind": "snail",
       "observations": 3,
       "species": [
         {
@@ -4804,12 +5330,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/409380709/medium.jpeg",
             "attribution": "(c) Michael Bommerer, some rights reserved (CC BY), uploaded by Michael Bommerer",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/409380709"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -4817,6 +5346,7 @@
       "aphiaId": 817913,
       "name": "Chondrosiidae",
       "common": {},
+      "kind": "other",
       "observations": 3,
       "species": [
         {
@@ -4842,12 +5372,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155589088/medium.jpg",
             "attribution": "(c) Bernard Picton, some rights reserved (CC BY), uploaded by Bernard Picton",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/155589088"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -4857,6 +5390,7 @@
       "common": {
         "en": "Dove Snails"
       },
+      "kind": "snail",
       "observations": 3,
       "species": [
         {
@@ -4882,12 +5416,15 @@
             1,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/425404507/medium.jpeg",
             "attribution": "(c) Fotios Christodoulou, some rights reserved (CC BY), uploaded by Fotios Christodoulou",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/425404507"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -4898,6 +5435,7 @@
         "en": "Congers and Garden Eels",
         "de": "Meeraale"
       },
+      "kind": "fish",
       "observations": 3,
       "species": [
         {
@@ -4923,12 +5461,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/72754131/medium.jpg",
             "attribution": "West Brom 4ever, no known copyright restrictions (public domain)",
             "license": "pd",
             "source": "https://www.inaturalist.org/photos/72754131"
-          }
+          },
+          "lastSeen": 2026
         },
         {
           "aphiaId": 126283,
@@ -4952,7 +5493,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2022
         }
       ]
     },
@@ -4963,6 +5507,7 @@
         "en": "Flying Gurnards",
         "de": "Flughähne"
       },
+      "kind": "fish",
       "observations": 3,
       "species": [
         {
@@ -4987,7 +5532,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 2,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -4998,6 +5546,7 @@
         "en": "Bittersweet Clams",
         "de": "Samtmuscheln"
       },
+      "kind": "shell",
       "observations": 3,
       "species": [
         {
@@ -5023,12 +5572,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/361063889/medium.jpg",
             "attribution": "(c) mister_bumble, some rights reserved (CC BY), uploaded by mister_bumble",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/361063889"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5039,6 +5591,7 @@
         "en": "Clingfishes",
         "de": "Schildfische"
       },
+      "kind": "fish",
       "observations": 3,
       "species": [
         {
@@ -5064,12 +5617,15 @@
             2,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/48204388/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/48204388"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5077,6 +5633,7 @@
       "aphiaId": 1727,
       "name": "Haliotidae",
       "common": {},
+      "kind": "snail",
       "observations": 3,
       "species": [
         {
@@ -5102,12 +5659,15 @@
             0,
             0
           ],
+          "observers": 3,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/425245044/medium.jpeg",
             "attribution": "(c) Michael Bommerer, some rights reserved (CC BY), uploaded by Michael Bommerer",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/425245044"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5115,6 +5675,7 @@
       "aphiaId": 731943,
       "name": "Holothuriidae",
       "common": {},
+      "kind": "other",
       "observations": 3,
       "species": [
         {
@@ -5139,7 +5700,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 2,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -5147,6 +5711,7 @@
       "aphiaId": 131655,
       "name": "Hymedesmiidae",
       "common": {},
+      "kind": "other",
       "observations": 3,
       "species": [
         {
@@ -5172,12 +5737,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7292984/medium.jpg",
             "attribution": "(c) Bernard Picton, some rights reserved (CC BY), uploaded by Bernard Picton",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/7292984"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5185,6 +5753,7 @@
       "aphiaId": 385500,
       "name": "Tonicellidae",
       "common": {},
+      "kind": "snail",
       "observations": 3,
       "species": [
         {
@@ -5206,7 +5775,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -5214,6 +5786,7 @@
       "aphiaId": 125272,
       "name": "Acanthogorgiidae",
       "common": {},
+      "kind": "anemone",
       "observations": 2,
       "species": [
         {
@@ -5237,7 +5810,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 2,
+          "inObis": true,
+          "lastSeen": 2025
         }
       ]
     },
@@ -5247,6 +5823,7 @@
       "common": {
         "de": "Fadenschnecke"
       },
+      "kind": "snail",
       "observations": 2,
       "species": [
         {
@@ -5270,7 +5847,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -5278,6 +5858,7 @@
       "aphiaId": 131628,
       "name": "Agelasidae",
       "common": {},
+      "kind": "other",
       "observations": 2,
       "species": [
         {
@@ -5302,7 +5883,10 @@
             1,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -5313,6 +5897,7 @@
         "en": "Anthiases",
         "de": "Fahnenbarsche"
       },
+      "kind": "fish",
       "observations": 2,
       "species": [
         {
@@ -5337,7 +5922,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -5348,6 +5936,7 @@
         "en": "Old World Silversides",
         "de": "Altweltliche Ährenfische"
       },
+      "kind": "fish",
       "observations": 2,
       "species": [
         {
@@ -5373,12 +5962,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/115618968/medium.jpg",
             "attribution": "(c) \nRoberto Pillon, bazı hakları saklıdır (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/115618968"
-          }
+          },
+          "lastSeen": 2022
         }
       ]
     },
@@ -5389,6 +5981,7 @@
         "en": "Triggerfishes",
         "de": "Drückerfische"
       },
+      "kind": "fish",
       "observations": 2,
       "species": [
         {
@@ -5414,12 +6007,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176938427/medium.jpg",
             "attribution": "(c) Pauline Walsh Jacobson, some rights reserved (CC BY), uploaded by Pauline Walsh Jacobson",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/176938427"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5427,6 +6023,7 @@
       "aphiaId": 110729,
       "name": "Bitectiporidae",
       "common": {},
+      "kind": "other",
       "observations": 2,
       "species": [
         {
@@ -5450,7 +6047,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -5458,6 +6058,7 @@
       "aphiaId": 110347,
       "name": "Bonelliidae",
       "common": {},
+      "kind": "worm",
       "observations": 2,
       "species": [
         {
@@ -5482,7 +6083,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -5493,6 +6097,7 @@
         "en": "Helmet and Bonnet Snails",
         "de": "Helmschnecken"
       },
+      "kind": "snail",
       "observations": 2,
       "species": [
         {
@@ -5518,12 +6123,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/416421446/medium.jpeg",
             "attribution": "(c) Fotios Christodoulou, some rights reserved (CC BY), uploaded by Fotios Christodoulou",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/416421446"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5534,6 +6142,7 @@
         "en": "Typical Sea Turtles",
         "de": "Meeresschildkröten"
       },
+      "kind": "turtle",
       "observations": 2,
       "species": [
         {
@@ -5559,12 +6168,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/355273645/medium.jpeg",
             "attribution": "(c) Radu Teodoreanu, some rights reserved (CC BY), uploaded by Radu Teodoreanu",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/355273645"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5574,6 +6186,7 @@
       "common": {
         "en": "Chthamalid Barnacles"
       },
+      "kind": "other",
       "observations": 2,
       "species": [
         {
@@ -5599,12 +6212,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/182084510/medium.jpg",
             "attribution": "(c) Enrico Tomschke, some rights reserved (CC BY), uploaded by Enrico Tomschke",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/182084510"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5615,6 +6231,7 @@
         "en": "Cone Snails",
         "de": "Kegelschnecken"
       },
+      "kind": "snail",
       "observations": 2,
       "species": [
         {
@@ -5640,6 +6257,8 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/694503951/medium.jpg",
             "attribution": "(c) Fotios Christodoulou, some rights reserved (CC BY), uploaded by Fotios Christodoulou",
@@ -5649,7 +6268,8 @@
           "danger": {
             "tier": "yellow",
             "entry": 14107
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5660,6 +6280,7 @@
         "en": "Cowries",
         "de": "Kaurischnecken"
       },
+      "kind": "snail",
       "observations": 2,
       "species": [
         {
@@ -5683,7 +6304,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2025
         },
         {
           "aphiaId": 1075013,
@@ -5707,12 +6331,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/408789958/medium.jpeg",
             "attribution": "(c) Fotios Christodoulou, some rights reserved (CC BY), uploaded by Fotios Christodoulou",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/408789958"
-          }
+          },
+          "lastSeen": 2022
         }
       ]
     },
@@ -5722,6 +6349,7 @@
       "common": {
         "en": "Bean Clams"
       },
+      "kind": "shell",
       "observations": 2,
       "species": [
         {
@@ -5747,12 +6375,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/231959392/medium.jpg",
             "attribution": "(c) Emanuele Santarelli, some rights reserved (CC BY-SA), uploaded by Emanuele Santarelli",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/231959392"
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -5760,6 +6391,7 @@
       "aphiaId": 148427,
       "name": "Inachidae",
       "common": {},
+      "kind": "crab",
       "observations": 2,
       "species": [
         {
@@ -5784,12 +6416,15 @@
             1,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/27005389/medium.jpg",
             "attribution": "(c) Bernard Picton, some rights reserved (CC BY), uploaded by Bernard Picton",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/27005389"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5799,6 +6434,7 @@
       "common": {
         "en": "Goose Barnacles"
       },
+      "kind": "other",
       "observations": 2,
       "species": [
         {
@@ -5823,12 +6459,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/341310717/medium.jpg",
             "attribution": "(c) Joss Carr, some rights reserved (CC BY), uploaded by Joss Carr",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/341310717"
-          }
+          },
+          "lastSeen": 2025
         },
         {
           "aphiaId": 733358,
@@ -5852,12 +6491,15 @@
             1,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60680034/medium.jpg",
             "attribution": "(c) Smithsonian Environmental Research Center, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/60680034"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5867,6 +6509,7 @@
       "common": {
         "en": "Lucine Clams"
       },
+      "kind": "shell",
       "observations": 2,
       "species": [
         {
@@ -5891,12 +6534,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/228117132/medium.jpeg",
             "attribution": "(c) anasacuta, some rights reserved (CC BY), uploaded by anasacuta",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/228117132"
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -5906,6 +6552,7 @@
       "common": {
         "en": "Temperate Basses"
       },
+      "kind": "fish",
       "observations": 2,
       "species": [
         {
@@ -5931,12 +6578,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/177025102/medium.jpeg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/177025102"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -5947,6 +6597,7 @@
         "en": "Eagle Rays",
         "de": "Adlerrochen"
       },
+      "kind": "ray",
       "observations": 2,
       "species": [
         {
@@ -5972,6 +6623,8 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/343471182/medium.jpg",
             "attribution": "(c) Nicola Faulks, bazı hakları saklıdır (CC BY), yükleyen: Nicola Faulks",
@@ -5981,7 +6634,8 @@
           "danger": {
             "tier": "yellow",
             "entry": 105710
-          }
+          },
+          "lastSeen": 2025
         },
         {
           "aphiaId": 105860,
@@ -6006,6 +6660,8 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/432023906/medium.jpeg",
             "attribution": "(c) Michael Bommerer, some rights reserved (CC BY), uploaded by Michael Bommerer",
@@ -6015,7 +6671,8 @@
           "danger": {
             "tier": "yellow",
             "entry": 105710
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -6023,6 +6680,7 @@
       "aphiaId": 578126,
       "name": "Olindiidae",
       "common": {},
+      "kind": "jellyfish",
       "observations": 2,
       "species": [
         {
@@ -6047,12 +6705,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44331561/medium.jpg",
             "attribution": "(c) Claudio Sbaraglia, some rights reserved (CC BY), uploaded by Claudio Sbaraglia",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/44331561"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -6060,6 +6721,7 @@
       "aphiaId": 123197,
       "name": "Ophiodermatidae",
       "common": {},
+      "kind": "star",
       "observations": 2,
       "species": [
         {
@@ -6084,7 +6746,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -6095,6 +6760,7 @@
         "en": "Spiny Lobsters",
         "de": "Langusten"
       },
+      "kind": "crab",
       "observations": 2,
       "species": [
         {
@@ -6119,7 +6785,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -6127,6 +6796,7 @@
       "aphiaId": 22787,
       "name": "Pennariidae",
       "common": {},
+      "kind": "jellyfish",
       "observations": 2,
       "species": [
         {
@@ -6152,12 +6822,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/202866967/medium.jpeg",
             "attribution": "(c) Stephen Thorpe, some rights reserved (CC BY), uploaded by Stephen Thorpe",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/202866967"
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -6168,6 +6841,7 @@
         "en": "Phyllidiid Nudibranchs",
         "de": "Warzenschnecken"
       },
+      "kind": "snail",
       "observations": 2,
       "species": [
         {
@@ -6191,7 +6865,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -6199,6 +6876,7 @@
       "aphiaId": 411960,
       "name": "Plakobranchidae",
       "common": {},
+      "kind": "snail",
       "observations": 2,
       "species": [
         {
@@ -6220,7 +6898,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 139687,
@@ -6241,7 +6922,10 @@
             0,
             1,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -6252,6 +6936,7 @@
         "en": "Swimming Crabs",
         "de": "Schwimmkrabben"
       },
+      "kind": "crab",
       "observations": 2,
       "species": [
         {
@@ -6276,7 +6961,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 2,
+          "inObis": true,
+          "lastSeen": 2024
         }
       ]
     },
@@ -6287,6 +6975,7 @@
         "en": "Hardnose Skates",
         "de": "Echte Rochen"
       },
+      "kind": "ray",
       "observations": 2,
       "species": [
         {
@@ -6312,12 +7001,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/647944526/medium.jpg",
             "attribution": "(c) Xavier Mas, some rights reserved (CC BY), uploaded by Xavier Mas",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/647944526"
-          }
+          },
+          "lastSeen": 2025
         },
         {
           "aphiaId": 105889,
@@ -6341,7 +7033,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2024
         }
       ]
     },
@@ -6352,6 +7047,7 @@
         "en": "Mackerels, Tunas, and Bonitos",
         "de": "Makrelen & Thunfische"
       },
+      "kind": "fish",
       "observations": 2,
       "species": [
         {
@@ -6376,7 +7072,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         },
         {
           "aphiaId": 127021,
@@ -6401,12 +7100,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/314632234/medium.jpeg",
             "attribution": "(c) Charlotte Kirchner, some rights reserved (CC BY), uploaded by Charlotte Kirchner",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/314632234"
-          }
+          },
+          "lastSeen": 2023
         }
       ]
     },
@@ -6417,6 +7119,7 @@
         "en": "Catsharks",
         "de": "Katzenhaie"
       },
+      "kind": "shark",
       "observations": 2,
       "species": [
         {
@@ -6442,12 +7145,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/317560062/medium.jpg",
             "attribution": "(c) norgram, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/317560062"
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -6455,6 +7161,7 @@
       "aphiaId": 106728,
       "name": "Sicyoniidae",
       "common": {},
+      "kind": "crab",
       "observations": 2,
       "species": [
         {
@@ -6478,7 +7185,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2023
         }
       ]
     },
@@ -6486,6 +7196,7 @@
       "aphiaId": 103450,
       "name": "Styelidae",
       "common": {},
+      "kind": "other",
       "observations": 2,
       "species": [
         {
@@ -6508,12 +7219,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/244391069/medium.jpeg",
             "attribution": "(c) Fish and Dive, some rights reserved (CC BY), uploaded by Fish and Dive",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/244391069"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -6524,6 +7238,7 @@
         "en": "Torpedoes",
         "de": "Zitterrochen"
       },
+      "kind": "ray",
       "observations": 2,
       "species": [
         {
@@ -6549,10 +7264,13 @@
             1,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 105718
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -6563,6 +7281,7 @@
         "en": "Toxopneustids",
         "de": "Gift-Seeigel"
       },
+      "kind": "urchin",
       "observations": 2,
       "species": [
         {
@@ -6588,6 +7307,8 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/252308018/medium.jpg",
             "attribution": "(c) Daniel Benák, some rights reserved (CC BY), uploaded by Daniel Benák",
@@ -6597,7 +7318,8 @@
           "danger": {
             "tier": "yellow",
             "entry": 510518
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -6605,6 +7327,7 @@
       "aphiaId": 23137,
       "name": "Umbraculidae",
       "common": {},
+      "kind": "snail",
       "observations": 2,
       "species": [
         {
@@ -6629,12 +7352,15 @@
             0,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/57182204/medium.jpeg",
             "attribution": "(c) Saryu Mae 前 朝琉, some rights reserved (CC BY), uploaded by Saryu Mae 前 朝琉",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/57182204"
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -6645,6 +7371,7 @@
         "en": "Stargazers",
         "de": "Himmelsgucker"
       },
+      "kind": "fish",
       "observations": 2,
       "species": [
         {
@@ -6670,10 +7397,13 @@
             1,
             0
           ],
+          "observers": 2,
+          "inObis": true,
           "danger": {
             "tier": "yellow",
             "entry": 125573
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -6681,6 +7411,7 @@
       "aphiaId": 100656,
       "name": "Aiptasiidae",
       "common": {},
+      "kind": "anemone",
       "observations": 1,
       "species": [
         {
@@ -6705,7 +7436,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2023
         }
       ]
     },
@@ -6716,6 +7450,7 @@
         "en": "Freshwater Eels",
         "de": "Aale"
       },
+      "kind": "fish",
       "observations": 1,
       "species": [
         {
@@ -6741,12 +7476,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44085210/medium.jpeg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/44085210"
-          }
+          },
+          "lastSeen": 2024
         }
       ]
     },
@@ -6756,6 +7494,7 @@
       "common": {
         "en": "Jingle Shells"
       },
+      "kind": "shell",
       "observations": 1,
       "species": [
         {
@@ -6779,7 +7518,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2025
         }
       ]
     },
@@ -6787,6 +7529,7 @@
       "aphiaId": 123148,
       "name": "Antedonidae",
       "common": {},
+      "kind": "star",
       "observations": 1,
       "species": [
         {
@@ -6810,7 +7553,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -6820,6 +7566,7 @@
       "common": {
         "en": "Seahares"
       },
+      "kind": "snail",
       "observations": 1,
       "species": [
         {
@@ -6844,7 +7591,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2023
         }
       ]
     },
@@ -6852,6 +7602,7 @@
       "aphiaId": 131660,
       "name": "Aplysinidae",
       "common": {},
+      "kind": "other",
       "observations": 1,
       "species": [
         {
@@ -6876,7 +7627,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -6884,6 +7638,7 @@
       "aphiaId": 135345,
       "name": "Apolemiidae",
       "common": {},
+      "kind": "jellyfish",
       "observations": 1,
       "species": [
         {
@@ -6908,12 +7663,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/148708507/medium.jpg",
             "attribution": "(c) Georgina Jones, some rights reserved (CC BY-SA), uploaded by Georgina Jones",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/148708507"
-          }
+          },
+          "lastSeen": 2023
         }
       ]
     },
@@ -6921,6 +7679,7 @@
       "aphiaId": 103443,
       "name": "Ascidiidae",
       "common": {},
+      "kind": "other",
       "observations": 1,
       "species": [
         {
@@ -6945,7 +7704,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2025
         }
       ]
     },
@@ -6955,6 +7717,7 @@
       "common": {
         "en": "Asteriid Sea Stars"
       },
+      "kind": "star",
       "observations": 1,
       "species": [
         {
@@ -6980,12 +7743,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/72753443/medium.jpg",
             "attribution": "(c) \nPhillippe Guillaume, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/72753443"
-          }
+          },
+          "lastSeen": 2022
         }
       ]
     },
@@ -6993,6 +7759,7 @@
       "aphiaId": 131629,
       "name": "Axinellidae",
       "common": {},
+      "kind": "other",
       "observations": 1,
       "species": [
         {
@@ -7017,7 +7784,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -7025,6 +7795,7 @@
       "aphiaId": 123173,
       "name": "Brissidae",
       "common": {},
+      "kind": "urchin",
       "observations": 1,
       "species": [
         {
@@ -7049,12 +7820,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/243026764/medium.jpg",
             "attribution": "(c) Pauline Walsh Jacobson, some rights reserved (CC BY), uploaded by Pauline Walsh Jacobson",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/243026764"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -7064,6 +7838,7 @@
       "common": {
         "en": "Venus' Girdles"
       },
+      "kind": "jellyfish",
       "observations": 1,
       "species": [
         {
@@ -7088,7 +7863,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -7098,6 +7876,7 @@
       "common": {
         "en": "Charoniid Triton Snails"
       },
+      "kind": "snail",
       "observations": 1,
       "species": [
         {
@@ -7123,12 +7902,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/434328734/medium.jpg",
             "attribution": "MerlinCharon, no known copyright restrictions (public domain)",
             "license": "pd",
             "source": "https://www.inaturalist.org/photos/434328734"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -7136,6 +7918,7 @@
       "aphiaId": 131651,
       "name": "Crambeidae",
       "common": {},
+      "kind": "other",
       "observations": 1,
       "species": [
         {
@@ -7160,7 +7943,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -7170,6 +7956,7 @@
       "common": {
         "en": "Cymatiid Triton Snails"
       },
+      "kind": "snail",
       "observations": 1,
       "species": [
         {
@@ -7193,7 +7980,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -7203,6 +7993,7 @@
       "common": {
         "en": "Fish Isopods"
       },
+      "kind": "crab",
       "observations": 1,
       "species": [
         {
@@ -7228,12 +8019,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/292460906/medium.jpeg",
             "attribution": "(c) shahar chaikin, some rights reserved (CC BY), uploaded by shahar chaikin",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/292460906"
-          }
+          },
+          "lastSeen": 2021
         }
       ]
     },
@@ -7244,6 +8038,7 @@
         "en": "Oceanic Dolphins",
         "de": "Delphine"
       },
+      "kind": "mammal",
       "observations": 1,
       "species": [
         {
@@ -7269,12 +8064,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/186561621/medium.jpg",
             "attribution": "(c) Laurent Bouveret, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/186561621"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -7284,6 +8082,7 @@
       "common": {
         "de": "Diademseeigel"
       },
+      "kind": "urchin",
       "observations": 1,
       "species": [
         {
@@ -7308,6 +8107,8 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/456750443/medium.jpeg",
             "attribution": "(c) Ben Jobson, some rights reserved (CC BY), uploaded by Ben Jobson",
@@ -7317,7 +8118,8 @@
           "danger": {
             "tier": "yellow",
             "entry": 123163
-          }
+          },
+          "lastSeen": 2022
         }
       ]
     },
@@ -7325,6 +8127,7 @@
       "aphiaId": 131632,
       "name": "Dictyonellidae",
       "common": {},
+      "kind": "other",
       "observations": 1,
       "species": [
         {
@@ -7349,7 +8152,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2022
         }
       ]
     },
@@ -7359,6 +8165,7 @@
       "common": {
         "en": "Overgrowing Tunicates"
       },
+      "kind": "other",
       "observations": 1,
       "species": [
         {
@@ -7381,12 +8188,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12980792/medium.jpg",
             "attribution": "(c) Bernard Picton, some rights reserved (CC BY), uploaded by Bernard Picton",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/12980792"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -7396,6 +8206,7 @@
       "common": {
         "en": "Thread Herrings, Gizzard Shads, and Sardinellas"
       },
+      "kind": "fish",
       "observations": 1,
       "species": [
         {
@@ -7421,12 +8232,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/315763302/medium.jpeg",
             "attribution": "(c) Zakqary Roy, some rights reserved (CC BY), uploaded by Zakqary Roy",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/315763302"
-          }
+          },
+          "lastSeen": 2022
         }
       ]
     },
@@ -7437,6 +8251,7 @@
         "en": "Sponge Crabs",
         "de": "Schwammkrabben"
       },
+      "kind": "crab",
       "observations": 1,
       "species": [
         {
@@ -7462,12 +8277,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/922131/medium.jpg",
             "attribution": "(c) Wikimedia Commons, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/922131"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -7478,6 +8296,7 @@
         "en": "Anchovies",
         "de": "Sardellen"
       },
+      "kind": "fish",
       "observations": 1,
       "species": [
         {
@@ -7503,12 +8322,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/71402879/medium.jpg",
             "attribution": "Etrusko25, no known copyright restrictions (public domain)",
             "license": "pd",
             "source": "https://www.inaturalist.org/photos/71402879"
-          }
+          },
+          "lastSeen": 2022
         }
       ]
     },
@@ -7519,6 +8341,7 @@
         "en": "Wentletrap and Violet Snails",
         "de": "Wendeltreppenschnecken"
       },
+      "kind": "snail",
       "observations": 1,
       "species": [
         {
@@ -7543,12 +8366,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17540967/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/17540967"
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -7556,6 +8382,7 @@
       "aphiaId": 966,
       "name": "Eunicidae",
       "common": {},
+      "kind": "worm",
       "observations": 1,
       "species": [
         {
@@ -7579,7 +8406,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2022
         }
       ]
     },
@@ -7587,6 +8417,7 @@
       "aphiaId": 880120,
       "name": "Euryleptidae",
       "common": {},
+      "kind": "worm",
       "observations": 1,
       "species": [
         {
@@ -7610,7 +8441,10 @@
             0,
             0,
             1
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2022
         }
       ]
     },
@@ -7618,6 +8452,7 @@
       "aphiaId": 123159,
       "name": "Fibulariidae",
       "common": {},
+      "kind": "urchin",
       "observations": 1,
       "species": [
         {
@@ -7643,12 +8478,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/459237262/medium.jpg",
             "attribution": "(c) Ryan Hodnett, some rights reserved (CC BY-SA), uploaded by Ryan Hodnett",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/459237262"
-          }
+          },
+          "lastSeen": 2023
         }
       ]
     },
@@ -7656,6 +8494,7 @@
       "aphiaId": 16843,
       "name": "Geryoniidae",
       "common": {},
+      "kind": "jellyfish",
       "observations": 1,
       "species": [
         {
@@ -7678,12 +8517,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/55308768/medium.jpeg",
             "attribution": "(c) Katerina Kalogerini, some rights reserved (CC BY), uploaded by Katerina Kalogerini",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/55308768"
-          }
+          },
+          "lastSeen": 2024
         }
       ]
     },
@@ -7693,6 +8535,7 @@
       "common": {
         "de": "Echte Gorgonien"
       },
+      "kind": "anemone",
       "observations": 1,
       "species": [
         {
@@ -7716,7 +8559,10 @@
             0,
             0,
             1
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2023
         }
       ]
     },
@@ -7726,6 +8572,7 @@
       "common": {
         "en": "Common Valvetails"
       },
+      "kind": "crab",
       "observations": 1,
       "species": [
         {
@@ -7750,12 +8597,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/24159882/medium.jpg",
             "attribution": "(c) wild_wind, some rights reserved (CC BY), uploaded by wild_wind",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/24159882"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -7763,6 +8613,7 @@
       "aphiaId": 69,
       "name": "Ischnochitonidae",
       "common": {},
+      "kind": "snail",
       "observations": 1,
       "species": [
         {
@@ -7784,7 +8635,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -7794,6 +8648,7 @@
       "common": {
         "en": "File clams"
       },
+      "kind": "shell",
       "observations": 1,
       "species": [
         {
@@ -7819,12 +8674,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/133595283/medium.jpeg",
             "attribution": "(c) Chris Taklis, some rights reserved (CC BY), uploaded by Chris Taklis",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/133595283"
-          }
+          },
+          "lastSeen": 2025
         }
       ]
     },
@@ -7835,6 +8693,7 @@
         "en": "Devil Rays",
         "de": "Teufelsrochen"
       },
+      "kind": "ray",
       "observations": 1,
       "species": [
         {
@@ -7859,7 +8718,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2014
         }
       ]
     },
@@ -7870,6 +8732,7 @@
         "en": "mussels",
         "de": "Miesmuscheln"
       },
+      "kind": "shell",
       "observations": 1,
       "species": [
         {
@@ -7895,12 +8758,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44234426/medium.jpg",
             "attribution": "(c) Emanuele Santarelli, some rights reserved (CC BY-SA), uploaded by Emanuele Santarelli",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/44234426"
-          }
+          },
+          "lastSeen": 2022
         }
       ]
     },
@@ -7911,6 +8777,7 @@
         "en": "Nassa Mudsnails",
         "de": "Reusenschnecken"
       },
+      "kind": "snail",
       "observations": 1,
       "species": [
         {
@@ -7935,12 +8802,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/19278782/medium.jpeg",
             "attribution": "(c) Mattia Menchetti, some rights reserved (CC BY), uploaded by Mattia Menchetti",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/19278782"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -7948,6 +8818,7 @@
       "aphiaId": 924,
       "name": "Opheliidae",
       "common": {},
+      "kind": "worm",
       "observations": 1,
       "species": [
         {
@@ -7969,7 +8840,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2022
         }
       ]
     },
@@ -7977,6 +8851,7 @@
       "aphiaId": 123209,
       "name": "Ophiomyxidae",
       "common": {},
+      "kind": "star",
       "observations": 1,
       "species": [
         {
@@ -8000,7 +8875,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -8008,6 +8886,7 @@
       "aphiaId": 123208,
       "name": "Ophiotrichidae",
       "common": {},
+      "kind": "star",
       "observations": 1,
       "species": [
         {
@@ -8033,12 +8912,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/6881712/medium.jpg",
             "attribution": "(c) Bernard Picton, some rights reserved (CC BY), uploaded by Bernard Picton",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/6881712"
-          }
+          },
+          "lastSeen": 2023
         }
       ]
     },
@@ -8049,6 +8931,7 @@
         "en": "Pagurid Hermit Crabs",
         "de": "Rechtshändige Einsiedlerkrebse"
       },
+      "kind": "crab",
       "observations": 1,
       "species": [
         {
@@ -8073,7 +8956,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2026
         }
       ]
     },
@@ -8081,6 +8967,7 @@
       "aphiaId": 110768,
       "name": "Phidoloporidae",
       "common": {},
+      "kind": "other",
       "observations": 1,
       "species": [
         {
@@ -8104,7 +8991,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -8112,6 +9002,7 @@
       "aphiaId": 1755,
       "name": "Pleurobranchidae",
       "common": {},
+      "kind": "snail",
       "observations": 1,
       "species": [
         {
@@ -8133,7 +9024,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2022
         }
       ]
     },
@@ -8143,6 +9037,7 @@
       "common": {
         "de": "Hörnchenschnecken"
       },
+      "kind": "snail",
       "observations": 1,
       "species": [
         {
@@ -8168,12 +9063,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/114472702/medium.jpg",
             "attribution": "(c) Heine Jensen, some rights reserved (CC BY), uploaded by Heine Jensen",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/114472702"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -8181,6 +9079,7 @@
       "aphiaId": 142070,
       "name": "Pseudocerotidae",
       "common": {},
+      "kind": "worm",
       "observations": 1,
       "species": [
         {
@@ -8202,7 +9101,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": false,
+          "lastSeen": 2024
         }
       ]
     },
@@ -8212,6 +9114,7 @@
       "common": {
         "de": "Flügelmuscheln"
       },
+      "kind": "shell",
       "observations": 1,
       "species": [
         {
@@ -8236,12 +9139,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/922088/medium.jpg",
             "attribution": "(c) Wikimedia Commons, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/922088"
-          }
+          },
+          "lastSeen": 2021
         }
       ]
     },
@@ -8249,6 +9155,7 @@
       "aphiaId": 103449,
       "name": "Pyuridae",
       "common": {},
+      "kind": "other",
       "observations": 1,
       "species": [
         {
@@ -8273,7 +9180,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -8284,6 +9194,7 @@
         "en": "Feather Duster Worms",
         "de": "Federwürmer"
       },
+      "kind": "worm",
       "observations": 1,
       "species": [
         {
@@ -8309,12 +9220,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/597682125/medium.jpg",
             "attribution": "(c) CSIRO, some rights reserved (CC BY)",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/597682125"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -8324,6 +9238,7 @@
       "common": {
         "en": "Salps"
       },
+      "kind": "other",
       "observations": 1,
       "species": [
         {
@@ -8347,7 +9262,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2021
         }
       ]
     },
@@ -8358,6 +9276,7 @@
         "en": "Slipper Lobsters",
         "de": "Bärenkrebse"
       },
+      "kind": "crab",
       "observations": 1,
       "species": [
         {
@@ -8382,7 +9301,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -8390,6 +9312,7 @@
       "aphiaId": 131674,
       "name": "Spirastrellidae",
       "common": {},
+      "kind": "other",
       "observations": 1,
       "species": [
         {
@@ -8414,12 +9337,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": false,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/916367/medium.jpeg",
             "attribution": "Albert Kok at nl.wikipedia, no known copyright restrictions (public domain)",
             "license": "pd",
             "source": "https://www.inaturalist.org/photos/916367"
-          }
+          },
+          "lastSeen": 2022
         }
       ]
     },
@@ -8429,6 +9355,7 @@
       "common": {
         "en": "Thorny Oysters"
       },
+      "kind": "shell",
       "observations": 1,
       "species": [
         {
@@ -8453,7 +9380,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -8464,6 +9394,7 @@
         "en": "Coral Shrimps",
         "de": "Scherengarnelen"
       },
+      "kind": "crab",
       "observations": 1,
       "species": [
         {
@@ -8488,12 +9419,15 @@
             1,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44924110/medium.jpeg",
             "attribution": "(c) Valentin Moser, some rights reserved (CC BY), uploaded by Valentin Moser",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/44924110"
-          }
+          },
+          "lastSeen": 2021
         }
       ]
     },
@@ -8504,6 +9438,7 @@
         "en": "Lizardfishes",
         "de": "Eidechsenfische"
       },
+      "kind": "fish",
       "observations": 1,
       "species": [
         {
@@ -8529,12 +9464,15 @@
             1,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/78176697/medium.jpg",
             "attribution": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/78176697"
-          }
+          },
+          "lastSeen": 2021
         }
       ]
     },
@@ -8542,6 +9480,7 @@
       "aphiaId": 151283,
       "name": "Trinchesiidae",
       "common": {},
+      "kind": "snail",
       "observations": 1,
       "species": [
         {
@@ -8564,12 +9503,15 @@
             0,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93446688/medium.jpg",
             "attribution": "(c) Bernard Picton, some rights reserved (CC BY), uploaded by Bernard Picton",
             "license": "cc-by",
             "source": "https://www.inaturalist.org/photos/93446688"
-          }
+          },
+          "lastSeen": 2026
         }
       ]
     },
@@ -8580,6 +9522,7 @@
         "en": "Turban Snails",
         "de": "Turbanschnecken"
       },
+      "kind": "snail",
       "observations": 1,
       "species": [
         {
@@ -8604,7 +9547,10 @@
             0,
             0,
             0
-          ]
+          ],
+          "observers": 1,
+          "inObis": true,
+          "lastSeen": 2026
         }
       ]
     },
@@ -8614,6 +9560,7 @@
       "common": {
         "en": "True dories"
       },
+      "kind": "fish",
       "observations": 1,
       "species": [
         {
@@ -8639,12 +9586,15 @@
             1,
             0
           ],
+          "observers": 1,
+          "inObis": true,
           "photo": {
             "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165780843/medium.jpg",
             "attribution": "(c) Museos Científicos Coruñeses, some rights reserved (CC BY-SA)",
             "license": "cc-by-sa",
             "source": "https://www.inaturalist.org/photos/165780843"
-          }
+          },
+          "lastSeen": 2023
         }
       ]
     }
