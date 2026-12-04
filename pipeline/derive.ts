@@ -1,5 +1,6 @@
 import { dangerFor, type Danger, type DangerEntry } from "./danger.ts";
 import { openPhoto, type Taxon } from "./inat.ts";
+import { kindOf, type Kind } from "./kinds.ts";
 import { lineageIds, type ObisTaxon } from "./obis.ts";
 import {
   minimumMarineSpecies,
@@ -95,7 +96,10 @@ export function derive({
   obisInat,
   dangerList,
 }: DeriveInput): Snapshot {
-  const species = new Map<number, SpeciesEntry & { family: { id: number; name: string } }>();
+  const species = new Map<
+    number,
+    SpeciesEntry & { family: { id: number; name: string; kind: Kind } }
+  >();
   const observers = new Map<number, Set<number>>();
   const inObis = new Set(obisTaxa.map((t) => t.acceptedNameUsageID ?? t.taxonID));
 
@@ -123,7 +127,7 @@ export function derive({
           taxon.lineage.map((node) => node.id),
           dangerList,
         ),
-        family: { id: family.id, name: family.name },
+        family: { id: family.id, name: family.name, kind: kindOf(taxon.lineage) },
       };
       species.set(taxon.aphiaId, entry);
     }
@@ -151,6 +155,7 @@ export function derive({
           en: familyCommonName(taxa.en.get(entry.inatId), family.name),
           de: familyCommonName(taxa.de.get(entry.inatId), family.name),
         },
+        kind: family.kind,
         observations: 0,
         species: [],
       };

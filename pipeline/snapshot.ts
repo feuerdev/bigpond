@@ -1,4 +1,5 @@
 import type { Danger } from "./danger.ts";
+import type { Kind } from "./kinds.ts";
 import type { Photo } from "./inat.ts";
 
 export type Localized = { en?: string; de?: string };
@@ -32,6 +33,7 @@ export type FamilyEntry = {
   aphiaId: number;
   name: string;
   common: Localized;
+  kind: Kind;
   observations: number;
   species: SpeciesEntry[];
 };

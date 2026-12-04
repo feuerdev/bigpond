@@ -30,7 +30,9 @@ function snapshotWith(...entries: SpeciesEntry[]): Snapshot {
     observations: entries.length,
     marineSpecies: 50,
     passesGate: true,
-    families: [{ aphiaId: 1, name: "Test", common: {}, observations: 1, species: entries }],
+    families: [
+      { aphiaId: 1, name: "Test", common: {}, kind: "shark", observations: 1, species: entries },
+    ],
     alsoRecorded: [],
     obisTaxa: 0,
   };
