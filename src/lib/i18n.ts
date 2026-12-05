@@ -50,8 +50,6 @@ export const ui = {
     tier: { green: "Harmless", yellow: "Don't touch", red: "Dangerous" },
     spotHeading: (inName: string) => `Who lives in the water ${inName}?`,
     redHeadingCount: (count: number) => `${count} to keep clear of`,
-    noRed: "No dangerous animals in these sightings",
-    sightingsIncomplete: "Sightings are never complete, so stay alert.",
     yellowLabel: (count: number) =>
       `${count} ${count === 1 ? "kind stings" : "kinds sting"} or ${count === 1 ? "bites" : "bite"} if you touch ${count === 1 ? "it" : "them"}`,
     mostlySeen: (months: string) => `Mostly seen ${months}`,
@@ -112,7 +110,6 @@ export const ui = {
     mapHint: "Tap the map or search above.",
     mapError: "That didn't work. Please try again in a moment.",
     mapNothing: "Nobody has photographed sea animals here yet.",
-    mapNoRed: "No dangerous animals in these sightings",
     mapPicked: "The point you picked",
     includesTier: { yellow: "Some: don't touch", red: "Some: dangerous" },
     mapNear: (place: string) => `Near ${place}`,
@@ -135,8 +132,6 @@ export const ui = {
     spotHeading: (inName: string) => `Wer lebt im Wasser ${inName}?`,
     redHeadingCount: (count: number) =>
       `${count} ${count === 1 ? "Tier" : "Tiere"}, von denen du Abstand hältst`,
-    noRed: "Keine gefährlichen Tiere in diesen Sichtungen",
-    sightingsIncomplete: "Sichtungen sind nie vollständig, bleib also aufmerksam.",
     yellowLabel: (count: number) =>
       count === 1
         ? "1 Art sticht oder beißt, wenn man sie anfasst"
@@ -199,7 +194,6 @@ export const ui = {
     mapHint: "Tippe auf die Karte oder suche oben.",
     mapError: "Das hat nicht geklappt. Bitte versuch es gleich noch einmal.",
     mapNothing: "Hier hat noch niemand Meerestiere fotografiert.",
-    mapNoRed: "Keine gefährlichen Tiere in diesen Sichtungen",
     mapPicked: "Der gewählte Punkt",
     includesTier: { yellow: "Teils nicht anfassen", red: "Teils gefährlich" },
     mapNear: (place: string) => `Bei ${place}`,
