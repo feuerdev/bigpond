@@ -3,7 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import dangerJson from "../../content/danger.json" with { type: "json" };
 import type { Photo } from "../../pipeline/inat.ts";
 import {
-  commonName,
   countryOf,
   familyPhoto,
   flaggedAnimals,
@@ -44,12 +43,7 @@ const pins: MapPin[] = spots.map((spot) => {
     lat: (Math.min(...lats) + Math.max(...lats)) / 2,
     area: spot.area,
     photo,
-    red: flagged
-      .filter((a) => a.tier === "red" && !a.rare)
-      .map((a) => ({ name: commonName(a.common, lang, a.name), short: a.entry.short[lang] })),
-    yellow: flagged.filter((a) => a.tier === "yellow").length,
-    species: snapshot.marineSpecies,
-    sightings: snapshot.observations,
+    red: flagged.filter((a) => a.tier === "red" && !a.rare).length,
   };
 });
 pins.sort((a, b) => a.country.localeCompare(b.country, lang) || a.name.localeCompare(b.name, lang));

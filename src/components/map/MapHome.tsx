@@ -31,7 +31,6 @@ import {
   flagSpecies,
   Intro,
   LiveResults,
-  SpotSummary,
   type LiveDanger,
   type MapPin,
 } from "./panels.tsx";
@@ -48,7 +47,6 @@ type Props = {
 
 type View =
   | { kind: "intro" }
-  | { kind: "spot"; pin: MapPin }
   | { kind: "loading"; place?: string }
   | { kind: "error" }
   | { kind: "live"; place?: string; species: LiveSpecies[]; family?: LiveFamily };
@@ -65,7 +63,6 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
   const container = useRef<HTMLDivElement>(null);
   const sheetBody = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibre | null>(null);
-  const markers = useRef(new Map<string, HTMLElement>());
   const latest = useRef(0);
   const [view, setView] = useState<View>({ kind: "intro" });
   const [sheet, setSheet] = useState<SheetState>("peek");
@@ -138,25 +135,9 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
     });
   }
 
-  function openPin(pin: MapPin) {
-    latest.current++;
-    showPick();
-    const coords = (
-      pin.area.type === "Polygon" ? [pin.area.coordinates] : pin.area.coordinates
-    ).flat(2) as number[][];
-    const lngs = coords.map(([x]) => x!);
-    const lats = coords.map(([, y]) => y!);
-    fit([
-      [Math.min(...lngs), Math.min(...lats)],
-      [Math.max(...lngs), Math.max(...lats)],
-    ]);
-    setSheet("half");
-    setView({ kind: "spot", pin });
-  }
-
   async function pick(lng: number, lat: number, place?: string) {
     const pin = pins.find((p) => contains(p.area, [lng, lat]));
-    if (pin) return openPin(pin);
+    if (pin) return window.location.assign(pin.path);
     const ring = circle(lng, lat, radiusKm);
     fit([
       [Math.min(...ring.map(([x]) => x!)), Math.min(...ring.map(([, y]) => y!))],
@@ -180,8 +161,6 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
   }
   const pickRef = useRef(pick);
   pickRef.current = pick;
-  const openPinRef = useRef(openPin);
-  openPinRef.current = openPin;
 
   useEffect(loadClasses, []);
 
@@ -235,17 +214,13 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
         });
       });
       for (const pin of pins) {
-        const element = document.createElement("button");
-        element.type = "button";
+        const element = document.createElement("a");
+        element.href = pin.path;
         element.className = "map-pin";
         element.setAttribute("aria-label", pin.name);
         if (pin.photo) element.style.backgroundImage = `url(${photoUrl(pin.photo, "small")})`;
-        if (pin.red.length > 0) element.dataset.red = "";
-        element.addEventListener("click", (event) => {
-          event.stopPropagation();
-          openPinRef.current(pin);
-        });
-        markers.current.set(pin.id, element);
+        if (pin.red > 0) element.dataset.red = "";
+        element.addEventListener("click", (event) => event.stopPropagation());
         new Marker({ element }).setLngLat([pin.lng, pin.lat]).addTo(instance);
       }
       let pendingTap: ReturnType<typeof setTimeout> | undefined;
@@ -275,9 +250,6 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
   }, [pins]);
 
   useEffect(() => {
-    for (const [id, element] of markers.current) {
-      element.toggleAttribute("data-selected", view.kind === "spot" && view.pin.id === id);
-    }
     sheetBody.current?.scrollTo({ top: 0 });
     sheetBody.current
       ?.querySelector<HTMLElement>("[data-result-heading]")
@@ -324,8 +296,7 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
   }
 
   let content: ReactNode;
-  if (view.kind === "intro") content = <Intro lang={lang} pins={pins} onPin={openPin} />;
-  else if (view.kind === "spot") content = <SpotSummary pin={view.pin} lang={lang} />;
+  if (view.kind === "intro") content = <Intro lang={lang} pins={pins} />;
   else if (view.kind === "loading")
     content = <FishLoader label={t.searching(view.place ?? t.thisSpot)} />;
   else if (view.kind === "error")

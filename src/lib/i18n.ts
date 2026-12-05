@@ -48,10 +48,13 @@ export const ui = {
     spotDescription: (inName: string, species: number) =>
       `${species} species of sea animals have been seen ${inName}. Which are harmless, which to look at but not touch, and which are dangerous.`,
     tier: { green: "Harmless", yellow: "Don't touch", red: "Dangerous" },
+    tierHeading: {
+      red: "Dangerous, consult with local experts",
+      yellow: "Safe, but don't touch or feed",
+      green: "Harmless and wholesome",
+    },
+    riskySpecies: (count: number) => `${count} species`,
     spotHeading: (inName: string) => `Who lives in the water ${inName}?`,
-    redHeadingCount: (count: number) => `${count} to keep clear of`,
-    yellowLabel: (count: number) =>
-      `${count} ${count === 1 ? "kind stings" : "kinds sting"} or ${count === 1 ? "bites" : "bite"} if you touch ${count === 1 ? "it" : "them"}`,
     mostlySeen: (months: string) => `Mostly seen ${months}`,
     recordedByScientists: "Recorded by scientists, rarely photographed",
     rareRecords: "Rare records",
@@ -59,10 +62,8 @@ export const ui = {
       count === 1
         ? `seen once${year ? ` in ${year}` : ""}`
         : `seen ${count} times by one person${year ? `, last in ${year}` : ""}`,
-    familiesHeading: "Who you might meet",
     speciesCount: (count: number) => `${count} species`,
     moreFamilies: (count: number) => `Show ${count} more groups`,
-    abundance: { common: "Common", sometimes: "Sometimes", rare: "Rare" },
     sightingsCount: (count: string) => `${count} sightings`,
     familyHeading: (name: string, inName: string) => `${name} ${inName}`,
     familyDescription: (name: string, inName: string, species: number) =>
@@ -103,18 +104,13 @@ export const ui = {
     notChecked: "Some animals couldn't be checked.",
     retry: "Try again",
     noPlace: "We couldn't find that place.",
-    openSpot: (name: string) => `Open the ${name} page`,
     back: "Back",
     showMore: "Show more",
     showLess: "Show less",
     mapHint: "Tap the map or search above.",
     mapError: "That didn't work. Please try again in a moment.",
     mapNothing: "Nobody has photographed sea animals here yet.",
-    mapPicked: "The point you picked",
-    includesTier: { yellow: "Some: don't touch", red: "Some: dangerous" },
     mapNear: (place: string) => `Near ${place}`,
-    mapSummary: (species: number, km: number) =>
-      `${species} species photographed within ${km} km, from iNaturalist.`,
   },
   de: {
     homeTitle: "Big Pond: Meerestiere am Urlaubsstrand",
@@ -129,13 +125,13 @@ export const ui = {
     spotDescription: (inName: string, species: number) =>
       `${species} Arten von Meerestieren wurden ${inName} gesehen. Welche harmlos sind, welche man nicht anfassen sollte und welche gefährlich sind.`,
     tier: { green: "Harmlos", yellow: "Nicht anfassen", red: "Gefährlich" },
+    tierHeading: {
+      red: "Gefährlich, frag Fachleute vor Ort",
+      yellow: "Ungefährlich, aber nicht anfassen oder füttern",
+      green: "Harmlos und friedlich",
+    },
+    riskySpecies: (count: number) => `${count} Arten`,
     spotHeading: (inName: string) => `Wer lebt im Wasser ${inName}?`,
-    redHeadingCount: (count: number) =>
-      `${count} ${count === 1 ? "Tier" : "Tiere"}, von denen du Abstand hältst`,
-    yellowLabel: (count: number) =>
-      count === 1
-        ? "1 Art sticht oder beißt, wenn man sie anfasst"
-        : `${count} Arten stechen oder beißen, wenn man sie anfasst`,
     mostlySeen: (months: string) => `Meist gesehen: ${months}`,
     recordedByScientists: "Von Forschenden nachgewiesen, selten fotografiert",
     rareRecords: "Seltene Funde",
@@ -143,10 +139,8 @@ export const ui = {
       count === 1
         ? `einmal gesehen${year ? `, ${year}` : ""}`
         : `${count}-mal von einer Person gesehen${year ? `, zuletzt ${year}` : ""}`,
-    familiesHeading: "Wen du treffen kannst",
     speciesCount: (count: number) => `${count} ${count === 1 ? "Art" : "Arten"}`,
     moreFamilies: (count: number) => `${count} weitere Gruppen anzeigen`,
-    abundance: { common: "Häufig", sometimes: "Manchmal", rare: "Selten" },
     sightingsCount: (count: string) => `${count} Sichtungen`,
     familyHeading: (name: string, inName: string) => `${name} ${inName}`,
     familyDescription: (name: string, inName: string, species: number) =>
@@ -187,17 +181,12 @@ export const ui = {
     notChecked: "Einige Tiere konnten nicht geprüft werden.",
     retry: "Nochmal versuchen",
     noPlace: "Diesen Ort haben wir nicht gefunden.",
-    openSpot: (name: string) => `Seite zu ${name} öffnen`,
     back: "Zurück",
     showMore: "Mehr zeigen",
     showLess: "Weniger zeigen",
     mapHint: "Tippe auf die Karte oder suche oben.",
     mapError: "Das hat nicht geklappt. Bitte versuch es gleich noch einmal.",
     mapNothing: "Hier hat noch niemand Meerestiere fotografiert.",
-    mapPicked: "Der gewählte Punkt",
-    includesTier: { yellow: "Teils nicht anfassen", red: "Teils gefährlich" },
     mapNear: (place: string) => `Bei ${place}`,
-    mapSummary: (species: number, km: number) =>
-      `${species} Arten im Umkreis von ${km} km fotografiert, von iNaturalist.`,
   },
 };

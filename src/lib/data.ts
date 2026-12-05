@@ -213,3 +213,23 @@ export function spotEffort(snapshot: Snapshot): number[] {
   effortCache.set(snapshot.spot, effort);
   return effort;
 }
+
+export type TierRow = { family?: FamilyEntry; risky: FlaggedAnimal[] };
+export type TierSections = Record<Tier | "green", TierRow[]>;
+
+export function tierSections(snapshot: Snapshot): TierSections {
+  const flagged = flaggedAnimals(snapshot).filter((a) => !a.rare);
+  const sections: TierSections = { red: [], yellow: [], green: [] };
+  for (const family of snapshot.families) {
+    const tier = familyTier(family);
+    const risky = tier
+      ? flagged.filter((a) => a.familyId === family.aphiaId && a.tier === tier)
+      : [];
+    sections[tier ?? "green"].push({ family, risky });
+  }
+  const families = new Set(snapshot.families.map((f) => f.aphiaId));
+  for (const animal of flagged.filter((a) => a.recordedOnly && !families.has(a.familyId))) {
+    sections[animal.tier].push({ risky: [animal] });
+  }
+  return sections;
+}

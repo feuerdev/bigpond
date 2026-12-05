@@ -1,8 +1,7 @@
+import { useState, type ReactNode } from "react";
 import type { DangerEntry, Tier } from "../../../pipeline/danger.ts";
 import type { Area } from "../../../pipeline/geo.ts";
-import type { Kind } from "../../../pipeline/kinds.ts";
 import type { Photo } from "../../../pipeline/inat.ts";
-import { abundances } from "../../lib/abundance.ts";
 import { shortCredit } from "../../lib/credit.ts";
 import { formatNumber, pages, ui, type Lang } from "../../lib/i18n.ts";
 import {
@@ -11,7 +10,6 @@ import {
   type LiveFamily,
   type LiveSpecies,
 } from "../../lib/live.ts";
-import { radiusKm } from "../../lib/liveApi.ts";
 import type { Classified } from "../../lib/speciesIndex.ts";
 import { Chevron, Thumb, TierBadge } from "./ui.tsx";
 
@@ -24,26 +22,14 @@ export type MapPin = {
   lat: number;
   area: Area;
   photo?: Photo;
-  red: { name: string; short: string }[];
-  yellow: number;
-  species: number;
-  sightings: number;
+  red: number;
 };
 export type LiveDanger = Pick<DangerEntry, "aphiaId" | "inatId" | "tier" | "short">;
 
 const shownFamilies = 12;
-const chip = "rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-muted";
 const heading = "font-display text-[1.75rem] leading-tight font-extrabold focus:outline-none";
 
-export function Intro({
-  lang,
-  pins,
-  onPin,
-}: {
-  lang: Lang;
-  pins: MapPin[];
-  onPin: (pin: MapPin) => void;
-}) {
+export function Intro({ lang, pins }: { lang: Lang; pins: MapPin[] }) {
   const t = ui[lang];
   const byCountry = Map.groupBy(pins, (pin) => pin.country);
   return (
@@ -59,102 +45,23 @@ export function Intro({
           <ul className="mt-1 grid gap-2">
             {list.map((pin) => (
               <li key={pin.id}>
-                <button
-                  type="button"
-                  onClick={() => onPin(pin)}
-                  className="flex w-full items-center gap-3 rounded-3xl bg-white p-2 pr-3 text-left"
+                <a
+                  href={pin.path}
+                  className="flex w-full items-center gap-3 rounded-3xl bg-white p-2 pr-3 text-navy no-underline"
                 >
                   <Thumb photo={pin.photo} kind="fish" className="size-11" />
                   <span className="min-w-0 flex-1 font-display text-lg leading-tight font-bold">
                     {pin.name}
                   </span>
-                  {pin.red.length > 0 && (
-                    <TierBadge tier="red" lang={lang} label={t.redCount(pin.red.length)} />
-                  )}
+                  {pin.red > 0 && <TierBadge tier="red" lang={lang} label={t.redCount(pin.red)} />}
                   <Chevron className="size-5 text-sea-deep" />
-                </button>
+                </a>
               </li>
             ))}
           </ul>
         </div>
       ))}
     </div>
-  );
-}
-
-export function SpotSummary({ pin, lang }: { pin: MapPin; lang: Lang }) {
-  const t = ui[lang];
-  return (
-    <div>
-      <h2 data-result-heading tabIndex={-1} className={heading}>
-        {pin.name}
-      </h2>
-      <RedVerdict red={pin.red} lang={lang} compact />
-      <a
-        href={pin.path}
-        className="mt-3 flex items-center justify-center gap-2 rounded-full bg-sea px-5 py-3 text-white no-underline hover:bg-sea-deep"
-      >
-        {t.openSpot(pin.name)}
-        <Chevron />
-      </a>
-      {pin.yellow > 0 && <YellowLine count={pin.yellow} lang={lang} />}
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        <span className={chip}>{t.speciesCount(pin.species)}</span>
-        <span className={chip}>{t.sightingsCount(formatNumber(lang, pin.sightings))}</span>
-      </div>
-    </div>
-  );
-}
-
-function RedVerdict({
-  red,
-  lang,
-  compact = false,
-}: {
-  red: DangerItem[];
-  lang: Lang;
-  compact?: boolean;
-}) {
-  const t = ui[lang];
-  if (red.length === 0) return null;
-  return (
-    <section className="mt-3 rounded-3xl bg-coral-soft p-3">
-      <TierBadge tier="red" lang={lang} solid />
-      <p className="mt-1 font-display text-xl font-extrabold">{t.redHeadingCount(red.length)}</p>
-      {compact ? (
-        <p className="mt-1 font-bold">{red.map((animal) => animal.name).join(", ")}</p>
-      ) : (
-        <DangerRows items={red} tone="text-coral-ink" />
-      )}
-    </section>
-  );
-}
-
-type DangerItem = { name: string; short: string; thumb?: { photo?: Photo; kind: Kind } };
-
-function DangerRows({ items, tone }: { items: DangerItem[]; tone: string }) {
-  return (
-    <ul className="mt-2 flex flex-col gap-2">
-      {items.map(({ name, short, thumb }) => (
-        <li key={name} className="flex items-center gap-3">
-          {thumb && <Thumb photo={thumb.photo} kind={thumb.kind} className="size-11" />}
-          <span className="min-w-0">
-            <strong className="block leading-tight">{name}</strong>
-            <span className={tone}>{short}</span>
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function YellowLine({ count, lang }: { count: number; lang: Lang }) {
-  const t = ui[lang];
-  return (
-    <p className="mt-2 flex flex-wrap items-center gap-2 rounded-3xl bg-sun-soft p-3 font-bold">
-      <TierBadge tier="yellow" lang={lang} />
-      {t.yellowLabel(count)}
-    </p>
   );
 }
 
@@ -205,9 +112,9 @@ export function LiveResults({
   onFamily: (family: LiveFamily) => void;
 }) {
   const t = ui[lang];
-  const title = (
+  const title = place && (
     <h2 data-result-heading tabIndex={-1} className={heading}>
-      {place ? t.mapNear(place) : t.mapPicked}
+      {t.mapNear(place)}
     </h2>
   );
   if (!classes) {
@@ -239,52 +146,59 @@ export function LiveResults({
     );
   }
   const families = groupByFamily(marine);
-  const photoOfFamily = new Map(families.map((f) => [f.name, familyPhoto(f)]));
-  const dangerItem = (f: Flagged): DangerItem => ({
-    name: speciesName(f.species),
-    short: f.short,
-    thumb: {
-      photo: f.species.photo ?? photoOfFamily.get(f.species.family ?? ""),
-      kind: f.species.kind ?? "other",
-    },
-  });
-  const labels = abundances(families, (f) => f.count);
-  const common = families.filter((f) => labels.get(f) === "common").slice(0, shownFamilies);
-  const others = families.filter((f) => !common.includes(f));
-  const tierOf = (family: LiveFamily): Tier | undefined => {
+  const riskyIn = (family: LiveFamily) => {
     const ids = new Set(family.species.map((s) => s.inatId));
-    const tiers = flagged.filter((f) => ids.has(f.species.inatId)).map((f) => f.tier);
-    return tiers.includes("red") ? "red" : tiers.includes("yellow") ? "yellow" : undefined;
+    const risky = flagged.filter((f) => ids.has(f.species.inatId));
+    const tier: Tier | undefined = risky.some((f) => f.tier === "red")
+      ? "red"
+      : risky.length > 0
+        ? "yellow"
+        : undefined;
+    return { tier, risky: risky.filter((f) => f.tier === tier) };
   };
-  const red = flagged.filter((f) => f.tier === "red");
-  const yellow = flagged.filter((f) => f.tier === "yellow");
-  const credits = [
-    ...flagged.flatMap((f) =>
-      f.species.photo ? [{ name: speciesName(f.species), photo: f.species.photo }] : [],
-    ),
-    ...families.flatMap((f) => {
-      const photo = familyPhoto(f);
-      return photo ? [{ name: familyName(f.name), photo }] : [];
-    }),
-  ].filter((credit, i, all) => all.findIndex((c) => c.photo.url === credit.photo.url) === i);
-  const row = (family: LiveFamily) => {
-    const tier = tierOf(family);
+  const rows = families.map((family) => ({ family, ...riskyIn(family) }));
+  const sections = {
+    red: rows.filter((r) => r.tier === "red"),
+    yellow: rows.filter((r) => r.tier === "yellow"),
+    green: rows.filter((r) => !r.tier),
+  };
+  const photoOf = (row: (typeof rows)[number]) =>
+    row.risky.find((f) => f.species.photo)?.species.photo ?? familyPhoto(row.family);
+  const credits = rows
+    .flatMap((row) => {
+      const photo = photoOf(row);
+      return photo ? [{ name: familyName(row.family.name), photo }] : [];
+    })
+    .filter((credit, i, all) => all.findIndex((c) => c.photo.url === credit.photo.url) === i);
+  const row = (entry: (typeof rows)[number]) => {
+    const lead = entry.risky[0];
+    const riskLine =
+      lead &&
+      `${entry.risky.length === 1 ? speciesName(lead.species) : t.riskySpecies(entry.risky.length)}: ${lead.short}`;
     return (
-      <li key={family.name}>
+      <li key={entry.family.name}>
         <button
           type="button"
-          onClick={() => onFamily(family)}
+          onClick={() => onFamily(entry.family)}
           className="flex w-full items-center gap-3 rounded-3xl bg-white p-2 pr-3 text-left shadow-[0_2px_0_rgba(29,43,79,0.08)]"
         >
-          <Thumb photo={familyPhoto(family)} kind={family.kind} className="size-12" />
+          <Thumb photo={photoOf(entry)} kind={entry.family.kind} className="size-12" />
           <span className="min-w-0 flex-1 hyphens-auto [overflow-wrap:anywhere]">
             <span className="block font-display text-lg leading-tight font-bold">
-              {familyName(family.name)}
+              {familyName(entry.family.name)}
             </span>
-            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-              {t.speciesCount(family.species.length)}
-              {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}
-            </span>
+            {riskLine && (
+              <span
+                className={`block text-sm leading-snug font-bold ${entry.tier === "red" ? "text-coral-ink" : "text-sun-ink"}`}
+              >
+                {riskLine}
+              </span>
+            )}
+            {!riskLine && (
+              <span className="block text-sm text-muted">
+                {t.speciesCount(entry.family.species.length)}
+              </span>
+            )}
           </span>
           <Chevron className="size-5 text-sea-deep" />
         </button>
@@ -295,37 +209,52 @@ export function LiveResults({
   return (
     <div>
       {title}
-      <p className="mt-1 text-sm text-muted">{t.mapSummary(marine.length, radiusKm)}</p>
-      <RedVerdict red={red.map(dangerItem)} lang={lang} />
-      {yellow.length > 0 && (
-        <details className="group mt-2 rounded-3xl bg-sun-soft">
-          <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 p-3 font-bold">
-            <TierBadge tier="yellow" lang={lang} />
-            {t.yellowLabel(yellow.length)}
-          </summary>
-          <div className="px-3 pb-3">
-            <DangerRows items={yellow.map(dangerItem)} tone="text-sun-ink" />
-          </div>
-        </details>
-      )}
-      <p className="mt-2 text-sm text-muted">
+      <Section tier="red" rows={sections.red.map(row)} lang={lang} />
+      <Section tier="yellow" rows={sections.yellow.map(row)} lang={lang} />
+      <p className="mt-3 text-sm text-muted">
         {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
       </p>
-      <h3 className="mt-5 font-display text-2xl font-extrabold">{t.familiesHeading}</h3>
-      <p className="font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
-        {t.abundance.common}
-      </p>
-      <ul className="mt-2 grid gap-2">{common.map(row)}</ul>
-      {others.length > 0 && (
-        <details className="group mt-3">
-          <summary className="mx-auto flex w-fit max-w-full cursor-pointer list-none items-center gap-2 rounded-full bg-navy px-5 py-3 text-center font-bold text-white">
-            {t.moreFamilies(others.length)}
-          </summary>
-          <ul className="mt-3 grid gap-2">{others.map(row)}</ul>
-        </details>
-      )}
+      <Section tier="green" rows={sections.green.map(row)} lang={lang} shown={shownFamilies} />
       <Credits credits={credits} lang={lang} />
     </div>
+  );
+}
+
+function Section({
+  tier,
+  rows,
+  lang,
+  shown = rows.length,
+}: {
+  tier: Tier | "green";
+  rows: ReactNode[];
+  lang: Lang;
+  shown?: number;
+}) {
+  const t = ui[lang];
+  const [all, setAll] = useState(false);
+  if (rows.length === 0) return null;
+  const background = { red: "bg-coral-soft", yellow: "bg-sun-soft", green: "bg-leaf-soft" }[tier];
+  return (
+    <section className={`mt-3 rounded-3xl p-3 ${background}`}>
+      <div className="flex items-center gap-2">
+        <TierBadge tier={tier} lang={lang} solid />
+        <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-bold">{rows.length}</span>
+      </div>
+      <h3 className="mt-1.5 font-display text-lg leading-tight font-extrabold">
+        {t.tierHeading[tier]}
+      </h3>
+      <ul className="mt-2 grid gap-2">{all ? rows : rows.slice(0, shown)}</ul>
+      {!all && rows.length > shown && (
+        <button
+          type="button"
+          onClick={() => setAll(true)}
+          className="mx-auto mt-3 flex w-fit max-w-full items-center gap-2 rounded-full bg-navy px-5 py-3 text-center font-bold text-white"
+        >
+          {t.moreFamilies(rows.length - shown)}
+        </button>
+      )}
+    </section>
   );
 }
 

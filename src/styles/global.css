@@ -84,10 +84,6 @@
     @apply absolute -top-1 -right-1 size-4 rounded-full border-2 border-white bg-coral content-[''];
   }
 
-  .map-pin[data-selected] {
-    @apply size-14 border-sun;
-  }
-
   .maplibregl-ctrl-top-right {
     @apply max-lg:top-16;
   }

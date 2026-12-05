@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Snapshot, SpeciesEntry } from "../../pipeline/snapshot.ts";
-import { exclusions, familyTier, flaggedAnimals, snapshotOf, spots } from "./data.ts";
+import { exclusions, familyTier, flaggedAnimals, snapshotOf, spots, tierSections } from "./data.ts";
 
 const root = join(import.meta.dirname, "..", "..");
 const greatWhite = 105838;
@@ -80,5 +80,33 @@ describe("content/excluded.json", () => {
     expect(snapshotOf(spot).observations).toBe(raw.observations - exclusion.observations);
     expect(exclusion.reason.trim()).not.toBe("");
     expect(exclusion.link).toMatch(/^https:\/\//);
+  });
+});
+
+describe("tierSections", () => {
+  it("puts each family in the tier of its most dangerous species and lists those species", () => {
+    const shark = species({ observers: 2 });
+    const harmless = species({ aphiaId: 1, inatId: 2, name: "Harmless", danger: undefined });
+    const snapshot = snapshotWith(shark, harmless);
+    snapshot.families.push({
+      aphiaId: 2,
+      name: "Calm",
+      common: {},
+      kind: "fish",
+      observations: 3,
+      species: [{ ...harmless, aphiaId: 3 }],
+    });
+
+    const sections = tierSections(snapshot);
+
+    expect(sections.red.map((row) => [row.family?.name, row.risky.map((a) => a.name)])).toEqual([
+      ["Test", ["Carcharodon carcharias"]],
+    ]);
+    expect(sections.yellow).toEqual([]);
+    expect(sections.green.map((row) => row.family?.name)).toEqual(["Calm"]);
+  });
+
+  it("files a family whose only red animal is a one-off as harmless", () => {
+    expect(tierSections(snapshotWith(species({}))).green).toHaveLength(1);
   });
 });

@@ -1,34 +1,56 @@
 ---
 import type { Photo } from "../../pipeline/inat.ts";
+import type { Kind } from "../../pipeline/kinds.ts";
 import type { FamilyEntry } from "../../pipeline/snapshot.ts";
 import type { Spot } from "../../pipeline/spots.ts";
-import { familyName, familyTier } from "../lib/data.ts";
+import { commonName, familyName, type FlaggedAnimal } from "../lib/data.ts";
 import { ui, type Lang } from "../lib/i18n.ts";
 import { familyPath } from "../lib/paths.ts";
 import Thumb from "./Thumb.astro";
-import TierBadge from "./TierBadge.astro";
 
-type Props = { spot: Spot; family: FamilyEntry; photo?: Photo; lang: Lang };
-const { spot, family, photo, lang } = Astro.props;
+type Props = {
+  spot: Spot;
+  family?: FamilyEntry;
+  risky: FlaggedAnimal[];
+  photo?: Photo;
+  kind: Kind;
+  lang: Lang;
+};
+const { spot, family, risky, photo, kind, lang } = Astro.props;
 const t = ui[lang];
-const name = familyName(family, lang);
-const tier = familyTier(family);
+const lead = risky[0];
+const leadName = lead && commonName(lead.common, lang, lead.name);
+const title = family ? familyName(family, lang) : leadName!;
+const riskLine =
+  lead &&
+  `${risky.length === 1 ? (family ? `${leadName}: ` : "") : `${t.riskySpecies(risky.length)}: `}${lead.entry.short[lang]}`;
+const tone = lead?.tier === "red" ? "text-coral-ink" : "text-sun-ink";
 ---
 
 <li class="relative flex items-center gap-3 rounded-3xl bg-white p-2 pr-3 shadow-[0_2px_0_rgba(29,43,79,0.08)]">
-  <Thumb photo={photo} kind={family.kind} alt="" width={64} class="size-14" />
+  <Thumb photo={photo} kind={kind} alt="" width={64} class="size-14" />
   <div class="min-w-0 flex-1 hyphens-auto [overflow-wrap:anywhere]">
-    <a
-      href={familyPath(spot, family, lang)}
-      class="font-display text-lg leading-tight font-bold text-navy no-underline after:absolute after:inset-0 after:rounded-3xl"
-      >{name}</a
-    >
-    <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-      {t.speciesCount(family.species.length)}
-      {tier && <TierBadge tier={tier} lang={lang} label={t.includesTier[tier]} />}
-    </p>
+    {
+      family ? (
+        <a
+          href={familyPath(spot, family, lang)}
+          class="font-display text-lg leading-tight font-bold text-navy no-underline after:absolute after:inset-0 after:rounded-3xl"
+        >
+          {title}
+        </a>
+      ) : (
+        <span class="font-display text-lg leading-tight font-bold">{title}</span>
+      )
+    }
+    {riskLine && <p class:list={["text-sm leading-snug font-bold", tone]}>{riskLine}</p>}
+    {!family && <p class="text-sm text-muted">{t.recordedByScientists}</p>}
+    {family && !riskLine && <p class="text-sm text-muted">{t.speciesCount(family.species.length)}</p>}
   </div>
-  <svg viewBox="0 0 20 20" class="size-5 shrink-0 text-sea-deep" aria-hidden="true">
-    <path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-  </svg>
+  {
+    family && (
+      <svg viewBox="0 0 20 20" class="size-5 shrink-0 text-sea-deep" aria-hidden="true">
+        <path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+      </svg>
+    )
+  }
 </li>
