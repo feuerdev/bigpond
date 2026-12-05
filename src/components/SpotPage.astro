@@ -80,11 +80,11 @@ const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
     <TierSection spot={spot} tier="red" rows={sections.red} lang={lang} />
     <RareRecords animals={rare} lang={lang} class="mt-3 px-1 text-coral-ink" />
     <TierSection spot={spot} tier="yellow" rows={sections.yellow} lang={lang} />
-    <p class="mt-3 px-1 text-[0.9375rem] text-muted">
-      {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
-    </p>
     <TierSection spot={spot} tier="green" rows={sections.green} lang={lang} shown={shownGreen} />
 
+    <p class="mt-6 px-1 text-[0.9375rem] text-muted">
+      {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
+    </p>
     <PhotoCredits credits={credits} lang={lang} />
     <p class="mt-6 text-center text-[0.9375rem] text-muted">
       {t.reportError} <a href={mailto}>{t.reportErrorLink}</a>

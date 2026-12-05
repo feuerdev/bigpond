@@ -221,10 +221,10 @@ export function LiveResults({
       {title}
       <Section tier="red" rows={sections.red.map(row)} lang={lang} />
       <Section tier="yellow" rows={sections.yellow.map(row)} lang={lang} />
-      <p className="mt-3 text-sm text-muted">
+      <Section tier="green" rows={sections.green.map(row)} lang={lang} shown={shownFamilies} />
+      <p className="mt-4 text-sm text-muted">
         {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
       </p>
-      <Section tier="green" rows={sections.green.map(row)} lang={lang} shown={shownFamilies} />
       <Credits credits={credits} lang={lang} />
     </div>
   );
@@ -245,15 +245,53 @@ function Section({
   const [all, setAll] = useState(false);
   if (rows.length === 0) return null;
   const background = { red: "bg-coral-soft", yellow: "bg-sun-soft", green: "bg-leaf-soft" }[tier];
+  const count = (
+    <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-bold">{rows.length}</span>
+  );
+  if (tier === "yellow") {
+    return (
+      <details className={`group mt-3 rounded-3xl p-3 ${background}`}>
+        <summary className="flex cursor-pointer list-none items-center gap-2">
+          <TierBadge tier="yellow" lang={lang} label={t.tierHeading.yellow} />
+          {count}
+          <svg
+            viewBox="0 0 20 20"
+            className="ml-auto size-6 shrink-0 transition group-open:rotate-180"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 8l5 5 5-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+            />
+          </svg>
+        </summary>
+        <ul className="mt-2 grid gap-2">{rows}</ul>
+      </details>
+    );
+  }
   return (
     <section className={`mt-3 rounded-3xl p-3 ${background}`}>
-      <div className="flex items-center gap-2">
-        <TierBadge tier={tier} lang={lang} solid />
-        <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-bold">{rows.length}</span>
-      </div>
-      <h3 className="mt-1.5 font-display text-lg leading-tight font-extrabold">
-        {t.tierHeading[tier]}
-      </h3>
+      {tier === "red" ? (
+        <>
+          <div className="flex items-center gap-2">
+            <TierBadge tier="red" lang={lang} solid />
+            {count}
+          </div>
+          <h3 className="mt-1.5 font-display text-lg leading-tight font-extrabold">
+            {t.tierHeading.red}
+          </h3>
+        </>
+      ) : (
+        <div className="flex items-center gap-2">
+          <h3 className="font-display text-lg leading-tight font-extrabold">
+            {t.tierHeading.green}
+          </h3>
+          {count}
+        </div>
+      )}
       <ul className="mt-2 grid gap-2">{all ? rows : rows.slice(0, shown)}</ul>
       {!all && rows.length > shown && (
         <button
