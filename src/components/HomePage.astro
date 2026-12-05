@@ -4,21 +4,17 @@ import dangerJson from "../../content/danger.json" with { type: "json" };
 import type { Photo } from "../../pipeline/inat.ts";
 import {
   commonName,
-  countryCodes,
   countryOf,
   familyPhoto,
   flaggedAnimals,
-  hubCodes,
   snapshotOf,
   speciesPhoto,
   spots,
 } from "../lib/data.ts";
-import { countries } from "../lib/countries.ts";
 import { pages, ui, type Lang } from "../lib/i18n.ts";
-import { countryPath, spotPath } from "../lib/paths.ts";
+import { spotPath } from "../lib/paths.ts";
 import MapHome from "./map/MapHome.tsx";
 import type { MapPin } from "./map/panels.tsx";
-import SpotCard from "./SpotCard.astro";
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
@@ -72,13 +68,6 @@ for (const spot of spots) {
   }
 }
 
-const byCountry = countryCodes
-  .map((code) => ({
-    code,
-    country: countries[code]!,
-    spots: spots.filter((s) => s.country === code),
-  }))
-  .sort((a, b) => a.country.name[lang].localeCompare(b.country.name[lang], lang));
 ---
 
 <Layout lang={lang} title={t.homeTitle} description={t.homeDescription} paths={pages.home}>
@@ -92,31 +81,4 @@ const byCountry = countryCodes
       familyPhotos={familyPhotos}
     />
   </section>
-  <div class="mx-auto max-w-5xl px-4 py-8">
-    <h2 class="text-3xl font-extrabold">{t.spots}</h2>
-    <div class="mt-4 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        byCountry.map(({ code, country, spots }) => (
-          <section>
-            <h3 class="text-2xl font-extrabold">
-              {hubCodes.includes(code) ? (
-                <a href={countryPath(code, lang)} class="text-navy no-underline hover:underline">
-                  {country.name[lang]}
-                </a>
-              ) : (
-                country.name[lang]
-              )}
-            </h3>
-            <ul class="mt-3 flex flex-col gap-3">
-              {spots.map((spot) => (
-                <li>
-                  <SpotCard spot={spot} lang={lang} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      }
-    </div>
-  </div>
 </Layout>

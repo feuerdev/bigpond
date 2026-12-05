@@ -165,16 +165,7 @@ const chip = "rounded-full bg-white/15 px-3 py-1 text-sm font-bold";
           <RareRecords animals={rare} lang={lang} class="mt-3 px-1 text-coral-ink" />
         </section>
       ) : (
-        <div class="flex items-start gap-2 rounded-3xl bg-leaf-soft p-4 text-leaf-ink">
-          <svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0" aria-hidden="true">
-            <path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-          </svg>
-          <div>
-            <h2 class="font-sans text-lg font-extrabold">{t.noRed}</h2>
-            <p class="text-[0.9375rem]">{t.sightingsIncomplete}</p>
-            <RareRecords animals={rare} lang={lang} class="mt-2" />
-          </div>
-        </div>
+        <RareRecords animals={rare} lang={lang} class="px-1 text-coral-ink" />
       )
     }
 

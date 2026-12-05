@@ -1,5 +1,6 @@
 import type { DangerEntry, Tier } from "../../../pipeline/danger.ts";
 import type { Area } from "../../../pipeline/geo.ts";
+import type { Kind } from "../../../pipeline/kinds.ts";
 import type { Photo } from "../../../pipeline/inat.ts";
 import { abundances } from "../../lib/abundance.ts";
 import { shortCredit } from "../../lib/credit.ts";
@@ -12,7 +13,7 @@ import {
 } from "../../lib/live.ts";
 import { radiusKm } from "../../lib/liveApi.ts";
 import type { Classified } from "../../lib/speciesIndex.ts";
-import { Chevron, Thumb, TierBadge, TierIcon } from "./ui.tsx";
+import { Chevron, Thumb, TierBadge } from "./ui.tsx";
 
 export type MapPin = {
   id: string;
@@ -110,19 +111,12 @@ function RedVerdict({
   lang,
   compact = false,
 }: {
-  red: { name: string; short: string }[];
+  red: DangerItem[];
   lang: Lang;
   compact?: boolean;
 }) {
   const t = ui[lang];
-  if (red.length === 0) {
-    return (
-      <p className="mt-3 flex items-start gap-2 rounded-3xl bg-leaf-soft p-3 font-bold text-leaf-ink">
-        <TierIcon tier="green" />
-        {t.mapNoRed}
-      </p>
-    );
-  }
+  if (red.length === 0) return null;
   return (
     <section className="mt-3 rounded-3xl bg-coral-soft p-3">
       <TierBadge tier="red" lang={lang} solid />
@@ -130,15 +124,27 @@ function RedVerdict({
       {compact ? (
         <p className="mt-1 font-bold">{red.map((animal) => animal.name).join(", ")}</p>
       ) : (
-        <ul className="mt-1 flex flex-col gap-1">
-          {red.map((animal) => (
-            <li key={animal.name}>
-              <strong>{animal.name}</strong> <span className="text-coral-ink">{animal.short}</span>
-            </li>
-          ))}
-        </ul>
+        <DangerRows items={red} tone="text-coral-ink" />
       )}
     </section>
+  );
+}
+
+type DangerItem = { name: string; short: string; thumb?: { photo?: Photo; kind: Kind } };
+
+function DangerRows({ items, tone }: { items: DangerItem[]; tone: string }) {
+  return (
+    <ul className="mt-2 flex flex-col gap-2">
+      {items.map(({ name, short, thumb }) => (
+        <li key={name} className="flex items-center gap-3">
+          {thumb && <Thumb photo={thumb.photo} kind={thumb.kind} className="size-11" />}
+          <span className="min-w-0">
+            <strong className="block leading-tight">{name}</strong>
+            <span className={tone}>{short}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -168,7 +174,7 @@ export function flagSpecies(
 
 const speciesName = (s: LiveSpecies) => s.common ?? s.name;
 
-function classify(species: LiveSpecies[], classes: Map<number, Classified>): LiveSpecies[] {
+export function classify(species: LiveSpecies[], classes: Map<number, Classified>): LiveSpecies[] {
   return species.flatMap((s) => {
     const family = classes.get(s.inatId);
     return family ? [{ ...s, family: family.name, kind: family.kind }] : [];
@@ -233,6 +239,15 @@ export function LiveResults({
     );
   }
   const families = groupByFamily(marine);
+  const photoOfFamily = new Map(families.map((f) => [f.name, familyPhoto(f)]));
+  const dangerItem = (f: Flagged): DangerItem => ({
+    name: speciesName(f.species),
+    short: f.short,
+    thumb: {
+      photo: f.species.photo ?? photoOfFamily.get(f.species.family ?? ""),
+      kind: f.species.kind ?? "other",
+    },
+  });
   const labels = abundances(families, (f) => f.count);
   const common = families.filter((f) => labels.get(f) === "common").slice(0, shownFamilies);
   const others = families.filter((f) => !common.includes(f));
@@ -243,10 +258,15 @@ export function LiveResults({
   };
   const red = flagged.filter((f) => f.tier === "red");
   const yellow = flagged.filter((f) => f.tier === "yellow");
-  const credits = families.flatMap((f) => {
-    const photo = familyPhoto(f);
-    return photo ? [{ name: familyName(f.name), photo }] : [];
-  });
+  const credits = [
+    ...flagged.flatMap((f) =>
+      f.species.photo ? [{ name: speciesName(f.species), photo: f.species.photo }] : [],
+    ),
+    ...families.flatMap((f) => {
+      const photo = familyPhoto(f);
+      return photo ? [{ name: familyName(f.name), photo }] : [];
+    }),
+  ].filter((credit, i, all) => all.findIndex((c) => c.photo.url === credit.photo.url) === i);
   const row = (family: LiveFamily) => {
     const tier = tierOf(family);
     return (
@@ -276,24 +296,16 @@ export function LiveResults({
     <div>
       {title}
       <p className="mt-1 text-sm text-muted">{t.mapSummary(marine.length, radiusKm)}</p>
-      <RedVerdict
-        red={red.map((f) => ({ name: speciesName(f.species), short: f.short }))}
-        lang={lang}
-      />
+      <RedVerdict red={red.map(dangerItem)} lang={lang} />
       {yellow.length > 0 && (
         <details className="group mt-2 rounded-3xl bg-sun-soft">
           <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 p-3 font-bold">
             <TierBadge tier="yellow" lang={lang} />
             {t.yellowLabel(yellow.length)}
           </summary>
-          <ul className="flex flex-col gap-1 px-3 pb-3">
-            {yellow.map((f) => (
-              <li key={f.species.inatId}>
-                <strong>{speciesName(f.species)}</strong>{" "}
-                <span className="text-sun-ink">{f.short}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="px-3 pb-3">
+            <DangerRows items={yellow.map(dangerItem)} tone="text-sun-ink" />
+          </div>
         </details>
       )}
       <p className="mt-2 text-sm text-muted">

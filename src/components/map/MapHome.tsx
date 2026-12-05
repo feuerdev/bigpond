@@ -27,6 +27,7 @@ import { mapStyleUrl, playfulStyle } from "../../lib/mapStyle.ts";
 import { photoUrl } from "../../lib/photos.ts";
 import {
   FamilyView,
+  classify,
   flagSpecies,
   Intro,
   LiveResults,
@@ -53,6 +54,11 @@ type View =
   | { kind: "live"; place?: string; species: LiveSpecies[]; family?: LiveFamily };
 
 const searchLimitMs = 8000;
+const doubleTapMs = 300;
+
+type SheetState = "peek" | "half" | "full";
+const sheetOrder: SheetState[] = ["peek", "half", "full"];
+const sheetHeight: Record<SheetState, string> = { peek: "h-60", half: "h-[55%]", full: "h-[85%]" };
 
 export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props) {
   const t = ui[lang];
@@ -62,7 +68,7 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
   const markers = useRef(new Map<string, HTMLElement>());
   const latest = useRef(0);
   const [view, setView] = useState<View>({ kind: "intro" });
-  const [expanded, setExpanded] = useState(false);
+  const [sheet, setSheet] = useState<SheetState>("peek");
   const [query, setQuery] = useState("");
   const [chosen, setChosen] = useState("");
   const [suggestions, setSuggestions] = useState<{ query: string; places: Place[] }>({
@@ -78,11 +84,7 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
   const flagged = useMemo(
     () =>
       view.kind === "live" && classes
-        ? flagSpecies(
-            view.species.filter((s) => classes.has(s.inatId)),
-            dangerList,
-            lang,
-          )
+        ? flagSpecies(classify(view.species, classes), dangerList, lang)
         : [],
     [view, classes, dangerList, lang],
   );
@@ -104,9 +106,10 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
 
   function padding() {
     const wide = window.matchMedia("(min-width: 64rem)").matches;
+    const sheetHeight = (map.current?.getContainer().clientHeight ?? 600) * 0.55;
     return wide
       ? { top: 90, bottom: 40, left: 440, right: 40 }
-      : { top: 90, bottom: 250, left: 24, right: 24 };
+      : { top: 80, bottom: sheetHeight + 16, left: 24, right: 24 };
   }
 
   function fit(bounds: LngLatBoundsLike) {
@@ -147,7 +150,7 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
       [Math.min(...lngs), Math.min(...lats)],
       [Math.max(...lngs), Math.max(...lats)],
     ]);
-    setExpanded(false);
+    setSheet("half");
     setView({ kind: "spot", pin });
   }
 
@@ -160,14 +163,17 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
       [Math.max(...ring.map(([x]) => x!)), Math.max(...ring.map(([, y]) => y!))],
     ]);
     showPick(lng, lat);
-    setExpanded(false);
+    setSheet("peek");
     setView({ kind: "loading", place });
     lastPick.current = () => void pick(lng, lat, place);
     const id = ++latest.current;
     if (!classes) loadClasses();
     try {
       const species = await fetchNearby(lat, lng, lang, AbortSignal.timeout(searchLimitMs));
-      if (id === latest.current) setView({ kind: "live", place, species });
+      if (id === latest.current) {
+        setView({ kind: "live", place, species });
+        setSheet("half");
+      }
     } catch {
       if (id === latest.current) setView({ kind: "error" });
     }
@@ -242,7 +248,24 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
         markers.current.set(pin.id, element);
         new Marker({ element }).setLngLat([pin.lng, pin.lat]).addTo(instance);
       }
-      instance.on("click", (event) => pickRef.current(event.lngLat.lng, event.lngLat.lat));
+      let pendingTap: ReturnType<typeof setTimeout> | undefined;
+      instance.on("click", (event) => {
+        if (pendingTap) {
+          clearTimeout(pendingTap);
+          pendingTap = undefined;
+          return;
+        }
+        pendingTap = setTimeout(() => {
+          pendingTap = undefined;
+          pickRef.current(event.lngLat.lng, event.lngLat.lat);
+        }, doubleTapMs);
+      });
+      for (const secondTap of ["dblclick", "touchstart"] as const) {
+        instance.on(secondTap, () => {
+          clearTimeout(pendingTap);
+          pendingTap = undefined;
+        });
+      }
       map.current = instance;
     })();
     return () => {
@@ -341,7 +364,7 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
         familyName={familyName}
         familyPhoto={familyPhoto}
         onFamily={(family) => {
-          setExpanded(true);
+          setSheet("full");
           setView({ ...view, family });
         }}
       />
@@ -424,8 +447,8 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
         )}
       </form>
       <Sheet
-        expanded={expanded}
-        onExpand={setExpanded}
+        state={sheet}
+        onChange={setSheet}
         lang={lang}
         bodyRef={sheetBody}
         hug={view.kind !== "intro" && view.kind !== "live"}
@@ -437,16 +460,16 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
 }
 
 function Sheet({
-  expanded,
-  onExpand,
+  state,
+  onChange,
   lang,
   bodyRef,
   hug,
   children,
 }: {
   hug: boolean;
-  expanded: boolean;
-  onExpand: (expanded: boolean) => void;
+  state: SheetState;
+  onChange: (state: SheetState) => void;
   lang: Lang;
   bodyRef: React.RefObject<HTMLDivElement | null>;
   children: ReactNode;
@@ -456,12 +479,12 @@ function Sheet({
   const dragged = useRef(false);
   return (
     <section
-      className={`absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[1.75rem] bg-cream shadow-[0_-4px_20px_rgba(29,43,79,0.18)] transition-[height] duration-300 motion-reduce:transition-none ${expanded ? "h-[85%]" : "h-60"} lg:top-20 lg:right-auto lg:left-4 lg:h-auto lg:w-[24rem] lg:rounded-[1.75rem] ${hug ? "lg:bottom-auto lg:max-h-[calc(100%-6rem)]" : "lg:bottom-4"}`}
+      className={`absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[1.75rem] bg-cream shadow-[0_-4px_20px_rgba(29,43,79,0.18)] transition-[height] duration-300 motion-reduce:transition-none ${sheetHeight[state]} lg:top-20 lg:right-auto lg:left-4 lg:h-auto lg:w-[24rem] lg:rounded-[1.75rem] ${hug ? "lg:bottom-auto lg:max-h-[calc(100%-6rem)]" : "lg:bottom-4"}`}
     >
       <button
         type="button"
-        aria-expanded={expanded}
-        aria-label={expanded ? t.showLess : t.showMore}
+        aria-expanded={state === "full"}
+        aria-label={state === "full" ? t.showLess : t.showMore}
         className="mx-auto flex w-full touch-none justify-center py-2.5 lg:hidden"
         onPointerDown={(event) => {
           dragStart.current = event.clientY;
@@ -473,10 +496,12 @@ function Sheet({
           dragStart.current = null;
           if (Math.abs(moved) < 20) return;
           dragged.current = true;
-          onExpand(moved < 0);
+          const step = sheetOrder.indexOf(state) + (moved < 0 ? 1 : -1);
+          onChange(sheetOrder[Math.max(0, Math.min(step, sheetOrder.length - 1))]!);
         }}
         onClick={() => {
-          if (!dragged.current) onExpand(!expanded);
+          if (!dragged.current)
+            onChange(state === "full" ? "peek" : sheetOrder[sheetOrder.indexOf(state) + 1]!);
           dragged.current = false;
         }}
       >
@@ -484,7 +509,7 @@ function Sheet({
       </button>
       <div
         ref={bodyRef}
-        className={`min-h-0 flex-1 px-4 pb-6 lg:overflow-y-auto lg:pt-4 ${expanded ? "overflow-y-auto" : "overflow-hidden"}`}
+        className={`min-h-0 flex-1 px-4 pb-6 lg:overflow-y-auto lg:pt-4 ${state === "peek" ? "overflow-hidden" : "overflow-y-auto"}`}
       >
         {children}
       </div>
