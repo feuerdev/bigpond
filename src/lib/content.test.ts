@@ -1,6 +1,8 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import type { Photo } from "../../pipeline/inat.ts";
+import { creditParts } from "./credit.ts";
 import danger from "../../content/danger.json" with { type: "json" };
 import photos from "../../content/photos.json" with { type: "json" };
 import { languages } from "./i18n.ts";
@@ -31,6 +33,21 @@ describe("content/danger.json", () => {
         expect(entry.short[lang].trim()).not.toBe("");
         expect(entry.short[lang].length).toBeLessThanOrEqual(36);
       }
+    },
+  );
+});
+
+describe("data/observation-photos.json", () => {
+  const file = join(root, "data", "observation-photos.json");
+  const found = JSON.parse(readFileSync(file, "utf8")) as Record<string, Photo | null>;
+  it.each(Object.entries(found).filter(([, photo]) => photo))(
+    "%s allows commercial use and names its source",
+    (_, photo) => {
+      expect(["cc0", "cc-by", "cc-by-sa"]).toContain(photo!.license);
+      expect(photo!.attribution.trim()).not.toBe("");
+      expect(creditParts(photo!).name).not.toMatch(/no rights reserved/i);
+      expect(photo!.source).toMatch(/^https:\/\/www\.inaturalist\.org\/photos\/\d+$/);
+      expect(photo!.url).toMatch(/^https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\//);
     },
   );
 });

@@ -18,6 +18,13 @@ import { monthlyEffort } from "./seasons.ts";
 import { slugify } from "./slug.ts";
 
 const spotFiles = import.meta.glob<Spot>("../../spots/*.json", { eager: true, import: "default" });
+const observationPhotos: Record<string, Photo | null> =
+  Object.values(
+    import.meta.glob<Record<string, Photo | null>>("../../data/observation-photos.json", {
+      eager: true,
+      import: "default",
+    }),
+  )[0] ?? {};
 const snapshotFiles = import.meta.glob<Snapshot>("../../data/snapshots/*.json", {
   eager: true,
   import: "default",
@@ -184,7 +191,9 @@ export function familySlugs(snapshot: Snapshot, lang: Lang): Map<number, string>
 }
 
 export function speciesPhoto(species: SpeciesEntry): Photo | undefined {
-  return chosenPhotos[species.aphiaId] ?? species.photo;
+  return (
+    chosenPhotos[species.aphiaId] ?? species.photo ?? observationPhotos[species.inatId] ?? undefined
+  );
 }
 
 export function familyPhoto(family: FamilyEntry): Photo | undefined {

@@ -10,6 +10,7 @@ Shows beachgoers which sea animals live at a coast and which ones to watch out f
 - `data/snapshots/`: one generated JSON file per spot. Never edit these by hand.
 - `data/species.json`: the generated list of sea animals: every iNaturalist species checked against WoRMS, with the WoRMS tree of the marine ones and iNaturalist's English and German family names. The place refresh and the live map both use it to decide what counts as a sea animal. The site serves a slim version at `/species.json`. Never edit it by hand.
 - `content/intros/<spot>.<lang>.md`: the one-sentence intro under each spot title.
+- `data/observation-photos.json`: openly licensed photos picked from iNaturalist sightings for species whose default photo isn't open, keyed by iNaturalist id (`null` when none was found). `pnpm photos` fills in species that aren't in it yet; it isn't part of the refresh. Hand-picked and snapshot photos come first.
 - `content/photos.json`: hand-picked photos for dangerous species, keyed by WoRMS id, in the snapshot photo format. Only CC0, CC BY, CC BY-SA or public domain.
 - `content/excluded.json`: reviewed wrong records, each with the spot, the WoRMS id, a reason and a link. The site removes them from that spot's data.
 - `content/families.json`: common names for WoRMS families, in English and German, that replace iNaturalist's names where those are missing or awkward.

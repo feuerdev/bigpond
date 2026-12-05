@@ -12,6 +12,7 @@
     "preview": "astro preview --host 127.0.0.1",
     "refresh": "node pipeline/refresh.ts",
     "species": "node pipeline/species-refresh.ts",
+    "photos": "node pipeline/photos-refresh.ts",
     "areas": "node pipeline/areas.ts",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
