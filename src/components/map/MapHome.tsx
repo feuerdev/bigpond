@@ -25,6 +25,7 @@ import {
 import type { Classified } from "../../lib/speciesIndex.ts";
 import { mapStyleUrl, playfulStyle } from "../../lib/mapStyle.ts";
 import { photoUrl } from "../../lib/photos.ts";
+import { snapTarget, type SheetState } from "../../lib/sheet.ts";
 import {
   FamilyView,
   classify,
@@ -53,11 +54,10 @@ type View =
 
 const searchLimitMs = 8000;
 const doubleTapMs = 300;
-const pullToSnap = 50;
+const flickMs = 250;
 
-type SheetState = "peek" | "half" | "full";
 const sheetOrder: SheetState[] = ["peek", "half", "full"];
-const sheetHeight: Record<SheetState, string> = { peek: "h-60", half: "h-[55%]", full: "h-[85%]" };
+const sheetHeight: Record<SheetState, string> = { peek: "h-50", half: "h-[55%]", full: "h-[85%]" };
 
 export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props) {
   const t = ui[lang];
@@ -334,7 +334,10 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
     content = (
       <LiveResults
         yellowOpen={yellowOpen}
-        onYellowToggle={setYellowOpen}
+        onYellowToggle={(open) => {
+          setYellowOpen(open);
+          if (open && sheet === "half") setSheet("full");
+        }}
         place={view.place}
         species={view.species}
         flagged={flagged}
@@ -469,15 +472,15 @@ function Sheet({
     const wide = () => window.matchMedia("(min-width: 64rem)").matches;
     const heightOf = (target: SheetState) => {
       const room = element.parentElement?.clientHeight ?? window.innerHeight;
-      return target === "peek" ? 240 : room * (target === "half" ? 0.55 : 0.85);
+      return target === "peek" ? 200 : room * (target === "half" ? 0.55 : 0.85);
     };
-    let start: { y: number; height: number } | undefined;
+    let start: { y: number; height: number; time: number } | undefined;
     let mode: "drag" | "scroll" | undefined;
 
     const onStart = (event: TouchEvent) => {
       if (wide() || event.touches.length !== 1) return;
       const y = event.touches[0]!.clientY;
-      start = { y, height: element.getBoundingClientRect().height };
+      start = { y, height: element.getBoundingClientRect().height, time: event.timeStamp };
       mode = undefined;
     };
     const onMove = (event: TouchEvent) => {
@@ -493,30 +496,23 @@ function Sheet({
       }
       if (mode !== "drag") return;
       event.preventDefault();
-      const height = Math.min(
-        heightOf("full"),
-        Math.max(heightOf("peek") * 0.8, start.height - moved),
-      );
+      const wanted = start.height - moved;
+      const height = Math.min(heightOf("full"), Math.max(heightOf("peek") * 0.8, wanted));
       element.style.height = `${height}px`;
+      body.style.overflowY = wanted > heightOf("full") ? "auto" : "";
+      body.scrollTop = Math.max(0, wanted - heightOf("full"));
     };
-    const onEnd = () => {
+    const onEnd = (event: TouchEvent) => {
       if (mode === "drag" && start) {
         const origin = start.height;
         const height = element.getBoundingClientRect().height;
+        const quick = event.timeStamp - start.time < flickMs;
         element.style.height = "";
         element.style.transition = "";
-        const pulled = height - origin;
+        body.style.overflowY = "";
         const snaps = sheetOrder.map((target) => ({ target, height: heightOf(target) }));
-        const ahead = snaps.filter((snap) =>
-          pulled > 0 ? snap.height > origin + 1 : snap.height < origin - 1,
-        );
-        const target =
-          Math.abs(pulled) > pullToSnap && ahead.length > 0
-            ? ahead.reduce((best, snap) =>
-                Math.abs(snap.height - height) < Math.abs(best.height - height) ? snap : best,
-              )
-            : { target: current.current };
-        change.current(target.target);
+        const target = snapTarget(snaps, current.current, origin, height, quick);
+        change.current(target);
       }
       start = undefined;
       mode = undefined;
@@ -547,7 +543,7 @@ function Sheet({
         type="button"
         aria-expanded={state === "full"}
         aria-label={state === "full" ? t.showLess : t.showMore}
-        className="mx-auto flex w-full justify-center py-2.5 lg:hidden"
+        className="mx-auto flex h-11 w-full shrink-0 items-center justify-center lg:hidden"
         onClick={() =>
           onChange(state === "full" ? "peek" : sheetOrder[sheetOrder.indexOf(state) + 1]!)
         }
@@ -560,6 +556,9 @@ function Sheet({
       >
         {children}
       </div>
+      {state !== "full" && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 rounded-b-none bg-gradient-to-t from-cream to-transparent lg:hidden" />
+      )}
     </section>
   );
 }
