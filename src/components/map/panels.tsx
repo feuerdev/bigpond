@@ -99,6 +99,8 @@ export function LiveResults({
   familyName,
   familyPhoto,
   onFamily,
+  yellowOpen,
+  onYellowToggle,
 }: {
   place?: string;
   species: LiveSpecies[];
@@ -110,6 +112,8 @@ export function LiveResults({
   familyName: (family: string) => string;
   familyPhoto: (family: LiveFamily) => Photo | undefined;
   onFamily: (family: LiveFamily) => void;
+  yellowOpen: boolean;
+  onYellowToggle: (open: boolean) => void;
 }) {
   const t = ui[lang];
   const title = place && (
@@ -220,7 +224,13 @@ export function LiveResults({
     <div>
       {title}
       <Section tier="red" rows={sections.red.map(row)} lang={lang} />
-      <Section tier="yellow" rows={sections.yellow.map(row)} lang={lang} />
+      <Section
+        tier="yellow"
+        rows={sections.yellow.map(row)}
+        lang={lang}
+        open={yellowOpen}
+        onToggle={onYellowToggle}
+      />
       <Section tier="green" rows={sections.green.map(row)} lang={lang} shown={shownFamilies} />
       <p className="mt-4 text-sm text-muted">
         {t.shortSafety} <a href={pages.disclaimer[lang]}>{t.readDisclaimer}</a>
@@ -235,11 +245,15 @@ function Section({
   rows,
   lang,
   shown = rows.length,
+  open,
+  onToggle,
 }: {
   tier: Tier | "green";
   rows: ReactNode[];
   lang: Lang;
   shown?: number;
+  open?: boolean;
+  onToggle?: (open: boolean) => void;
 }) {
   const t = ui[lang];
   const [all, setAll] = useState(false);
@@ -250,9 +264,15 @@ function Section({
   );
   if (tier === "yellow") {
     return (
-      <details className={`group mt-3 rounded-3xl p-3 ${background}`}>
+      <details
+        className={`group mt-3 rounded-3xl p-3 ${background}`}
+        open={open}
+        onToggle={(event) => onToggle?.(event.currentTarget.open)}
+      >
         <summary className="flex cursor-pointer list-none items-center gap-2">
-          <TierBadge tier="yellow" lang={lang} label={t.tierHeading.yellow} />
+          <h3 className="font-sans text-base">
+            <TierBadge tier="yellow" lang={lang} label={t.tierHeading.yellow} />
+          </h3>
           {count}
           <svg
             viewBox="0 0 20 20"

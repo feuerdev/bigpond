@@ -127,7 +127,7 @@ export const ui = {
     tier: { green: "Harmlos", yellow: "Nicht anfassen", red: "Gefährlich" },
     tierHeading: {
       red: "Gefährlich, frag Fachleute vor Ort",
-      yellow: "Ungefährlich, aber nicht anfassen oder füttern",
+      yellow: "Ungefährlich, aber nicht anfassen",
       green: "Harmlos und friedlich",
     },
     riskySpecies: (count: number) => `${count} Arten`,

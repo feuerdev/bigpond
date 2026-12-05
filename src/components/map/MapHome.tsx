@@ -76,6 +76,7 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
   const [notice, setNotice] = useState("");
   const [classes, setClasses] = useState<Map<number, Classified>>();
   const [slow, setSlow] = useState(false);
+  const [yellowOpen, setYellowOpen] = useState(false);
   const lastPick = useRef<() => void>(() => {});
 
   const flagged = useMemo(
@@ -153,6 +154,7 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
       const species = await fetchNearby(lat, lng, lang, AbortSignal.timeout(searchLimitMs));
       if (id === latest.current) {
         setView({ kind: "live", place, species });
+        setYellowOpen(false);
         setSheet("half");
       }
     } catch {
@@ -325,6 +327,8 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
   } else {
     content = (
       <LiveResults
+        yellowOpen={yellowOpen}
+        onYellowToggle={setYellowOpen}
         place={view.place}
         species={view.species}
         flagged={flagged}
