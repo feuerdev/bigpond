@@ -15,7 +15,14 @@ import type { Photo } from "../../../pipeline/inat.ts";
 import { contains } from "../../../pipeline/geo.ts";
 import { ui, type Lang } from "../../lib/i18n.ts";
 import { circle, type LiveFamily, type LiveSpecies } from "../../lib/live.ts";
-import { fetchNearby, radiusKm, searchPlaces, type Place } from "../../lib/liveApi.ts";
+import {
+  fetchNearby,
+  loadSpeciesIndex,
+  radiusKm,
+  searchPlaces,
+  type Place,
+} from "../../lib/liveApi.ts";
+import type { Classified } from "../../lib/speciesIndex.ts";
 import { mapStyleUrl, playfulStyle } from "../../lib/mapStyle.ts";
 import { photoUrl } from "../../lib/photos.ts";
 import {
@@ -24,7 +31,6 @@ import {
   Intro,
   LiveResults,
   SpotSummary,
-  type FamilyNames,
   type LiveDanger,
   type MapPin,
 } from "./panels.tsx";
@@ -36,7 +42,6 @@ type Props = {
   lang: Lang;
   pins: MapPin[];
   dangerList: LiveDanger[];
-  familyNames: FamilyNames;
   familyPhotos: Record<string, Photo>;
 };
 
@@ -47,7 +52,9 @@ type View =
   | { kind: "error" }
   | { kind: "live"; place?: string; species: LiveSpecies[]; family?: LiveFamily };
 
-export default function MapHome({ lang, pins, dangerList, familyNames, familyPhotos }: Props) {
+const searchLimitMs = 8000;
+
+export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props) {
   const t = ui[lang];
   const container = useRef<HTMLDivElement>(null);
   const sheetBody = useRef<HTMLDivElement>(null);
@@ -64,13 +71,34 @@ export default function MapHome({ lang, pins, dangerList, familyNames, familyPho
   });
   const places = suggestions.query === query && query !== chosen ? suggestions.places : [];
   const [notice, setNotice] = useState("");
+  const [classes, setClasses] = useState<Map<number, Classified>>();
+  const [slow, setSlow] = useState(false);
+  const lastPick = useRef<() => void>(() => {});
 
   const flagged = useMemo(
-    () => (view.kind === "live" ? flagSpecies(view.species, dangerList, lang) : []),
-    [view, dangerList, lang],
+    () =>
+      view.kind === "live" && classes
+        ? flagSpecies(
+            view.species.filter((s) => classes.has(s.inatId)),
+            dangerList,
+            lang,
+          )
+        : [],
+    [view, classes, dangerList, lang],
   );
-  const familyName = (family: string) =>
-    (lang === "en" ? familyNames[family]?.en : familyNames[family]?.[lang]) ?? family;
+  const familyNames = useMemo(
+    () => new Map([...(classes?.values() ?? [])].map((c) => [c.name, c[lang]])),
+    [classes, lang],
+  );
+  const familyName = (family: string) => {
+    const name = familyNames.get(family);
+    return name ? name.charAt(0).toUpperCase() + name.slice(1) : family;
+  };
+
+  function loadClasses() {
+    setSlow(false);
+    loadSpeciesIndex(searchLimitMs).then(setClasses, () => setSlow(true));
+  }
   const familyPhoto = (family: LiveFamily) =>
     family.species.find((s) => s.photo)?.photo ?? familyPhotos[family.name];
 
@@ -134,9 +162,11 @@ export default function MapHome({ lang, pins, dangerList, familyNames, familyPho
     showPick(lng, lat);
     setExpanded(false);
     setView({ kind: "loading", place });
+    lastPick.current = () => void pick(lng, lat, place);
     const id = ++latest.current;
+    if (!classes) loadClasses();
     try {
-      const species = await fetchNearby(lat, lng, lang);
+      const species = await fetchNearby(lat, lng, lang, AbortSignal.timeout(searchLimitMs));
       if (id === latest.current) setView({ kind: "live", place, species });
     } catch {
       if (id === latest.current) setView({ kind: "error" });
@@ -146,6 +176,8 @@ export default function MapHome({ lang, pins, dangerList, familyNames, familyPho
   pickRef.current = pick;
   const openPinRef = useRef(openPin);
   openPinRef.current = openPin;
+
+  useEffect(loadClasses, []);
 
   useEffect(() => {
     if (!container.current) return;
@@ -274,7 +306,18 @@ export default function MapHome({ lang, pins, dangerList, familyNames, familyPho
   else if (view.kind === "loading")
     content = <FishLoader label={t.searching(view.place ?? t.thisSpot)} />;
   else if (view.kind === "error")
-    content = <p className="py-4 font-bold text-coral-ink">{t.mapError}</p>;
+    content = (
+      <p role="alert" className="flex flex-wrap items-center gap-2 py-4 font-bold text-coral-ink">
+        {t.mapError}
+        <button
+          type="button"
+          onClick={() => lastPick.current()}
+          className="text-sea-deep underline"
+        >
+          {t.retry}
+        </button>
+      </p>
+    );
   else if (view.family) {
     content = (
       <FamilyView
@@ -292,6 +335,9 @@ export default function MapHome({ lang, pins, dangerList, familyNames, familyPho
         species={view.species}
         flagged={flagged}
         lang={lang}
+        classes={classes}
+        slow={slow}
+        onRetry={loadClasses}
         familyName={familyName}
         familyPhoto={familyPhoto}
         onFamily={(family) => {
