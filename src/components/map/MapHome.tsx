@@ -57,7 +57,11 @@ const doubleTapMs = 300;
 const flickMs = 250;
 
 const sheetOrder: SheetState[] = ["peek", "half", "full"];
-const sheetHeight: Record<SheetState, string> = { peek: "h-50", half: "h-[55%]", full: "h-[85%]" };
+const sheetHeight: Record<SheetState, string> = {
+  peek: "h-50 max-h-[40%]",
+  half: "h-[55%]",
+  full: "h-[85%]",
+};
 
 export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props) {
   const t = ui[lang];
@@ -472,7 +476,9 @@ function Sheet({
     const wide = () => window.matchMedia("(min-width: 64rem)").matches;
     const heightOf = (target: SheetState) => {
       const room = element.parentElement?.clientHeight ?? window.innerHeight;
-      return target === "peek" ? 200 : room * (target === "half" ? 0.55 : 0.85);
+      return target === "peek"
+        ? Math.min(200, room * 0.4)
+        : room * (target === "half" ? 0.55 : 0.85);
     };
     let start: { y: number; height: number; time: number } | undefined;
     let mode: "drag" | "scroll" | undefined;
@@ -492,7 +498,10 @@ function Sheet({
         const inBody = body.contains(event.target as Node);
         const canScroll = current.current === "full" && inBody;
         mode = canScroll && !(body.scrollTop <= 0 && moved > 0) ? "scroll" : "drag";
-        if (mode === "drag") element.style.transition = "none";
+        if (mode === "drag") {
+          element.style.transition = "none";
+          element.style.maxHeight = "none";
+        }
       }
       if (mode !== "drag") return;
       event.preventDefault();
@@ -508,6 +517,7 @@ function Sheet({
         const height = element.getBoundingClientRect().height;
         const quick = event.timeStamp - start.time < flickMs;
         element.style.height = "";
+        element.style.maxHeight = "";
         element.style.transition = "";
         body.style.overflowY = "";
         const snaps = sheetOrder.map((target) => ({ target, height: heightOf(target) }));
