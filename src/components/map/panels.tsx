@@ -3,7 +3,7 @@ import type { DangerEntry, Tier } from "../../../pipeline/danger.ts";
 import type { Area } from "../../../pipeline/geo.ts";
 import type { Photo } from "../../../pipeline/inat.ts";
 import { shortCredit } from "../../lib/credit.ts";
-import { formatNumber, pages, ui, type Lang } from "../../lib/i18n.ts";
+import { formatNumber, imprintUrl, pages, ui, type Lang } from "../../lib/i18n.ts";
 import {
   dangerByAncestors,
   groupByFamily,
@@ -36,7 +36,7 @@ export function Intro({ lang, pins }: { lang: Lang; pins: MapPin[] }) {
     <div>
       <p className={heading}>{t.homeHeading}</p>
       <p className="mt-1 text-muted">{t.mapHint}</p>
-      <h2 className="mt-6 font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
+      <h2 className="mt-12 font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
         {t.spots}
       </h2>
       {[...byCountry].map(([country, list]) => (
@@ -61,6 +61,21 @@ export function Intro({ lang, pins }: { lang: Lang; pins: MapPin[] }) {
           </ul>
         </div>
       ))}
+      <nav className="mt-8 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
+        <a href={pages.about[lang]} className="text-muted">
+          {t.about}
+        </a>
+        <a href={pages.disclaimer[lang]} className="text-muted">
+          {t.disclaimer}
+        </a>
+        <a href={pages.privacy[lang]} className="text-muted">
+          {t.privacy}
+        </a>
+        <a href={imprintUrl} className="text-muted">
+          {t.imprint}
+        </a>
+      </nav>
+      <p className="mt-2 text-center text-sm text-muted">{t.dataCredit}</p>
     </div>
   );
 }
