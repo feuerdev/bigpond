@@ -181,6 +181,11 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
         attributionControl: false,
       });
       instance.addControl(new AttributionControl({ compact: true }), "top-right");
+      instance.once("load", () =>
+        container.current
+          ?.querySelector(".maplibregl-ctrl-attrib")
+          ?.classList.remove("maplibregl-compact-show"),
+      );
       instance.addControl(new NavigationControl({ showCompass: false }), "bottom-right");
       instance.on("load", () => {
         instance!.addSource("pick", {
