@@ -162,7 +162,10 @@ export async function nameMissingFamilies(getJson: GetJson, list: SpeciesList): 
               ?.preferred_common_name,
         )
         .find(Boolean);
-    list.familyNames[familyId] = { en: common(en), de: common(de) };
+    list.familyNames[familyId] = {
+      en: common(en),
+      de: common(de) ?? list.familyNames[familyId]?.de,
+    };
     if (list.familyNames[familyId].en) named++;
   }
   return named;
