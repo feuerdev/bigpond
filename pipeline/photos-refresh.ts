@@ -10,6 +10,7 @@ const openLicenses = ["cc0", "cc-by", "cc-by-sa"];
 
 type ObservationPage = {
   results: {
+    user: { login: string; name?: string | null };
     photos: { id: number; url: string; attribution: string; license_code: string | null }[];
   }[];
 };
@@ -56,13 +57,18 @@ for (const [index, inatId] of todo.entries()) {
   const page = (await getJson(
     `https://api.inaturalist.org/v1/observations?${params}`,
   )) as ObservationPage;
-  const photo = page.results
-    .flatMap((o) => o.photos)
-    .find((p) => openLicenses.includes(p.license_code ?? ""));
+  const pick = page.results
+    .flatMap((o) => o.photos.map((photo) => ({ photo, user: o.user })))
+    .find(({ photo }) => openLicenses.includes(photo.license_code ?? ""));
+  const photo = pick?.photo;
+  const uploader = pick && (pick.user.name || pick.user.login);
   found[inatId] = photo
     ? {
         url: photo.url.replace("/square.", "/medium."),
-        attribution: photo.attribution,
+        attribution:
+          photo.license_code === "cc0"
+            ? `${photo.attribution}, uploaded by ${uploader}`
+            : photo.attribution,
         license: photo.license_code as License,
         source: `https://www.inaturalist.org/photos/${photo.id}`,
       }
