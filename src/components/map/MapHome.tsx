@@ -53,6 +53,7 @@ type View =
 
 const searchLimitMs = 8000;
 const doubleTapMs = 300;
+const pullToSnap = 50;
 
 type SheetState = "peek" | "half" | "full";
 const sheetOrder: SheetState[] = ["peek", "half", "full"];
@@ -455,41 +456,107 @@ function Sheet({
   children: ReactNode;
 }) {
   const t = ui[lang];
-  const dragStart = useRef<number | null>(null);
-  const dragged = useRef(false);
+  const sheet = useRef<HTMLElement>(null);
+  const current = useRef(state);
+  current.current = state;
+  const change = useRef(onChange);
+  change.current = onChange;
+
+  useEffect(() => {
+    const element = sheet.current;
+    const body = bodyRef.current;
+    if (!element || !body) return;
+    const wide = () => window.matchMedia("(min-width: 64rem)").matches;
+    const heightOf = (target: SheetState) => {
+      const room = element.parentElement?.clientHeight ?? window.innerHeight;
+      return target === "peek" ? 240 : room * (target === "half" ? 0.55 : 0.85);
+    };
+    let start: { y: number; height: number } | undefined;
+    let mode: "drag" | "scroll" | undefined;
+
+    const onStart = (event: TouchEvent) => {
+      if (wide() || event.touches.length !== 1) return;
+      const y = event.touches[0]!.clientY;
+      start = { y, height: element.getBoundingClientRect().height };
+      mode = undefined;
+    };
+    const onMove = (event: TouchEvent) => {
+      if (!start) return;
+      const y = event.touches[0]!.clientY;
+      const moved = y - start.y;
+      if (!mode) {
+        if (Math.abs(moved) < 6) return;
+        const inBody = body.contains(event.target as Node);
+        const canScroll = current.current === "full" && inBody;
+        mode = canScroll && !(body.scrollTop <= 0 && moved > 0) ? "scroll" : "drag";
+        if (mode === "drag") element.style.transition = "none";
+      }
+      if (mode !== "drag") return;
+      event.preventDefault();
+      const height = Math.min(
+        heightOf("full"),
+        Math.max(heightOf("peek") * 0.8, start.height - moved),
+      );
+      element.style.height = `${height}px`;
+    };
+    const onEnd = () => {
+      if (mode === "drag" && start) {
+        const origin = start.height;
+        const height = element.getBoundingClientRect().height;
+        element.style.height = "";
+        element.style.transition = "";
+        const pulled = height - origin;
+        const snaps = sheetOrder.map((target) => ({ target, height: heightOf(target) }));
+        const ahead = snaps.filter((snap) =>
+          pulled > 0 ? snap.height > origin + 1 : snap.height < origin - 1,
+        );
+        const target =
+          Math.abs(pulled) > pullToSnap && ahead.length > 0
+            ? ahead.reduce((best, snap) =>
+                Math.abs(snap.height - height) < Math.abs(best.height - height) ? snap : best,
+              )
+            : { target: current.current };
+        change.current(target.target);
+      }
+      start = undefined;
+      mode = undefined;
+    };
+
+    element.addEventListener("touchstart", onStart, { passive: true });
+    element.addEventListener("touchmove", onMove, { passive: false });
+    element.addEventListener("touchend", onEnd);
+    element.addEventListener("touchcancel", onEnd);
+    return () => {
+      element.removeEventListener("touchstart", onStart);
+      element.removeEventListener("touchmove", onMove);
+      element.removeEventListener("touchend", onEnd);
+      element.removeEventListener("touchcancel", onEnd);
+    };
+  }, [bodyRef]);
+
+  useEffect(() => {
+    if (state !== "full") bodyRef.current?.scrollTo({ top: 0 });
+  }, [state, bodyRef]);
+
   return (
     <section
+      ref={sheet}
       className={`absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[1.75rem] bg-cream shadow-[0_-4px_20px_rgba(29,43,79,0.18)] transition-[height] duration-300 motion-reduce:transition-none ${sheetHeight[state]} lg:top-20 lg:right-auto lg:left-4 lg:h-auto lg:w-[24rem] lg:rounded-[1.75rem] ${hug ? "lg:bottom-auto lg:max-h-[calc(100%-6rem)]" : "lg:bottom-4"}`}
     >
       <button
         type="button"
         aria-expanded={state === "full"}
         aria-label={state === "full" ? t.showLess : t.showMore}
-        className="mx-auto flex w-full touch-none justify-center py-2.5 lg:hidden"
-        onPointerDown={(event) => {
-          dragStart.current = event.clientY;
-          dragged.current = false;
-        }}
-        onPointerUp={(event) => {
-          if (dragStart.current === null) return;
-          const moved = event.clientY - dragStart.current;
-          dragStart.current = null;
-          if (Math.abs(moved) < 20) return;
-          dragged.current = true;
-          const step = sheetOrder.indexOf(state) + (moved < 0 ? 1 : -1);
-          onChange(sheetOrder[Math.max(0, Math.min(step, sheetOrder.length - 1))]!);
-        }}
-        onClick={() => {
-          if (!dragged.current)
-            onChange(state === "full" ? "peek" : sheetOrder[sheetOrder.indexOf(state) + 1]!);
-          dragged.current = false;
-        }}
+        className="mx-auto flex w-full justify-center py-2.5 lg:hidden"
+        onClick={() =>
+          onChange(state === "full" ? "peek" : sheetOrder[sheetOrder.indexOf(state) + 1]!)
+        }
       >
         <span className="block h-1.5 w-11 rounded-full bg-navy/25" />
       </button>
       <div
         ref={bodyRef}
-        className={`min-h-0 flex-1 px-4 pb-6 lg:overflow-y-auto lg:pt-4 ${state === "peek" ? "overflow-hidden" : "overflow-y-auto"}`}
+        className={`min-h-0 flex-1 overscroll-contain px-4 pb-6 lg:overflow-y-auto lg:pt-4 ${state === "full" ? "overflow-y-auto" : "overflow-hidden"}`}
       >
         {children}
       </div>

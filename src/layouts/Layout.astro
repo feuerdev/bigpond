@@ -9,9 +9,10 @@ type Props = {
   title: string;
   description: string;
   paths: Localized;
+  fullScreen?: boolean;
 };
 
-const { lang, title, description, paths } = Astro.props;
+const { lang, title, description, paths, fullScreen = false } = Astro.props;
 const other: Lang = lang === "en" ? "de" : "en";
 const t = ui[lang];
 const url = (path: string) => new URL(path, Astro.site).href;
@@ -40,7 +41,7 @@ const navLink =
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={[fullScreen && "h-dvh overflow-hidden"]}>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:rounded-full focus:bg-white focus:px-4 focus:py-2"
@@ -69,7 +70,7 @@ const navLink =
     <main id="main">
       <slot />
     </main>
-    <footer class="text-sm text-muted">
+    <footer class:list={["text-sm text-muted", fullScreen && "hidden"]}>
       <div class="mx-auto flex max-w-5xl flex-col items-center gap-3 px-4 py-10 text-center">
         <Fish class="h-5 w-8" />
         <nav class="flex flex-wrap justify-center gap-x-4 gap-y-2">
