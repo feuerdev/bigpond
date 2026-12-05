@@ -36,7 +36,7 @@ export function Intro({ lang, pins }: { lang: Lang; pins: MapPin[] }) {
     <div>
       <p className={heading}>{t.homeHeading}</p>
       <p className="mt-1 text-muted">{t.mapHint}</p>
-      <h2 className="mt-6 font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
+      <h2 className="mt-12 font-sans text-sm font-extrabold tracking-wide text-sea-deep uppercase">
         {t.spots}
       </h2>
       {[...byCountry].map(([country, list]) => (

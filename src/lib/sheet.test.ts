@@ -19,9 +19,9 @@ describe("snapTarget", () => {
     expect(snapTarget(snaps, "full", 670, 570, false)).toBe("half");
   });
 
-  it("follows a quick flick of 20px", () => {
+  it("opens on a quick 20px flick but never closes on one", () => {
     expect(snapTarget(snaps, "half", 433, 458, true)).toBe("full");
-    expect(snapTarget(snaps, "half", 433, 408, true)).toBe("peek");
+    expect(snapTarget(snaps, "half", 433, 408, true)).toBe("half");
   });
 
   it("opens past the next height but closes one step at a time", () => {

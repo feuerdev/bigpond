@@ -542,7 +542,7 @@ function Sheet({
       <button
         type="button"
         aria-expanded={state === "full"}
-        aria-label={state === "full" ? t.showLess : t.showMore}
+        aria-label={t.sheetHandle[state]}
         className="mx-auto flex h-11 w-full shrink-0 items-center justify-center lg:hidden"
         onClick={() =>
           onChange(state === "full" ? "peek" : sheetOrder[sheetOrder.indexOf(state) + 1]!)

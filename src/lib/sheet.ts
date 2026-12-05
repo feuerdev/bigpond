@@ -14,7 +14,7 @@ export function snapTarget(
 ): SheetState {
   const pulled = height - origin;
   const up = pulled > 0;
-  const needed = quick ? flickPull : up ? pullToOpen : pullToClose;
+  const needed = !up ? pullToClose : quick ? flickPull : pullToOpen;
   const ahead = snaps.filter((snap) => (up ? snap.height > origin + 1 : snap.height < origin - 1));
   if (Math.abs(pulled) < needed || ahead.length === 0) return current;
   if (!up) return ahead.at(-1)!.target;
