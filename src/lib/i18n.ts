@@ -126,11 +126,11 @@ export const ui = {
     switchLanguage: "Read in English",
     spotTitle: (inName: string) => `Meerestiere ${inName}`,
     spotDescription: (inName: string, species: number) =>
-      `${species} Arten von Meerestieren wurden ${inName} gesehen. Welche harmlos sind, welche man nicht anfassen sollte und welche gefährlich sind.`,
-    tier: { green: "Harmlos", yellow: "Nicht anfassen", red: "Gefährlich" },
+      `${species} Arten von Meerestieren wurden ${inName} gesehen. Welche harmlos sind, von welchen man Abstand halten sollte und welche gefährlich sind.`,
+    tier: { green: "Harmlos", yellow: "Abstand halten", red: "Gefährlich" },
     tierHeading: {
       red: "Gefährlich, frag Fachleute vor Ort",
-      yellow: "Ungefährlich, aber nicht anfassen",
+      yellow: "Ungefährlich, aber Abstand halten",
       green: "Harmlos und friedlich",
     },
     riskySpecies: (count: number) => `${count} Arten`,
