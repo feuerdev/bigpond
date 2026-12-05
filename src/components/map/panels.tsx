@@ -154,7 +154,11 @@ export function LiveResults({
       : risky.length > 0
         ? "yellow"
         : undefined;
-    return { tier, risky: risky.filter((f) => f.tier === tier) };
+    return {
+      tier,
+      risky: risky.filter((f) => f.tier === tier),
+      alsoYellow: tier === "red" ? risky.filter((f) => f.tier === "yellow") : [],
+    };
   };
   const rows = families.map((family) => ({ family, ...riskyIn(family) }));
   const sections = {
@@ -171,10 +175,11 @@ export function LiveResults({
     })
     .filter((credit, i, all) => all.findIndex((c) => c.photo.url === credit.photo.url) === i);
   const row = (entry: (typeof rows)[number]) => {
-    const lead = entry.risky[0];
-    const riskLine =
-      lead &&
-      `${entry.risky.length === 1 ? speciesName(lead.species) : t.riskySpecies(entry.risky.length)}: ${lead.short}`;
+    const lineFor = (animals: Flagged[]) =>
+      animals[0] &&
+      `${animals.length === 1 ? speciesName(animals[0].species) : t.riskySpecies(animals.length)}: ${animals[0].short}`;
+    const riskLine = lineFor(entry.risky);
+    const yellowLine = lineFor(entry.alsoYellow);
     return (
       <li key={entry.family.name}>
         <button
@@ -192,6 +197,11 @@ export function LiveResults({
                 className={`block text-sm leading-snug font-bold ${entry.tier === "red" ? "text-coral-ink" : "text-sun-ink"}`}
               >
                 {riskLine}
+              </span>
+            )}
+            {yellowLine && (
+              <span className="block text-sm leading-snug font-bold text-sun-ink">
+                {yellowLine}
               </span>
             )}
             {!riskLine && (

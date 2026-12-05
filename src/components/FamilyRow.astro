@@ -12,19 +12,24 @@ type Props = {
   spot: Spot;
   family?: FamilyEntry;
   risky: FlaggedAnimal[];
+  alsoYellow?: FlaggedAnimal[];
   photo?: Photo;
   kind: Kind;
   lang: Lang;
 };
-const { spot, family, risky, photo, kind, lang } = Astro.props;
+const { spot, family, risky, alsoYellow = [], photo, kind, lang } = Astro.props;
 const t = ui[lang];
-const lead = risky[0];
-const leadName = lead && commonName(lead.common, lang, lead.name);
-const title = family ? familyName(family, lang) : leadName!;
-const riskLine =
-  lead &&
-  `${risky.length === 1 ? (family ? `${leadName}: ` : "") : `${t.riskySpecies(risky.length)}: `}${lead.entry.short[lang]}`;
-const tone = lead?.tier === "red" ? "text-coral-ink" : "text-sun-ink";
+const nameOf = (animal: FlaggedAnimal) => commonName(animal.common, lang, animal.name);
+const title = family ? familyName(family, lang) : nameOf(risky[0]!);
+function lineFor(animals: FlaggedAnimal[]): string | undefined {
+  const lead = animals[0];
+  if (!lead) return undefined;
+  const who = animals.length === 1 ? (family ? `${nameOf(lead)}: ` : "") : `${t.riskySpecies(animals.length)}: `;
+  return `${who}${lead.entry.short[lang]}`;
+}
+const riskLine = lineFor(risky);
+const yellowLine = lineFor(alsoYellow);
+const tone = risky[0]?.tier === "red" ? "text-coral-ink" : "text-sun-ink";
 ---
 
 <li class="relative flex items-center gap-3 rounded-3xl bg-white p-2 pr-3 shadow-[0_2px_0_rgba(29,43,79,0.08)]">
@@ -43,6 +48,7 @@ const tone = lead?.tier === "red" ? "text-coral-ink" : "text-sun-ink";
       )
     }
     {riskLine && <p class:list={["text-sm leading-snug font-bold", tone]}>{riskLine}</p>}
+    {yellowLine && <p class="text-sm leading-snug font-bold text-sun-ink">{yellowLine}</p>}
     {!family && <p class="text-sm text-muted">{t.recordedByScientists}</p>}
     {family && !riskLine && <p class="text-sm text-muted">{t.speciesCount(family.species.length)}</p>}
   </div>
