@@ -1,0 +1,53 @@
+---
+import type { Spot } from "../../pipeline/spots.ts";
+import { familyPhoto, type TierRow } from "../lib/data.ts";
+import { ui, type Lang } from "../lib/i18n.ts";
+import FamilyRow from "./FamilyRow.astro";
+import TierBadge from "./TierBadge.astro";
+
+type Props = {
+  spot: Spot;
+  tier: "red" | "yellow" | "green";
+  rows: TierRow[];
+  lang: Lang;
+  shown?: number;
+};
+const { spot, tier, rows, lang, shown = rows.length } = Astro.props;
+const t = ui[lang];
+const background = { red: "bg-coral-soft", yellow: "bg-sun-soft", green: "bg-leaf-soft" }[tier];
+const photoOf = (row: TierRow) => row.risky.find((a) => a.photo)?.photo ?? (row.family && familyPhoto(row.family));
+const kindOf = (row: TierRow) => row.family?.kind ?? "other";
+---
+
+{
+  rows.length > 0 && (
+    <section aria-labelledby={`${tier}-heading`} class:list={["mt-4 rounded-[1.75rem] p-3 sm:p-4", background]}>
+      <div class="flex flex-wrap items-center gap-2 px-1">
+        <TierBadge tier={tier} lang={lang} size="md" solid />
+        <span class="rounded-full bg-white px-2.5 py-0.5 text-sm font-bold">{rows.length}</span>
+      </div>
+      <h2 id={`${tier}-heading`} class="mt-2 px-1 text-xl leading-tight font-extrabold sm:text-2xl">
+        {t.tierHeading[tier]}
+      </h2>
+      <ul class="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {rows.slice(0, shown).map((row) => (
+          <FamilyRow spot={spot} family={row.family} risky={row.risky}
+            alsoYellow={row.alsoYellow} photo={photoOf(row)} kind={kindOf(row)} lang={lang} />
+        ))}
+      </ul>
+      {rows.length > shown && (
+        <details class="group mt-3">
+          <summary class="mx-auto flex w-fit max-w-full cursor-pointer list-none items-center gap-2 rounded-full bg-navy px-5 py-3 text-center font-bold text-white group-open:hidden">
+            {t.moreFamilies(rows.length - shown)}
+          </summary>
+          <ul class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {rows.slice(shown).map((row) => (
+              <FamilyRow spot={spot} family={row.family} risky={row.risky}
+            alsoYellow={row.alsoYellow} photo={photoOf(row)} kind={kindOf(row)} lang={lang} />
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  )
+}

@@ -7,7 +7,8 @@ import { photoUrl } from "../../lib/photos.ts";
 
 const tierIcons = {
   red: "M10 3L2 17h16L10 3zM10 8v4M10 14.5v.5",
-  yellow: "M10 3v8M10 14.5v.5",
+  yellow:
+    "M7 10V5a1.2 1.2 0 0 1 2.4 0v4M9.4 9V3.8a1.2 1.2 0 0 1 2.4 0V9M11.8 9V5a1.2 1.2 0 0 1 2.4 0v6.5a5.5 5.5 0 0 1-5.5 5.5h-.4a4.6 4.6 0 0 1-3.7-1.9L3.4 12a1.2 1.2 0 0 1 1.9-1.4L7 12.4",
   green: "M5 10.5l3 3 7-7",
 };
 
@@ -38,17 +39,16 @@ export function TierBadge({
   label,
   solid = false,
 }: {
-  tier: Tier;
+  tier: Tier | "green";
   lang: Lang;
   label?: string;
   solid?: boolean;
 }) {
-  const style =
-    tier === "yellow"
-      ? "bg-sun text-navy"
-      : solid
-        ? "bg-coral text-white"
-        : "bg-coral-soft text-coral-ink";
+  const style = {
+    red: solid ? "bg-coral text-white" : "bg-coral-soft text-coral-ink",
+    yellow: "bg-sun text-navy",
+    green: solid ? "bg-leaf text-white" : "bg-leaf-soft text-leaf-ink",
+  }[tier];
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.8125rem] font-bold ${style}`}

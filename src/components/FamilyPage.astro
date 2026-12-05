@@ -2,7 +2,6 @@
 import type { FamilyEntry } from "../../pipeline/snapshot.ts";
 import type { Spot } from "../../pipeline/spots.ts";
 import Layout from "../layouts/Layout.astro";
-import { abundances } from "../lib/abundance.ts";
 import {
   commonName,
   familyName,
@@ -26,7 +25,6 @@ const t = ui[lang];
 const snapshot = snapshotOf(spot);
 const name = familyName(family, lang);
 const inName = spot.inName[lang];
-const abundance = abundances(snapshot.families, (f) => f.observations).get(family)!;
 const effort = spotEffort(snapshot);
 const flagged = new Map(flaggedAnimals(snapshot).map((animal) => [animal.aphiaId, animal]));
 
@@ -60,7 +58,6 @@ const chip = "rounded-full px-3 py-1 text-sm font-bold";
         {t.familyHeading(name, inName)}
       </h1>
       <ul class="mt-3 flex flex-wrap gap-2">
-        <li class:list={[chip, "bg-white text-sea-deep"]}>{t.abundance[abundance]}</li>
         {
           family.species.length > 1 && (
             <>
