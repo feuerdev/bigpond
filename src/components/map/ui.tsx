@@ -51,7 +51,7 @@ export function TierBadge({
   }[tier];
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.8125rem] font-bold ${style}`}
+      className={`inline-flex items-center gap-1 rounded-2xl px-2.5 py-0.5 text-[0.8125rem] font-bold ${style}`}
     >
       <TierIcon tier={tier} className="size-3.5" />
       {label ?? ui[lang].tier[tier]}
