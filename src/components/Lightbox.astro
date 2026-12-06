@@ -49,13 +49,13 @@ const arrow = "grid size-12 place-items-center rounded-full bg-white/15 hover:bg
           })}
         </ul>
         <div class:list={["flex items-center justify-between p-3", slides.length === 1 && "invisible"]}>
-          <button type="button" data-step="-1" class={arrow} aria-label={t.previous}>
+          <button type="button" data-step="-1" data-attr="photo-step" class={arrow} aria-label={t.previous}>
             <svg viewBox="0 0 20 20" class="size-6" aria-hidden="true">
               <path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
             </svg>
           </button>
           <span data-counter class="font-bold tabular-nums" aria-live="polite" />
-          <button type="button" data-step="1" class={arrow} aria-label={t.next}>
+          <button type="button" data-step="1" data-attr="photo-step" class={arrow} aria-label={t.next}>
             <svg viewBox="0 0 20 20" class="size-6" aria-hidden="true">
               <path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
             </svg>

@@ -83,5 +83,8 @@ const navLink =
         <p>{t.dataCredit}</p>
       </div>
     </footer>
+    <script>
+      window.addEventListener("load", () => void import("../lib/analytics.ts").then((analytics) => analytics.startAnalytics()));
+    </script>
   </body>
 </html>

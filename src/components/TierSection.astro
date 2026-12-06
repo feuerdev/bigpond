@@ -24,7 +24,7 @@ const kindOf = (row: TierRow) => row.family?.kind ?? "other";
     <section aria-labelledby={`${tier}-heading`} class:list={["mt-4 rounded-[1.75rem] p-3 sm:p-4", background]}>
       {tier === "yellow" ? (
         <details class="group/tier">
-          <summary class="flex cursor-pointer list-none items-center gap-2 px-1">
+          <summary data-attr="yellow-tier" class="flex cursor-pointer list-none items-center gap-2 px-1">
             <h2 id="yellow-heading" class="font-sans text-base">
               <TierBadge tier="yellow" lang={lang} size="md" label={t.tierHeading.yellow} />
             </h2>

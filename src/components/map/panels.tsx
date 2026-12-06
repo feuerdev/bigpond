@@ -284,7 +284,10 @@ function Section({
         open={open}
         onToggle={(event) => onToggle?.(event.currentTarget.open)}
       >
-        <summary className="flex cursor-pointer list-none items-center gap-2">
+        <summary
+          data-attr="yellow-tier"
+          className="flex cursor-pointer list-none items-center gap-2"
+        >
           <h3 className="font-sans text-base">
             <TierBadge tier="yellow" lang={lang} label={t.tierHeading.yellow} />
           </h3>
