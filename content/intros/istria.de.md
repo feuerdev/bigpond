@@ -1,1 +1,1 @@
-Im flachen Wasser Istriens begegnen dir Rennkrabben, Italienische Taschenkrebse, Pfauen-Lippfische und jede Menge Einsiedlerkrebse.
+Im flachen Wasser Istriens können dir Rennkrabben, Italienische Taschenkrebse, Pfauen-Lippfische und jede Menge Einsiedlerkrebse begegnen.

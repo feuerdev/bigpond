@@ -272,7 +272,7 @@
     "de": "Steinseeigel"
   },
   "Pelagiidae": {
-    "en": "Stinging jellyfish",
+    "en": "Sea nettles and mauve stingers",
     "de": "Leucht- und Kompassquallen"
   },
   "Percnidae": {
@@ -292,8 +292,8 @@
     "de": "Steckmuscheln"
   },
   "Pisaniidae": {
-    "en": "Whelks",
-    "de": "Wellhornschnecken"
+    "en": "Pisaniid whelks",
+    "de": "Pisania-Hornschnecken"
   },
   "Plakobranchidae": {
     "en": "Leaf sea slugs",
@@ -324,7 +324,7 @@
     "de": "Seescheiden"
   },
   "Samlidae": {
-    "en": "Aeolid sea slugs",
+    "en": "Samlid sea slugs",
     "de": "Samla-Fadenschnecken"
   },
   "Sciaenidae": {

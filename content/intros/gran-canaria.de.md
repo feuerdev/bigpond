@@ -1,1 +1,1 @@
-Auf Gran Canaria begegnen dir Geringelte Seehasen, Kanaren-Demoisellen und Europäische Papageifische.
+Auf Gran Canaria können dir Geringelte Seehasen, Kanaren-Demoisellen und Europäische Papageifische begegnen.
