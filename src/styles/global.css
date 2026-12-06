@@ -24,6 +24,11 @@
   --color-leaf-ink: #1f6b48;
 }
 
+@utility scrollbar-subtle {
+  scrollbar-width: thin;
+  scrollbar-color: --alpha(var(--color-navy) / 25%) transparent;
+}
+
 @layer base {
   html {
     color-scheme: light;
