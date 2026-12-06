@@ -118,7 +118,7 @@ export const ui = {
   de: {
     homeTitle: "Big Pond: Meerestiere am Urlaubsstrand",
     homeDescription:
-      "Welche Fische, Quallen und anderen Meerestiere leben an beliebten Stränden, und welche schaut man besser nur an?",
+      "Welche Fische, Quallen und anderen Meerestiere leben an beliebten Stränden, und von welchen hält man besser Abstand?",
     homeHeading: "Wer lebt im Wasser an deinem Strand?",
     spots: "Orte",
     map: "Karte",
