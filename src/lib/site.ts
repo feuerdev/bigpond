@@ -1,2 +1,2 @@
 export const siteName = "Big Pond";
-export const indexable = false;
+export const indexable = true;
