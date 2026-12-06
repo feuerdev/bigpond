@@ -1,1 +1,1 @@
-An der Costa Blanca begegnen dir Kraken, Spiegeleiquallen und Rennkrabben.
+An der Costa Blanca können dir Kraken, Spiegeleiquallen und Rennkrabben begegnen.

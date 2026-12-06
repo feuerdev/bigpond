@@ -1,1 +1,1 @@
-Balis Riffe sind ein Paradies für bunte Meeresnacktschnecken, und dir begegnen dort auch Falterfische und Harlekin-Geisterpfeifenfische.
+Balis Riffe sind ein Paradies für bunte Meeresnacktschnecken, und dort können dir auch Falterfische und Harlekin-Geisterpfeifenfische begegnen.

@@ -1,1 +1,1 @@
-An der Costa Brava begegnen dir Kraken, Pfauen-Lippfische und neugierige kleine Schleimfische, die gern für Fotos posieren.
+An der Costa Brava können dir Kraken, Pfauen-Lippfische und neugierige kleine Schleimfische begegnen, die gern für Fotos posieren.

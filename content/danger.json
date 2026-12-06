@@ -28,7 +28,7 @@
     "tier": "red",
     "short": {
       "en": "Unprovoked bites, some fatal",
-      "de": "Unprovozierte Bisse, einige tödlich"
+      "de": "Unprovozierte Bisse, auch tödlich"
     },
     "reason": {
       "en": "Oceanic whitetip sharks have caused recorded unprovoked bites on people, some of them fatal.",
@@ -49,7 +49,7 @@
     "tier": "red",
     "short": {
       "en": "Most recorded bites, some fatal",
-      "de": "Die meisten Bisse, einige tödlich"
+      "de": "Meiste bekannte Bisse, auch tödlich"
     },
     "reason": {
       "en": "White sharks account for the most recorded unprovoked bites on people, some of them fatal.",
@@ -232,8 +232,8 @@
     "inatId": 117305,
     "tier": "red",
     "short": {
-      "en": "Very painful stinging tentacles",
-      "de": "Sehr schmerzhafte Nesseltentakel"
+      "en": "Severe sting, rarely fatal",
+      "de": "Schwerer Stich, selten tödlich"
     },
     "reason": {
       "en": "Portuguese man o' war or bluebottle. Its long tentacles cause very painful stings, sometimes with breathing problems. A few deaths are recorded.",
@@ -1312,7 +1312,7 @@
     "tier": "yellow",
     "short": {
       "en": "Very painful spines, don't touch",
-      "de": "Giftstacheln, nicht anfassen"
+      "de": "Sehr schmerzhafte Giftstacheln"
     },
     "reason": {
       "en": "Waspfishes have venomous spines on the head and fins. Wounds are very painful. Don't touch them.",
