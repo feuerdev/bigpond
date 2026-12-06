@@ -38,7 +38,7 @@ export const ui = {
   en: {
     homeTitle: "Big Pond: sea animals at your holiday beach",
     homeDescription:
-      "Find out which fish, jellyfish and other sea animals live at popular beaches, and which ones to look at but not touch.",
+      "Find out which fish, jellyfish and other sea animals live at popular beaches, and which ones to admire from a distance.",
     homeHeading: "Who lives in the water at your beach?",
     spots: "Places",
     map: "Map",
@@ -46,11 +46,11 @@ export const ui = {
     switchLanguage: "Auf Deutsch lesen",
     spotTitle: (inName: string) => `Sea animals ${inName}`,
     spotDescription: (inName: string, species: number) =>
-      `${species} species of sea animals have been seen ${inName}. Which are harmless, which to look at but not touch, and which are dangerous.`,
-    tier: { green: "Harmless", yellow: "Don't touch", red: "Dangerous" },
+      `${species} species of sea animals have been seen ${inName}. Which are harmless, which to keep your distance from, and which are dangerous.`,
+    tier: { green: "Harmless", yellow: "Keep your distance", red: "Dangerous" },
     tierHeading: {
       red: "Dangerous, consult with local experts",
-      yellow: "Safe, but don't touch or feed",
+      yellow: "Safe, but keep your distance",
       green: "Harmless and wholesome",
     },
     riskySpecies: (count: number) => `${count} species`,
@@ -118,7 +118,7 @@ export const ui = {
   de: {
     homeTitle: "Big Pond: Meerestiere am Urlaubsstrand",
     homeDescription:
-      "Welche Fische, Quallen und anderen Meerestiere leben an beliebten Stränden, und welche schaut man besser nur an?",
+      "Welche Fische, Quallen und anderen Meerestiere leben an beliebten Stränden, und von welchen hält man besser Abstand?",
     homeHeading: "Wer lebt im Wasser an deinem Strand?",
     spots: "Orte",
     map: "Karte",
@@ -126,11 +126,11 @@ export const ui = {
     switchLanguage: "Read in English",
     spotTitle: (inName: string) => `Meerestiere ${inName}`,
     spotDescription: (inName: string, species: number) =>
-      `${species} Arten von Meerestieren wurden ${inName} gesehen. Welche harmlos sind, welche man nicht anfassen sollte und welche gefährlich sind.`,
-    tier: { green: "Harmlos", yellow: "Nicht anfassen", red: "Gefährlich" },
+      `${species} Arten von Meerestieren wurden ${inName} gesehen. Welche harmlos sind, von welchen man Abstand halten sollte und welche gefährlich sind.`,
+    tier: { green: "Harmlos", yellow: "Abstand halten", red: "Gefährlich" },
     tierHeading: {
       red: "Gefährlich, frag Fachleute vor Ort",
-      yellow: "Ungefährlich, aber nicht anfassen",
+      yellow: "Ungefährlich, aber Abstand halten",
       green: "Harmlos und friedlich",
     },
     riskySpecies: (count: number) => `${count} Arten`,
