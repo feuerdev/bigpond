@@ -38,7 +38,7 @@ export const ui = {
   en: {
     homeTitle: "Big Pond: sea animals at your holiday beach",
     homeDescription:
-      "Find out which fish, jellyfish and other sea animals live at popular beaches, and which ones to look at but not touch.",
+      "Find out which fish, jellyfish and other sea animals live at popular beaches, and which ones to admire from a distance.",
     homeHeading: "Who lives in the water at your beach?",
     spots: "Places",
     map: "Map",
@@ -46,11 +46,11 @@ export const ui = {
     switchLanguage: "Auf Deutsch lesen",
     spotTitle: (inName: string) => `Sea animals ${inName}`,
     spotDescription: (inName: string, species: number) =>
-      `${species} species of sea animals have been seen ${inName}. Which are harmless, which to look at but not touch, and which are dangerous.`,
-    tier: { green: "Harmless", yellow: "Don't touch", red: "Dangerous" },
+      `${species} species of sea animals have been seen ${inName}. Which are harmless, which to keep your distance from, and which are dangerous.`,
+    tier: { green: "Harmless", yellow: "Keep your distance", red: "Dangerous" },
     tierHeading: {
       red: "Dangerous, consult with local experts",
-      yellow: "Safe, but don't touch or feed",
+      yellow: "Safe, but keep your distance",
       green: "Harmless and wholesome",
     },
     riskySpecies: (count: number) => `${count} species`,
