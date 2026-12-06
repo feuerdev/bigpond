@@ -552,7 +552,7 @@ function Sheet({
   return (
     <section
       ref={sheet}
-      className={`absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[1.75rem] bg-cream shadow-[0_-4px_20px_rgba(29,43,79,0.18)] transition-[height] duration-300 motion-reduce:transition-none ${sheetHeight[state]} lg:top-20 lg:right-auto lg:left-4 lg:h-auto lg:w-[24rem] lg:rounded-[1.75rem] ${hug ? "lg:bottom-auto lg:max-h-[calc(100%-6rem)]" : "lg:bottom-4"}`}
+      className={`absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[1.75rem] bg-cream shadow-[0_-4px_20px_rgba(29,43,79,0.18)] transition-[height] duration-300 motion-reduce:transition-none ${sheetHeight[state]} lg:top-20 lg:right-auto lg:left-4 lg:h-auto lg:w-[24rem] lg:rounded-[1.75rem] ${hug ? "lg:bottom-auto lg:max-h-[calc(100%-6rem)]" : "lg:bottom-4 lg:max-h-none"}`}
     >
       <button
         type="button"
