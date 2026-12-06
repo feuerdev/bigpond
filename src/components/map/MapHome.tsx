@@ -245,6 +245,9 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
         pendingTap = setTimeout(() => {
           pendingTap = undefined;
           pickRef.current(event.lngLat.lng, event.lngLat.lat);
+          void import("../../lib/analytics.ts").then((analytics) =>
+            analytics.captureMapPick(event.lngLat.lng, event.lngLat.lat),
+          );
         }, doubleTapMs);
       });
       for (const secondTap of ["dblclick", "touchstart"] as const) {
@@ -388,6 +391,7 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
           <button
             type="button"
             onClick={useMyLocation}
+            data-attr="map-my-location"
             aria-label={t.myLocation}
             title={t.myLocation}
             className="grid size-10 shrink-0 place-items-center rounded-full text-sea-deep hover:bg-cream"
@@ -417,6 +421,7 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
                   type="button"
                   className="block w-full px-4 py-2 text-left hover:bg-cream focus-visible:outline-offset-[-3px]"
                   onClick={() => choose(place)}
+                  data-attr="map-search-result"
                 >
                   <span className="font-bold">{place.name}</span>
                   <span className="block text-xs text-muted">{place.detail}</span>
