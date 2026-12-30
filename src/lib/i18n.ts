@@ -50,7 +50,7 @@ export const ui = {
     tier: { green: "Harmless", yellow: "Keep your distance", red: "Dangerous" },
     tierHeading: {
       red: "Dangerous, consult with local experts",
-      yellow: "Safe, but keep your distance",
+      yellow: "Keep calm and keep your distance",
       green: "Harmless and wholesome",
     },
     riskySpecies: (count: number) => `${count} species`,
@@ -130,7 +130,7 @@ export const ui = {
     tier: { green: "Harmlos", yellow: "Abstand halten", red: "Gefährlich" },
     tierHeading: {
       red: "Gefährlich, frag Fachleute vor Ort",
-      yellow: "Ungefährlich, aber Abstand halten",
+      yellow: "Ruhe bewahren, Abstand halten",
       green: "Harmlos und friedlich",
     },
     riskySpecies: (count: number) => `${count} Arten`,

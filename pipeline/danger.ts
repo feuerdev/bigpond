@@ -6,7 +6,7 @@ export type DangerEntry = {
   name: string;
   rank: string;
   aphiaId: number;
-  inatId: number | null;
+  inatId: number;
   tier: Tier;
   short: { en: string; de: string };
   reason: { en: string; de: string };

@@ -19,22 +19,36 @@ type SpeciesCountsResponse = {
   }[];
 };
 
+const mostSeenSeaAnimals = {
+  taxon_id: "1",
+  without_taxon_id: Object.values(landGroups).join(","),
+};
+
 export async function fetchNearby(
   lat: number,
   lng: number,
   lang: Lang,
+  dangerIds: number[],
+  signal: AbortSignal,
+): Promise<LiveSpecies[]> {
+  const near = { lat: String(lat), lng: String(lng), radius: String(radiusKm), locale: lang };
+  const [mostSeen, dangerous] = await Promise.all([
+    fetchSpecies({ ...near, ...mostSeenSeaAnimals }, signal),
+    fetchSpecies({ ...near, taxon_id: dangerIds.join(",") }, signal),
+  ]);
+  const byId = new Map([...mostSeen, ...dangerous].map((s) => [s.inatId, s]));
+  return [...byId.values()].sort((a, b) => b.count - a.count);
+}
+
+async function fetchSpecies(
+  filter: Record<string, string>,
   signal: AbortSignal,
 ): Promise<LiveSpecies[]> {
   const params = new URLSearchParams({
-    lat: String(lat),
-    lng: String(lng),
-    radius: String(radiusKm),
+    ...filter,
     quality_grade: "research",
-    taxon_id: "1",
-    without_taxon_id: Object.values(landGroups).join(","),
     rank: "species",
     per_page: "500",
-    locale: lang,
   });
   const response = await fetch(
     `https://api.inaturalist.org/v1/observations/species_counts?${params}`,

@@ -44,6 +44,7 @@ const seaGroups = {
   seaSnakes: 492346,
   seaKraits: 35236,
   marineIguanas: 35346,
+  crocodiles: 26039,
 };
 
 async function speciesIn(getJson: GetJson, taxonId: number): Promise<SpeciesCount[]> {
