@@ -156,7 +156,13 @@ export default function MapHome({ lang, pins, dangerList, familyPhotos }: Props)
     const id = ++latest.current;
     if (!classes) loadClasses();
     try {
-      const species = await fetchNearby(lat, lng, lang, AbortSignal.timeout(searchLimitMs));
+      const species = await fetchNearby(
+        lat,
+        lng,
+        lang,
+        dangerList.map((entry) => entry.inatId),
+        AbortSignal.timeout(searchLimitMs),
+      );
       if (id === latest.current) {
         setView({ kind: "live", place, species });
         setYellowOpen(false);

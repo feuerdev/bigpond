@@ -31,6 +31,12 @@ describe("shortCredit", () => {
     ).toBe("Maria Lopez · CC0");
   });
 
+  it("decodes an ampersand in the name", () => {
+    expect(shortCredit(photo("(c) Tom &amp; Ana, some rights reserved (CC BY)", "cc-by"))).toBe(
+      "© Tom & Ana · CC BY",
+    );
+  });
+
   it("drops the copyright sign for public domain photos", () => {
     expect(
       shortCredit(photo("Daderot, no known copyright restrictions (public domain)", "pd")),
